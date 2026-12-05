@@ -14,6 +14,7 @@
   <div id="devPopupOverlay" class="dev-popup-overlay" role="dialog" aria-modal="true" aria-label="Developer Information">
     <div class="dev-popup">
       <button id="devPopupClose" class="dev-popup-close" aria-label="Close popup">&times;</button>
+      <div class="dev-avatar">MS</div>
       <div class="dev-popup-badge">
         <span class="pulse-dot"></span>
         Developer
@@ -21,7 +22,7 @@
       <h3>Mohammad Shoriful Islam</h3>
       <p>Industrial Automation &amp; Electrical Control Lab</p>
       <div class="dev-popup-timer">
-        <span>Auto-closing</span>
+        <span>Entering Lab</span>
         <span id="devPopupCountdown">5s</span>
       </div>
       <div class="dev-popup-bar">
@@ -30,17 +31,37 @@
     </div>
   </div>
 
-  <!-- Mobile Desktop Mode & Rotate Tip Popup (Triggered on Relay Logic) -->
+  <!-- Mobile Desktop Mode & Rotate Animated Popup (Triggered on Relay Logic) -->
   <div id="mobileTipOverlay" class="dev-popup-overlay hidden" role="dialog" aria-modal="true" aria-label="Display Recommendation">
     <div class="dev-popup">
       <button id="mobileTipClose" class="dev-popup-close" aria-label="Close tip">&times;</button>
       <div class="dev-popup-badge" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);">
-        &#128241; Better Viewing Experience
+        <span class="pulse-dot" style="background:#38bdf8;box-shadow:0 0 8px #38bdf8;"></span>
+        Best Viewing Mode
       </div>
-      <h3 style="font-size:19px;">Use Desktop Mode &amp; Rotate Phone</h3>
-      <p style="margin-bottom:18px;line-height:1.6;">
-        For clear ladder diagrams and smooth real-time simulation on mobile, please enable <strong>Desktop Site</strong> in your browser and <strong>rotate your phone to Landscape</strong> mode.
+      <h3 style="font-size:19px;">Desktop Mode &amp; Rotate Phone</h3>
+      <p style="margin-bottom:4px;font-size:12.5px;">
+        For full schematic visibility on mobile, switch browser to <strong>Desktop Site</strong> and rotate to <strong>Landscape</strong>.
       </p>
+
+      <!-- Live CSS Animated Visuals: Desktop Toggle + Rotating Phone -->
+      <div class="tip-anim-stage">
+        <div class="tip-anim-card">
+          <div class="desktop-toggle-demo">
+            <span class="dt-text">&#128187; Desktop Site</span>
+            <span class="dt-switch"><span class="dt-knob"></span></span>
+          </div>
+          <span class="tip-anim-label">1. Enable Desktop Mode</span>
+        </div>
+
+        <div class="tip-anim-card">
+          <div class="phone-rot-box">
+            <div class="phone-device"></div>
+          </div>
+          <span class="tip-anim-label">2. Rotate Landscape &#8635;</span>
+        </div>
+      </div>
+
       <button id="mobileTipOk" class="ctrl-btn btn-start" style="width:100%;">Continue to Relay Logic</button>
     </div>
   </div>
