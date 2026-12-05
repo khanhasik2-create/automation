@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industrial Automation &amp; Control Lab — Mohammad Shoriful Islam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Developer Intro Popup (5s Auto-Close + Manual Cross) -->
+  <div id="devPopupOverlay" class="dev-popup-overlay" role="dialog" aria-modal="true" aria-label="Developer Information">
+    <div class="dev-popup">
+      <button id="devPopupClose" class="dev-popup-close" aria-label="Close popup">&times;</button>
+      <div class="dev-popup-badge">
+        <span class="pulse-dot"></span>
+        Developer
+      </div>
+      <h3>Mohammad Shoriful Islam</h3>
+      <p>Industrial Automation &amp; Electrical Control Lab</p>
+      <div class="dev-popup-timer">
+        <span>Auto-closing</span>
+        <span id="devPopupCountdown">5s</span>
+      </div>
+      <div class="dev-popup-bar">
+        <div id="devPopupFill" class="dev-popup-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Desktop Mode & Rotate Tip Popup (Triggered on Relay Logic) -->
+  <div id="mobileTipOverlay" class="dev-popup-overlay hidden" role="dialog" aria-modal="true" aria-label="Display Recommendation">
+    <div class="dev-popup">
+      <button id="mobileTipClose" class="dev-popup-close" aria-label="Close tip">&times;</button>
+      <div class="dev-popup-badge" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);">
+        &#128241; Better Viewing Experience
+      </div>
+      <h3 style="font-size:19px;">Use Desktop Mode &amp; Rotate Phone</h3>
+      <p style="margin-bottom:18px;line-height:1.6;">
+        For clear ladder diagrams and smooth real-time simulation on mobile, please enable <strong>Desktop Site</strong> in your browser and <strong>rotate your phone to Landscape</strong> mode.
+      </p>
+      <button id="mobileTipOk" class="ctrl-btn btn-start" style="width:100%;">Continue to Relay Logic</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ==================================================================
+         LEFT SIDEBAR MENU
+         ================================================================== -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">IA</div>
+        <div class="brand-text">
+          <h1>Automation Lab</h1>
+          <span>Electrical &amp; PLC Control</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Modules</div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="menu-btn active" data-category="overview">
+          <span class="menu-num">00</span>
+          <span class="menu-meta">
+            <span>Cover &amp; Roadmap</span>
+            <span class="menu-sub">1 Slide &middot; Introduction</span>
+          </span>
+        </button>
+
+        <button class="menu-btn" data-category="house">
+          <span class="menu-num">01</span>
+          <span class="menu-meta">
+            <span>House Wiring</span>
+            <span class="menu-sub">2 Slides &middot; Theory + Sim</span>
+          </span>
+        </button>
+
+        <button class="menu-btn" data-category="motor">
+          <span class="menu-num">02</span>
+          <span class="menu-meta">
+            <span>Motor Controlling</span>
+            <span class="menu-sub">3 Slides &middot; DOL, F/R, Y-&Delta;</span>
+          </span>
+        </button>
+
+        <button class="menu-btn" data-category="relay">
+          <span class="menu-num">03</span>
+          <span class="menu-meta">
+            <span>Relay Logic</span>
+            <span class="menu-sub">2 Slides &middot; Lock &amp; Interlock</span>
+          </span>
+        </button>
+
+        <button class="menu-btn" data-category="timer">
+          <span class="menu-num">04</span>
+          <span class="menu-meta">
+            <span>Timer Control</span>
+            <span class="menu-sub">3 Slides &middot; 14-Pin, Relay, Traffic</span>
+          </span>
+        </button>
+
+        <button class="menu-btn" data-category="counter">
+          <span class="menu-num">05</span>
+          <span class="menu-meta">
+            <span>Counter Control</span>
+            <span class="menu-sub">2 Slides &middot; Base + Sensor Sim</span>
+          </span>
+        </button>
+
+        <button class="menu-btn" data-category="vfd">
+          <span class="menu-num">06</span>
+          <span class="menu-meta">
+            <span>VFD Drive Control</span>
+            <span class="menu-sub">2 Slides &middot; Theory + Live VFD</span>
+          </span>
+        </button>
+
+        <button class="menu-btn" data-category="plc">
+          <span class="menu-num">07</span>
+          <span class="menu-meta">
+            <span>PLC Automation</span>
+            <span class="menu-sub">2 Slides &middot; Scan + Tank PLC</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="kbd-hint">
+          <span>Slide Navigation</span>
+          <span><span class="kbd">&uarr;</span> <span class="kbd">&darr;</span></span>
+        </div>
+        <div>Dev: Mohammad Shoriful Islam</div>
+      </div>
+    </aside>
+
+    <!-- ==================================================================
+         RIGHT STAGE: TOPBAR + SLIDE-SNAP CATEGORY DECKS
+         ================================================================== -->
+    <div class="stage-wrap">
+      <header class="stage-topbar">
+        <div class="stage-crumb">
+          <button id="mobileMenuBtn" class="mobile-menu-btn">&#9776;</button>
+          <span id="stageTitle">00 &middot; Cover &amp; Presentation Roadmap</span>
+        </div>
+        <div class="slide-nav-controls">
+          <span id="slideCounter" class="slide-counter">Slide 1 / 1</span>
+          <button id="btnPrevSlide" class="slide-arrow-btn">&uarr; Prev</button>
+          <button id="btnNextSlide" class="slide-arrow-btn">Next &darr;</button>
+        </div>
+      </header>
+
+      <div id="slideDots" class="slide-dots"></div>
+
+      <!-- ================================================================
+           DECK 0: OVERVIEW / COVER
+           ================================================================ -->
+      <div class="category-deck active" data-deck="overview" data-title="00 · Cover & Presentation Roadmap">
+        <section class="slide">
+          <div class="hero-card">
+            <div class="hero-inner">
+              <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                Practical Lab &middot; Live Circuit Simulation
+              </div>
+              <h2>Industrial <span>Automation</span> &amp; Control Lab</h2>
+              <p>
+                House Wiring, 3-Phase Motor Starters, Relay Logic, 14-Pin Timers, Counters, VFD Drives &amp; PLC Automation.
+              </p>
+
+              <div class="roadmap-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                <button class="roadmap-tile" data-jump="house">
+                  <div class="r-num">MODULE 01</div>
+                  <h4>House Wiring</h4>
+                  <p>Theory, MCB/RCCB &amp; Two-Way Sim</p>
+                </button>
+                <button class="roadmap-tile" data-jump="motor">
+                  <div class="r-num">MODULE 02</div>
+                  <h4>Motor Control</h4>
+                  <p>DOL, FWD/REV &amp; Star-Delta Full Sim</p>
+                </button>
+                <button class="roadmap-tile" data-jump="relay">
+                  <div class="r-num">MODULE 03</div>
+                  <h4>Relay Logic</h4>
+                  <p>Locking &amp; 3-Relay Self-Interlock</p>
+                </button>
+                <button class="roadmap-tile" data-jump="timer">
+                  <div class="r-num">MODULE 04</div>
+                  <h4>Timer Control</h4>
+                  <p>14-Pin Base, Relay-Timer &amp; Traffic Light</p>
+                </button>
+                <button class="roadmap-tile" data-jump="counter">
+                  <div class="r-num">MODULE 05</div>
+                  <h4>Counter Control</h4>
+                  <p>Counter Base &amp; Sensor-Relay Sim</p>
+                </button>
+                <button class="roadmap-tile" data-jump="vfd">
+                  <div class="r-num">MODULE 06</div>
+                  <h4>VFD Drive</h4>
+                  <p>V/f Speed Control &amp; 3-Phase Wave</p>
+                </button>
+                <button class="roadmap-tile" data-jump="plc">
+                  <div class="r-num">MODULE 07</div>
+                  <h4>PLC System</h4>
+                  <p>Scan Cycle &amp; Tank Level PLC</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           DECK 1: HOUSE WIRING (Slide 1: Theory | Slide 2: Live Sim)
+           ================================================================ -->
+      <div class="category-deck" data-deck="house" data-title="01 · House Wiring & Domestic Safety">
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 01 &middot; Theory</div>
+                <h2 class="slide-title">Domestic House Wiring Fundamentals</h2>
+                <p class="slide-subtitle">230V AC 50Hz conductor standards, MCB/RCCB protection &amp; switching.</p>
+              </div>
+              <button class="scroll-cue" data-next-slide>Simulator &darr;</button>
+            </div>
+            <div class="theory-grid">
+              <div class="theory-card">
+                <h4>&#128268; Single-Phase Wire Color Codes</h4>
+                <p>Standard 230V AC, 50Hz domestic wiring uses 3 distinct conductors for safety:</p>
+                <ul>
+                  <li><span class="wire-badge wb-red">L</span> <strong>Phase / Live (Red/Brown):</strong> Carries 230V AC supply through switches &amp; breakers.</li>
+                  <li><span class="wire-badge wb-blue">N</span> <strong>Neutral (Blue/Black):</strong> Return path at ~0V potential to complete the circuit.</li>
+                  <li><span class="wire-badge wb-green">PE</span> <strong>Earth (Green/Yellow):</strong> Safety path discharging leakage current to ground.</li>
+                </ul>
+              </div>
+              <div class="theory-card">
+                <h4>&#128737; Protection Devices (MCB vs RCCB)</h4>
+                <ul>
+                  <li><strong>MCB (Miniature Circuit Breaker):</strong> Protects cables from <em>Overload</em> and <em>Short Circuit</em>.</li>
+                  <li><strong>RCCB / ELCB (30mA):</strong> Detects earth leakage (&ge;30mA) and trips in &lt;40ms to save human life.</li>
+                  <li><strong>Safety Rule:</strong> Always place switches and MCB on the <strong>Phase (Live)</strong> wire.</li>
+                </ul>
+              </div>
+              <div class="theory-card">
+                <h4>&#128161; Parallel Loads &amp; Two-Way Switching</h4>
+                <ul>
+                  <li><strong>Parallel Connection:</strong> Every home load receives full 230V independently.</li>
+                  <li><strong>Two-Way Staircase:</strong> Two SPDT switches connected via 2 traveler wires control 1 lamp from 2 floors.</li>
+                  <li><strong>Cable Sizing:</strong> 1.5 mm&sup2; for lighting (6A–10A MCB), 2.5 mm&sup2; for power sockets (16A MCB).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 01 &middot; Simulator</div>
+                <h2 class="slide-title">Two-Way Staircase &amp; Protection Circuit</h2>
+                <p class="slide-subtitle">SPDT S1/S2 switching with 16A MCB &amp; 30mA RCCB trip test.</p>
+              </div>
+            </div>
+            <div id="houseStatusBanner" class="status-banner standby">
+              <div class="status-left"><span id="houseStatusIcon">&#9889;</span><span id="houseStatusText">STANDBY</span></div>
+              <div id="houseStatusRight" class="status-right">230V AC &middot; 50Hz</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">Single-Phase 230V AC Distribution &amp; Two-Way Staircase Circuit</div>
+                    <div id="houseCanvasState" class="canvas-state">LAMP: OFF</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="houseSvgContainer"></div>
+                <div id="houseFlowBox" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Live Current</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Standby 230V</span>
+                  <span class="legend-item"><span class="legend-line blue"></span> Neutral Return</span>
+                  <span class="legend-item"><span class="legend-line red"></span> Fault / Trip</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#9889; Distribution Board &amp; Switches</div>
+                  <button id="houseResetBtn" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnHouseMcb" class="ctrl-btn btn-start">Main MCB: ON</button>
+                  <button id="btnHouseRccb" class="ctrl-btn btn-start">RCCB 30mA: ON</button>
+                  <button id="btnHouseS1" class="ctrl-btn btn-amber">Ground Switch S1: UP</button>
+                  <button id="btnHouseS2" class="ctrl-btn btn-neutral">1st Floor S2: DOWN</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnHouseLeak" class="ctrl-btn btn-danger-outline">Simulate Earth Leakage</button>
+                  <button id="btnHouseShort" class="ctrl-btn btn-danger-outline">Simulate Short Circuit</button>
+                </div>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="houseLampIcon" class="motor-rotor">&#128161;</div>
+                    <div class="motor-info">
+                      <h4>Staircase LED Load (18W)</h4>
+                      <p id="houseLoadSpec">OFF &middot; 230V AC &middot; 0.00 A</p>
+                    </div>
+                  </div>
+                  <div id="houseLoadBadge" class="motor-badge">OFF</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           DECK 2: MOTOR CONTROLLING (Slide 1: DOL | Slide 2: FWD/REV | Slide 3: Star-Delta)
+           ================================================================ -->
+      <div class="category-deck" data-deck="motor" data-title="02 · Industrial Motor Controlling (DOL · F/R · Star-Delta)">
+        <!-- Slide 1: DOL Starter (Full Power + Control Ladder) -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 02 &middot; DOL Starter</div>
+                <h2 class="slide-title">Direct-On-Line (DOL) Motor Starter</h2>
+                <p class="slide-subtitle">415V 3-Phase power circuit, KM1 holding latch &amp; TON auto-off timer.</p>
+              </div>
+              <button class="scroll-cue" data-next-slide>Forward / Reverse &darr;</button>
+            </div>
+            <div id="dolStatusBanner" class="status-banner standby">
+              <div class="status-left"><span id="dolStatusIcon">&#9881;</span><span id="dolStatusText">STANDBY</span></div>
+              <div id="dolStatusRight" class="status-right">TON T1: Ready</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div id="dolCanvasTitle" class="canvas-title">IEC 3-Phase DOL Power Circuit — Live KM1 Contactor Blades &amp; 6-Terminal Motor</div>
+                    <div id="dolCanvasState" class="canvas-state">KM1: STANDBY</div>
+                  </div>
+                  <div class="canvas-tabs" id="dolViewTabs">
+                    <button class="canvas-tab active" data-dol-view="power">&#9889; Power Circuit (IEC)</button>
+                    <button class="canvas-tab" data-dol-view="control">&#128268; Control Ladder</button>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="dolSvgContainer"></div>
+                <div id="dolFlowBox" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Energized / Running</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Standby Voltage</span>
+                  <span class="legend-item"><span class="legend-line red"></span> OLR Fault</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#9211; DOL Control Station</div>
+                  <button id="dolResetBtn" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnDolStart" class="ctrl-btn btn-start">Start PB (Latch KM1)</button>
+                  <button id="btnDolStop" class="ctrl-btn btn-stop">Stop PB (NC)</button>
+                  <button id="btnDolTimerToggle" class="ctrl-btn btn-amber active">&#9201; Auto-Off: ON</button>
+                  <button id="btnDolOlr" class="ctrl-btn btn-danger-outline">Simulate OLR Trip</button>
+                </div>
+                <button id="btnDolLinkMode" class="ctrl-btn btn-neutral">Motor Link: STAR (Y)</button>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>Auto-Off Timer Preset (TON T1)</span>
+                    <span id="dolPresetVal" class="slider-val">10 s</span>
+                  </div>
+                  <input id="dolPresetSlider" type="range" min="3" max="30" value="10" />
+                </div>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="dolMotorRotor" class="motor-rotor">M3~</div>
+                    <div class="motor-info">
+                      <h4>3-Phase Induction Motor</h4>
+                      <p id="dolMotorSpec">STOPPED &middot; 415V 50Hz</p>
+                    </div>
+                  </div>
+                  <div id="dolMotorBadge" class="motor-badge">STOP</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 2: Forward / Reverse Starter -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 02 &middot; Forward / Reverse</div>
+                <h2 class="slide-title">Forward / Reverse Motor Starter</h2>
+                <p class="slide-subtitle">L1 &harr; L3 phase reversal with cross-wired KM1/KM2 NC interlocking.</p>
+              </div>
+              <button class="scroll-cue" data-next-slide>Star-Delta Starter &darr;</button>
+            </div>
+            <div id="frStatusBanner" class="status-banner standby">
+              <div class="status-left"><span id="frStatusIcon">&#8644;</span><span id="frStatusText">STANDBY</span></div>
+              <div id="frStatusRight" class="status-right">INTERLOCK: SAFE</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div id="frCanvasTitle" class="canvas-title">IEC 3-Phase Reversing Power Circuit — Live Contactor Blades &amp; 6-Terminal Motor</div>
+                    <div id="frCanvasState" class="canvas-state">MOTOR: STOPPED</div>
+                  </div>
+                  <div class="canvas-tabs" id="frViewTabs">
+                    <button class="canvas-tab active" data-fr-view="power">&#9889; Power Circuit (IEC)</button>
+                    <button class="canvas-tab" data-fr-view="control">&#128268; Control Ladder</button>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="frSvgContainer"></div>
+                <div id="frFlowBox" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Live 3-Phase / Active</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Standby Supply</span>
+                  <span class="legend-item"><span class="legend-line red"></span> OLR Trip / Interlock Open</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#8644; FWD / REV Push Button Station</div>
+                  <button id="frResetBtn" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-3">
+                  <button id="btnFrFwd" class="ctrl-btn btn-start">FWD (CW)</button>
+                  <button id="btnFrStop" class="ctrl-btn btn-stop">STOP</button>
+                  <button id="btnFrRev" class="ctrl-btn btn-neutral">REV (CCW)</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnFrLinkMode" class="ctrl-btn btn-amber">Motor Link: STAR (Y)</button>
+                  <button id="btnFrOlr" class="ctrl-btn btn-danger-outline">Simulate OLR Trip</button>
+                </div>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="frMotorRotor" class="motor-rotor">M3~</div>
+                    <div class="motor-info">
+                      <h4>Reversible 3-Phase Motor</h4>
+                      <p id="frMotorSpec">STOPPED &middot; Phase Seq: None</p>
+                    </div>
+                  </div>
+                  <div id="frMotorBadge" class="motor-badge">STOP</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3: Automatic Star-Delta (Y-Δ) Starter -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 02 &middot; Star-Delta (Y-&Delta;)</div>
+                <h2 class="slide-title">Automatic Star-Delta Motor Starter</h2>
+                <p class="slide-subtitle">6-terminal motor startup: STAR (KM1+KM2, 33% inrush) &rarr; DELTA (KM1+KM3, 100% power).</p>
+              </div>
+            </div>
+            <div id="sdStatusBanner" class="status-banner standby">
+              <div class="status-left"><span id="sdStatusIcon">&#9733;</span><span id="sdStatusText">STANDBY — Press Start PB to begin Star-to-Delta startup sequence.</span></div>
+              <div id="sdStatusRight" class="status-right">MODE: STOPPED</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div id="sdCanvasTitle" class="canvas-title">IEC Star-Delta Power Circuit — Main (KM1), Delta (KM3) &amp; Star (KM2) Blades + 6-Terminal Motor</div>
+                    <div id="sdCanvasState" class="canvas-state">STARTER: STANDBY</div>
+                  </div>
+                  <div class="canvas-tabs" id="sdViewTabs">
+                    <button class="canvas-tab active" data-sd-view="power">&#9889; Power Circuit (IEC)</button>
+                    <button class="canvas-tab" data-sd-view="control">&#128268; Control Ladder</button>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="sdSvgContainer"></div>
+                <div id="sdFlowBox" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Live Current (STAR &rarr; DELTA)</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Standby Supply</span>
+                  <span class="legend-item"><span class="legend-line red"></span> OLR Trip / Interlock Open</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#9733; Star-Delta Control Station</div>
+                  <button id="sdResetBtn" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnSdStart" class="ctrl-btn btn-start">Start PB (Y &rarr; &Delta;)</button>
+                  <button id="btnSdStop" class="ctrl-btn btn-stop">Stop PB (NC)</button>
+                </div>
+                <button id="btnSdOlr" class="ctrl-btn btn-danger-outline">Simulate OLR Overload Trip</button>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>Star-to-Delta Changeover Timer (T1)</span>
+                    <span id="sdPresetVal" class="slider-val">5 s</span>
+                  </div>
+                  <input id="sdPresetSlider" type="range" min="3" max="12" value="5" />
+                </div>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="sdMotorRotor" class="motor-rotor">Y/&Delta;</div>
+                    <div class="motor-info">
+                      <h4>Heavy-Duty 6-Terminal Motor</h4>
+                      <p id="sdMotorSpec">STOPPED &middot; 0V &middot; 0% Current</p>
+                    </div>
+                  </div>
+                  <div id="sdMotorBadge" class="motor-badge">STOP</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           DECK 3: RELAY LOGIC (Slide 1: Locking | Slide 2: 3-Relay Self-Interlock)
+           ================================================================ -->
+      <div class="category-deck" data-deck="relay" data-title="03 · Relay Logic (Locking & 3-Relay Self-Interlocking)">
+        <!-- Slide 1: Relay Locking / Latching -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 03 &middot; Relay Locking</div>
+                <h2 class="slide-title">Relay Holding / Self-Locking Circuit</h2>
+                <p class="slide-subtitle">Momentary Start PB latches R1 via parallel R1-NO contact; Stop PB releases.</p>
+              </div>
+              <button class="scroll-cue" data-next-slide>3-Relay Interlock &darr;</button>
+            </div>
+            <div id="rlLockBanner" class="status-banner standby">
+              <div class="status-left"><span>&#128274;</span><span id="rlLockText">STANDBY — Press Start PB to lock Relay R1.</span></div>
+              <div id="rlLockRight" class="status-right">R1: OFF</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">8-Pin / 14-Pin Relay Self-Holding (Locking) Ladder Diagram</div>
+                    <div id="rlLockCanvasState" class="canvas-state">RELAY R1: DE-ENERGIZED</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="rlLockSvg"></div>
+                <div id="rlLockFlow" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Latched Live Current</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Standby 24V</span>
+                  <span class="legend-item">R1-NO parallel to Start PB = Holding Lock</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#128274; Relay Lock Push Buttons</div>
+                  <button id="rlLockReset" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnRlLockStart" class="ctrl-btn btn-start">Start PB (Lock R1)</button>
+                  <button id="btnRlLockStop" class="ctrl-btn btn-stop">Stop PB (Unlock)</button>
+                </div>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="rlLockIcon" class="motor-rotor">R1</div>
+                    <div class="motor-info">
+                      <h4>Control Relay R1 &amp; Load</h4>
+                      <p id="rlLockSpec">UNLOCKED &middot; Coil 0V &middot; Load OFF</p>
+                    </div>
+                  </div>
+                  <div id="rlLockBadge" class="motor-badge">OFF</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 2: 3-Relay Self-Interlocking (Exact User Logic!) -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 03 &middot; Self-Interlocking</div>
+                <h2 class="slide-title">3-Relay Priority Interlock Circuit</h2>
+                <p class="slide-subtitle">PB1 latches R1 &amp; R2 ON; PB3 latches R3 ON and cuts off R1 &amp; R2 via R3-NC.</p>
+              </div>
+            </div>
+            <div id="rlIntBanner" class="status-banner standby">
+              <div class="status-left"><span>&#128257;</span><span id="rlIntText">STANDBY — Press PB1 (R1+R2 ON) or PB3 (R3 Priority Override).</span></div>
+              <div id="rlIntRight" class="status-right">R1:0 &middot; R2:0 &middot; R3:0</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">3-Relay Priority Interlock Ladder (PB1 &rarr; R1 &amp; R2 ON | PB3 &rarr; R3-NC Cuts R1 &amp; R2)</div>
+                    <div id="rlIntCanvasState" class="canvas-state">ALL RELAYS: OFF</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="rlIntSvg"></div>
+                <div id="rlIntFlow" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Energized Relay</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Standby 24V</span>
+                  <span class="legend-item"><span class="legend-line red"></span> R3-NC Interlock Cut-Off</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#128257; 3-Relay Control Station</div>
+                  <button id="rlIntReset" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnRlInt1" class="ctrl-btn btn-start">PB1: Start R1 (+R2)</button>
+                  <button id="btnRlInt3" class="ctrl-btn btn-amber">PB3: Start R3 (Cut R1/R2)</button>
+                </div>
+                <button id="btnRlIntStop" class="ctrl-btn btn-stop">Master STOP PB (Turn Off All)</button>
+
+                <div class="plc-io-grid">
+                  <div class="io-box">
+                    <h6>Relay Coil Status</h6>
+                    <div class="io-row"><span>Relay 1 (R1)</span><span id="ledIntR1" class="led"></span></div>
+                    <div class="io-row"><span>Relay 2 (R2)</span><span id="ledIntR2" class="led"></span></div>
+                    <div class="io-row"><span>Relay 3 (R3 Priority)</span><span id="ledIntR3" class="led"></span></div>
+                  </div>
+                  <div class="io-box">
+                    <h6>Interlock State</h6>
+                    <div class="io-row"><span>R3-NC Contact</span><span id="txtIntR3Nc" style="font-family:var(--font-mono);color:#059669;">CLOSED</span></div>
+                    <div class="io-row"><span>Active Group</span><span id="txtIntGroup" style="font-family:var(--font-mono);">NONE</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           DECK 4: TIMER CONTROL (Slide 1: 14-Pin Base | Slide 2: Timer+Relay | Slide 3: Traffic Light)
+           ================================================================ -->
+      <div class="category-deck" data-deck="timer" data-title="04 · Timer Control (14-Pin Base · Timer-Relay · Traffic Light)">
+        <!-- Slide 1: 14-Pin Timer Base Interactive Pinout -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 04 &middot; 14-Pin Base</div>
+                <h2 class="slide-title">14-Pin Timer Relay Base (H3Y-4 / 4PDT)</h2>
+                <p class="slide-subtitle">Coil: 13–14 | COM: 9–12 | NC: 1–4 | NO: 5–8.</p>
+              </div>
+              <button class="scroll-cue" data-next-slide>Timer + Relay &darr;</button>
+            </div>
+            <div id="tmBaseBanner" class="status-banner standby">
+              <div class="status-left"><span>&#9201;</span><span id="tmBaseText">14-PIN BASE READY — Press Energize Coil (13–14) to watch all 4 poles switch from NC (1-4) to NO (5-8)!</span></div>
+              <div id="tmBaseRight" class="status-right">COIL 13-14: OFF</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">14-Pin Timer Socket (4PDT) — Internal Contact Switching Diagram</div>
+                    <div id="tmBaseCanvasState" class="canvas-state">CONTACTS: NC CLOSED (9-1, 10-2, 11-3, 12-4)</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="tmBaseSvg"></div>
+                <div id="tmBaseFlow" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line amber"></span> NC Active (Before Time-Up)</span>
+                  <span class="legend-item"><span class="legend-line green"></span> NO Active (After Time-Up)</span>
+                  <span class="legend-item">Coil: Pin 13 (-) &amp; Pin 14 (+)</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#9201; 14-Pin Timer Bench Tester</div>
+                  <button id="tmBaseReset" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnTmBasePower" class="ctrl-btn btn-start">Energize Coil (13-14)</button>
+                  <button id="btnTmBaseOff" class="ctrl-btn btn-stop">Cut Coil Power</button>
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>Dial Time Setting (ON-Delay)</span>
+                    <span id="tmBasePresetVal" class="slider-val">4 s</span>
+                  </div>
+                  <input id="tmBaseSlider" type="range" min="2" max="10" value="4" />
+                </div>
+                <div class="plc-io-grid">
+                  <div class="io-box">
+                    <h6>Pin Mapping</h6>
+                    <div class="io-row"><span>Coil Supply</span><span style="font-family:var(--font-mono);">13 (-), 14 (+)</span></div>
+                    <div class="io-row"><span>Common (COM)</span><span style="font-family:var(--font-mono);">9, 10, 11, 12</span></div>
+                  </div>
+                  <div class="io-box">
+                    <h6>Output Poles</h6>
+                    <div class="io-row"><span>Normally Closed</span><span style="font-family:var(--font-mono);color:#d97706;">1, 2, 3, 4</span></div>
+                    <div class="io-row"><span>Normally Open</span><span style="font-family:var(--font-mono);color:#059669;">5, 6, 7, 8</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 2: Timer + Relay + Start/Stop PB Simulation -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 04 &middot; Timer + Relay</div>
+                <h2 class="slide-title">On-Delay Timer &amp; Relay Control</h2>
+                <p class="slide-subtitle">Start PB latches R1 &rarr; Timer T1 delays load activation; Stop PB resets.</p>
+              </div>
+              <button class="scroll-cue" data-next-slide>Traffic Light &darr;</button>
+            </div>
+            <div id="tmRelBanner" class="status-banner standby">
+              <div class="status-left"><span>&#9201;</span><span id="tmRelText">STANDBY — Press Start PB to latch Relay R1 and start Timer T1.</span></div>
+              <div id="tmRelRight" class="status-right">T1: 0.0s / 5.0s</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">Start/Stop PB + Relay R1 Latch + Timer T1 Delayed Load Activation</div>
+                    <div id="tmRelCanvasState" class="canvas-state">R1: OFF &middot; LOAD: OFF</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="tmRelSvg"></div>
+                <div id="tmRelFlow" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Energized Path</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Standby / Timing</span>
+                  <span class="legend-item">&#9660; Live Animated Push Buttons</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#9201; Timer-Relay Station</div>
+                  <button id="tmRelReset" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnTmRelStart" class="ctrl-btn btn-start">Start PB (Latch R1)</button>
+                  <button id="btnTmRelStop" class="ctrl-btn btn-stop">Stop PB (NC)</button>
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>On-Delay Timer Preset (T1)</span>
+                    <span id="tmRelPresetVal" class="slider-val">5 s</span>
+                  </div>
+                  <input id="tmRelSlider" type="range" min="2" max="15" value="5" />
+                </div>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="tmRelIcon" class="motor-rotor">LD</div>
+                    <div class="motor-info">
+                      <h4>Delayed Output Load / Motor</h4>
+                      <p id="tmRelSpec">STOPPED &middot; Waiting for Start PB</p>
+                    </div>
+                  </div>
+                  <div id="tmRelBadge" class="motor-badge">OFF</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3: Single-Line Traffic Light Control -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 04 &middot; Traffic Light</div>
+                <h2 class="slide-title">Single-Line Traffic Light Controller</h2>
+                <p class="slide-subtitle">Cascaded timer sequence: RED (T1) &rarr; GREEN (T2) &rarr; YELLOW (T3).</p>
+              </div>
+            </div>
+            <div id="tlStatusBanner" class="status-banner standby">
+              <div class="status-left"><span id="tlStatusIcon">&#128678;</span><span id="tlStatusText">TRAFFIC CONTROLLER STANDBY</span></div>
+              <div id="tlStatusRight" class="status-right">STATE: OFF</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">Single-Line Timer Relay Ladder (T1 Red &rarr; T2 Green &rarr; T3 Yellow) + Live Signal Pole</div>
+                    <div id="tlCanvasState" class="canvas-state">SIGNAL: STANDBY</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="tlSvgContainer"></div>
+                <div id="tlFlowBox" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Energized Timer / Coil</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Standby 24V</span>
+                  <span class="legend-item">Single-Line Loop: Red &rarr; Green &rarr; Yellow</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#128678; Traffic Control Panel</div>
+                  <button id="tlResetBtn" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnTlStart" class="ctrl-btn btn-start">Start Auto Cycle</button>
+                  <button id="btnTlStop" class="ctrl-btn btn-stop">Stop System</button>
+                </div>
+                <button id="btnTlNight" class="ctrl-btn btn-amber">&#127769; Night Blink Mode (Yellow): OFF</button>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>Red / Green Timer Preset</span>
+                    <span id="tlDurVal" class="slider-val">5 s</span>
+                  </div>
+                  <input id="tlDurSlider" type="range" min="3" max="10" value="5" />
+                </div>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="tlSignalIcon" class="motor-rotor">OFF</div>
+                    <div class="motor-info">
+                      <h4>Single-Line Signal Status</h4>
+                      <p id="tlSignalSpec">SYSTEM STOPPED</p>
+                    </div>
+                  </div>
+                  <div id="tlSignalBadge" class="motor-badge">OFF</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           DECK 5: COUNTER CONTROL (Slide 1: Counter Base | Slide 2: Sensor+Relay+Start/Stop Sim)
+           ================================================================ -->
+      <div class="category-deck" data-deck="counter" data-title="05 · Counter Control (Base Wiring & Sensor-Relay Simulation)">
+        <!-- Slide 1: Counter Base & Connection Diagram -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 05 &middot; Counter Base</div>
+                <h2 class="slide-title">8-Pin Digital Preset Counter &amp; Sensor Wiring</h2>
+                <p class="slide-subtitle">Power: 2, 7 | NPN Sensor: +12V (4), CP (3), 0V (1) | Relay Out: 8-COM, 5-NC, 6-NO.</p>
+              </div>
+              <button class="scroll-cue" data-next-slide>Conveyor Sim &darr;</button>
+            </div>
+            <div id="cntBaseBanner" class="status-banner standby">
+              <div class="status-left"><span>&#128290;</span><span id="cntBaseText">COUNTER BASE READY — Click Test Sensor Pulse to watch CP pin count up &amp; trip Relay Out (8-6)!</span></div>
+              <div id="cntBaseRight" class="status-right">PV: 3 &middot; CV: 0</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">8-Pin Industrial Counter Base (DH48S / Autonics Style) + 3-Wire Proximity Sensor Wiring</div>
+                    <div id="cntBaseCanvasState" class="canvas-state">OUTPUT RELAY: NC (8-5 CLOSED)</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="cntBaseSvg"></div>
+                <div id="cntBaseFlow" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Active Signal / Output NO</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Power / Standby</span>
+                  <span class="legend-item"><span class="legend-line blue"></span> 0V / Sensor Signal</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#128290; Counter Base Pin Tester</div>
+                  <button id="cntBaseReset" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnCntBasePulse" class="ctrl-btn btn-start">+ Test Sensor Pulse (CP)</button>
+                  <button id="btnCntBaseClr" class="ctrl-btn btn-stop">Trigger Reset Pin (RST)</button>
+                </div>
+                <div class="plc-io-grid">
+                  <div class="io-box">
+                    <h6>Power &amp; Sensor Pins</h6>
+                    <div class="io-row"><span>220V Supply</span><span style="font-family:var(--font-mono);">Pin 2 &amp; Pin 7</span></div>
+                    <div class="io-row"><span>Sensor +12V / 0V</span><span style="font-family:var(--font-mono);">Pin 4 / Pin 1</span></div>
+                    <div class="io-row"><span>Count Input (CP)</span><span style="font-family:var(--font-mono);color:#2563eb;">Pin 3</span></div>
+                  </div>
+                  <div class="io-box">
+                    <h6>Relay Output Pins</h6>
+                    <div class="io-row"><span>Common (COM)</span><span style="font-family:var(--font-mono);">Pin 8</span></div>
+                    <div class="io-row"><span>Normally Closed</span><span style="font-family:var(--font-mono);color:#d97706;">Pin 5 (8-5)</span></div>
+                    <div class="io-row"><span>Normally Open</span><span style="font-family:var(--font-mono);color:#059669;">Pin 6 (8-6)</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 2: Counter + Sensor + Relay + Start/Stop PB Live Simulation -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 05 &middot; Conveyor Counter</div>
+                <h2 class="slide-title">Conveyor Batch Counter (Sensor + Relay)</h2>
+                <p class="slide-subtitle">Start/Stop PB controls R1 conveyor; photo-sensor counts to preset PV.</p>
+              </div>
+            </div>
+            <div id="cntStatusBanner" class="status-banner standby">
+              <div class="status-left"><span id="cntStatusIcon">&#128230;</span><span id="cntStatusText">SYSTEM STOPPED — Press Start PB to latch Relay R1 and start conveyor!</span></div>
+              <div id="cntStatusRight" class="status-right">CV: 0 / PV: 5</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">Start/Stop PB + Relay R1 + Photo-Sensor I0.2 + CTU Counter Batch Control</div>
+                    <div id="cntCanvasState" class="canvas-state">CONVEYOR: STOPPED (0 / 5)</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="cntSvgContainer"></div>
+                <div id="cntFlowBox" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Relay R1 / Active Signal</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Standby / Batch Complete</span>
+                  <span class="legend-item">Start PB &rarr; R1 Latch &rarr; Sensor Counts</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#128230; Conveyor &amp; Counter Station</div>
+                  <button id="cntResetBtn" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnCntStart" class="ctrl-btn btn-start">Start PB (Latch R1)</button>
+                  <button id="btnCntStop" class="ctrl-btn btn-stop">Stop PB (NC)</button>
+                  <button id="btnCntPulse" class="ctrl-btn btn-neutral">+ Sense Box (Sensor)</button>
+                  <button id="btnCntAuto" class="ctrl-btn btn-amber">&#9654; Auto Feed: OFF</button>
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>Counter Preset Value (PV)</span>
+                    <span id="cntPresetVal" class="slider-val">5 boxes</span>
+                  </div>
+                  <input id="cntPresetSlider" type="range" min="3" max="10" value="5" />
+                </div>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="cntBoxIcon" class="motor-rotor">0/5</div>
+                    <div class="motor-info">
+                      <h4>Conveyor &amp; Counter Output</h4>
+                      <p id="cntSpec">STOPPED &middot; Total Batches: 0</p>
+                    </div>
+                  </div>
+                  <div id="cntBadge" class="motor-badge">STOP</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           DECK 6: VFD DRIVE (Slide 1: Theory | Slide 2: Live VFD Sim)
+           ================================================================ -->
+      <div class="category-deck" data-deck="vfd" data-title="06 · VFD (Variable Frequency Drive)">
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 06 &middot; VFD Theory</div>
+                <h2 class="slide-title">Variable Frequency Drive (VFD) Architecture</h2>
+                <p class="slide-subtitle">Rectifier, DC Bus &amp; IGBT PWM Inverter stages with constant V/f control.</p>
+              </div>
+              <button class="scroll-cue" data-next-slide>VFD Simulator &darr;</button>
+            </div>
+            <div class="theory-grid">
+              <div class="theory-card">
+                <h4>&#9889; 3 Internal Stages</h4>
+                <ul>
+                  <li><strong>1. Rectifier:</strong> Converts 3-Phase AC (415V, 50Hz) into DC.</li>
+                  <li><strong>2. DC Bus (Filter):</strong> Capacitors smooth DC voltage (~580V DC).</li>
+                  <li><strong>3. IGBT Inverter:</strong> High-speed PWM switches create variable-frequency AC.</li>
+                </ul>
+              </div>
+              <div class="theory-card">
+                <h4>&#128200; Speed &amp; V/f Law</h4>
+                <p>Motor synchronous speed is governed by:</p>
+                <p style="font-family:var(--font-mono);font-weight:800;color:#0f172a;margin:8px 0;">Ns = (120 &times; f) / P</p>
+                <p>Constant <strong>V/f ratio</strong> (415V / 50Hz = <strong>8.3 V/Hz</strong>) keeps motor torque steady.</p>
+              </div>
+              <div class="theory-card">
+                <h4>&#128640; Industrial Advantages</h4>
+                <ul>
+                  <li><strong>Soft Start &amp; Stop:</strong> Eliminates 6&times; high inrush current.</li>
+                  <li><strong>Energy Saving:</strong> Saves 30–50% electricity on pumps &amp; fans.</li>
+                  <li><strong>Built-in Protection:</strong> Overcurrent &amp; thermal overload trip.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 06 &middot; VFD Simulator</div>
+                <h2 class="slide-title">VFD Speed &amp; 3-Phase Waveform Control</h2>
+                <p class="slide-subtitle">Frequency reference (5–50Hz), pole selection &amp; soft accel/decel ramp.</p>
+              </div>
+            </div>
+            <div id="vfdStatusBanner" class="status-banner standby">
+              <div class="status-left"><span id="vfdStatusIcon">&#9889;</span><span id="vfdStatusText">VFD READY</span></div>
+              <div id="vfdStatusRight" class="status-right">V/f Ratio: 8.3 V/Hz</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">VFD Power Stage &amp; Live 3-Phase Inverter Output</div>
+                    <div id="vfdCanvasState" class="canvas-state">DRIVE: READY (0.0 Hz)</div>
+                  </div>
+                </div>
+                <div class="vfd-readout-grid">
+                  <div class="vfd-meter"><div id="vfdDispHz" class="m-val">0.0 Hz</div><div class="m-lbl">Output Freq</div></div>
+                  <div class="vfd-meter"><div id="vfdDispRpm" class="m-val">0 RPM</div><div class="m-lbl">Sync Speed</div></div>
+                  <div class="vfd-meter"><div id="vfdDispVolt" class="m-val">0 V</div><div class="m-lbl">Output Volt</div></div>
+                  <div class="vfd-meter"><div id="vfdDispAmp" class="m-val">0.0 A</div><div class="m-lbl">Load Current</div></div>
+                </div>
+                <div class="svg-wrap" id="vfdSvgContainer"></div>
+                <div id="vfdFlowBox" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Phase U</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Phase V</span>
+                  <span class="legend-item"><span class="legend-line blue"></span> Phase W</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#127899; VFD Operator Keypad</div>
+                  <button id="vfdResetBtn" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-3">
+                  <button id="btnVfdFwd" class="ctrl-btn btn-start">RUN FWD</button>
+                  <button id="btnVfdStop" class="ctrl-btn btn-stop">STOP</button>
+                  <button id="btnVfdRev" class="ctrl-btn btn-neutral">RUN REV</button>
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>Frequency Reference (Hz)</span>
+                    <span id="vfdFreqTargetVal" class="slider-val">35.0 Hz</span>
+                  </div>
+                  <input id="vfdFreqSlider" type="range" min="5" max="50" step="1" value="35" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>Motor Poles (P)</span>
+                    <span id="vfdPoleVal" class="slider-val">4-Pole (1500 RPM @ 50Hz)</span>
+                  </div>
+                  <div class="btn-grid-3" id="vfdPoleButtons">
+                    <button class="ctrl-btn btn-neutral" data-poles="2">2-Pole</button>
+                    <button class="ctrl-btn btn-neutral active" data-poles="4">4-Pole</button>
+                    <button class="ctrl-btn btn-neutral" data-poles="6">6-Pole</button>
+                  </div>
+                </div>
+                <button id="btnVfdFault" class="ctrl-btn btn-danger-outline">Simulate Overcurrent Fault (OC)</button>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="vfdMotorRotor" class="motor-rotor">M3~</div>
+                    <div class="motor-info">
+                      <h4>VFD-Driven 3-Phase Motor</h4>
+                      <p id="vfdMotorSpec">STOPPED &middot; 0 RPM</p>
+                    </div>
+                  </div>
+                  <div id="vfdMotorBadge" class="motor-badge">READY</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           DECK 7: PLC AUTOMATION (Slide 1: Theory | Slide 2: Live PLC Tank Sim)
+           ================================================================ -->
+      <div class="category-deck" data-deck="plc" data-title="07 · PLC (Programmable Logic Controller)">
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 07 &middot; PLC Theory</div>
+                <h2 class="slide-title">PLC Hardware &amp; Scan Cycle</h2>
+                <p class="slide-subtitle">Input scan, ladder logic execution &amp; output update loop.</p>
+              </div>
+              <button class="scroll-cue" data-next-slide>PLC Tank Sim &darr;</button>
+            </div>
+            <div class="theory-grid">
+              <div class="theory-card">
+                <h4>&#128260; The 3-Step PLC Scan Cycle</h4>
+                <ul>
+                  <li><strong>1. Input Scan:</strong> Reads field sensors &amp; push buttons (<code>I0.0–I0.7</code>).</li>
+                  <li><strong>2. Program Execution:</strong> Solves IEC 61131-3 Ladder Logic rungs top-to-bottom.</li>
+                  <li><strong>3. Output Update:</strong> Energizes field actuators — pumps, solenoids, lamps (<code>Q0.0–Q0.7</code>).</li>
+                </ul>
+              </div>
+              <div class="theory-card">
+                <h4>&#128187; Key PLC Components</h4>
+                <ul>
+                  <li><strong>Power Supply:</strong> 24V DC regulated industrial supply.</li>
+                  <li><strong>CPU &amp; Memory:</strong> Executes logic and stores timers, counters, and memory bits.</li>
+                  <li><strong>Digital / Analog I/O:</strong> Optical isolation protects CPU from field surges.</li>
+                </ul>
+              </div>
+              <div class="theory-card">
+                <h4>&#127754; Automated Tank Hysteresis</h4>
+                <p>Monitors <strong>Low Sensor (20%)</strong> and <strong>High Sensor (85%)</strong>. When water drops &le;20%, Fill Pump <code>Q0.0</code> latches ON until 85%.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 07 &middot; PLC Simulator</div>
+                <h2 class="slide-title">Automated Water Tank Level PLC</h2>
+                <p class="slide-subtitle">CPU RUN/STOP, digital I/O LEDs &amp; hysteresis pump control (20%–85%).</p>
+              </div>
+            </div>
+            <div id="plcStatusBanner" class="status-banner running">
+              <div class="status-left"><span id="plcStatusIcon">&#128187;</span><span id="plcStatusText">PLC IN RUN MODE</span></div>
+              <div id="plcStatusRight" class="status-right">SCAN: 2.4 ms &middot; CPU RUN</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">PLC Ladder Program (NW1–NW3) + Live Process Tank</div>
+                    <div id="plcCanvasState" class="canvas-state is-live">CPU: RUN &middot; LEVEL: 25%</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="plcSvgContainer"></div>
+                <div id="plcFlowBox" class="flow-terminal"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Logic TRUE (1)</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Standby / Armed</span>
+                  <span class="legend-item">Low: &le;20% &middot; High: &ge;85%</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#128187; PLC CPU &amp; Operator Panel</div>
+                  <button id="plcResetBtn" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-3">
+                  <button id="btnPlcCpu" class="ctrl-btn btn-start">CPU: RUN</button>
+                  <button id="btnPlcStart" class="ctrl-btn btn-amber">Start (I0.0)</button>
+                  <button id="btnPlcStop" class="ctrl-btn btn-stop">Stop (I0.1)</button>
+                </div>
+                <button id="btnPlcDrain" class="ctrl-btn btn-neutral">Open Drain Valve (Consume Water): OFF</button>
+                <div class="plc-io-grid">
+                  <div class="io-box">
+                    <h6>Digital Inputs (DI)</h6>
+                    <div class="io-row"><span>I0.0 Auto Start</span><span id="ledI00" class="led"></span></div>
+                    <div class="io-row"><span>I0.1 Auto Stop</span><span id="ledI01" class="led on-green"></span></div>
+                    <div class="io-row"><span>I0.2 Low (&le;20%)</span><span id="ledI02" class="led"></span></div>
+                    <div class="io-row"><span>I0.3 High (&ge;85%)</span><span id="ledI03" class="led"></span></div>
+                  </div>
+                  <div class="io-box">
+                    <h6>Digital Outputs (DO)</h6>
+                    <div class="io-row"><span>Q0.0 Fill Pump</span><span id="ledQ00" class="led"></span></div>
+                    <div class="io-row"><span>Q0.1 Drain Valve</span><span id="ledQ01" class="led"></span></div>
+                    <div class="io-row"><span>Q0.2 Tank Full LED</span><span id="ledQ02" class="led"></span></div>
+                    <div class="io-row"><span>M0.0 Auto Active</span><span id="ledM00" class="led"></span></div>
+                  </div>
+                </div>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="plcPumpIcon" class="motor-rotor">P1</div>
+                    <div class="motor-info">
+                      <h4>Automated Fill Pump (Q0.0)</h4>
+                      <p id="plcPumpSpec">IDLE &middot; Tank Level: 25%</p>
+                    </div>
+                  </div>
+                  <div id="plcPumpBadge" class="motor-badge">IDLE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div><!-- /stage-wrap -->
+  </div><!-- /app-shell -->
+
+  <!-- Modular Simulation Scripts -->
+  <script src="js/sim-house.js"></script>
+  <script src="js/sim-motor.js"></script>
+  <script src="js/sim-relay.js"></script>
+  <script src="js/sim-timer.js"></script>
+  <script src="js/sim-counter.js"></script>
+  <script src="js/sim-vfd.js"></script>
+  <script src="js/sim-plc.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
