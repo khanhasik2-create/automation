@@ -275,10 +275,10 @@
     {
       member: 4, num: 20, tag: 'Slide 20 · Conclusion',
       title: 'HMI SCADA Integration & Attachment Key Takeaways',
-      subtitle: 'Summary of 3 months of practical automation skills before our Future Project showcase.',
+      subtitle: 'Summary of practical industrial automation skills gained during our 3-month attachment.',
       cards: [
         { h: 'Skills Mastered in 3 Months', list: ['Domestic safety wiring, MCB/RCCB fault protection, and distribution board assembly.', 'Full 3-phase motor control: DOL, Forward/Reverse, Star-Delta, and VFD speed drives.', 'Industrial relay interlocking, ATS panels, 14-pin timers, counters, and S7-1200 PLC/HMI.'] },
-        { h: 'Next: Our Future Unique Project (Slides 21–22)', list: ['Combining everything we learned into one smart, real-world industrial innovation.', 'Next scroll reveals our Future Project Plan, Flowchart, and Live SCADA Simulation!', 'Thank you to Sherpur Polytechnic Institute faculty & our attachment instructors.'] }
+        { h: 'Future Innovation Project', list: ['Integrating Solar Priority, Zero-Downtime ATS, VFD, and S7-1200 PLC into one smart factory system.', 'Complete architecture flowchart and real-time SCADA simulation presented next.', 'Special thanks to Sherpur Polytechnic Institute faculty & our attachment instructors.'] }
       ],
       example: 'An HMI touchscreen acts as the operator dashboard — letting one engineer start, monitor, and troubleshoot an entire factory floor (motors, tanks, counters, alarms) from a single screen.'
     }
@@ -338,17 +338,17 @@
             <h2 style="font-size:clamp(22px,2.8vw,34px);margin-bottom:8px;">
               Industrial <span>Automation</span>, Motor Control, VFD &amp; <span>PLC/HMI</span>
             </h2>
-            <p style="margin-bottom:14px;font-size:14px;">
-              5-Member Group Presentation (20 Technical Slides + Future Unique Project &amp; Live Circuit Simulators). Click any member below or scroll down to begin!
+            <p style="margin-bottom:14px;font-size:14.5px;">
+              Department of Electrical Technology &mdash; Practical Training on House Wiring, 3-Phase Motor Control, Relay Logic, VFD &amp; Siemens S7-1200 PLC.
             </p>
 
             <div class="team-grid-5">${teamCards}</div>
 
             <div class="cover-actions" style="margin-bottom:0;">
-              <span class="cover-section-lbl">5 Presenters &times; 4 Slides = 20 Slides + Future Project (Slides 21–22)</span>
+              <span class="cover-section-lbl">Electrical Technology &middot; Industrial Attachment</span>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button class="ctrl-btn btn-start" data-pres-slide="1" style="padding:8px 18px;font-size:12.5px;">Start Slide 1 (Member 1) &darr;</button>
-                <button class="ctrl-btn btn-amber" data-pres-slide="21" style="padding:8px 16px;font-size:12.5px;">Future Project (Slide 21) &rarr;</button>
+                <button class="ctrl-btn btn-start" data-pres-slide="1" style="padding:8px 18px;font-size:12.5px;">Start Presentation &darr;</button>
+                <button class="ctrl-btn btn-amber" data-pres-slide="21" style="padding:8px 16px;font-size:12.5px;">Future Project &rarr;</button>
               </div>
             </div>
           </div>
