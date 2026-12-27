@@ -239,5 +239,86 @@
   });
 
   render();
+
+  // ==========================================================================
+  // SLIDE 1: LIVE HOME LOAD & CABLE / MCB CALCULATOR + ANIMATED BUSBAR
+  // ==========================================================================
+  const loads = {
+    light:  { label: 'LED Lights', watts: 36,   on: true  },
+    fan:    { label: 'Ceiling Fan', watts: 75,  on: true  },
+    fridge: { label: 'Fridge', watts: 250,      on: false },
+    pump:   { label: 'Water Pump', watts: 750,  on: false },
+    ac:     { label: 'Split AC 1.5T', watts: 1500, on: false }
+  };
+
+  const hcSvg = document.getElementById('hcSvgContainer');
+  const hcState = document.getElementById('hcCanvasState');
+  const hcFormula = document.getElementById('hcFormulaBox');
+  const hcBtns = document.querySelectorAll('[data-hc-load]');
+  const hcReset = document.getElementById('hcResetBtn');
+
+  if (hcSvg) {
+    function renderHc() {
+      let totalW = 0;
+      Object.values(loads).forEach(l => { if (l.on) totalW += l.watts; });
+      const amps = totalW > 0 ? totalW / (230 * 0.85) : 0;
+      const mcb = amps <= 4.5 ? '6A' : (amps <= 8 ? '10A' : (amps <= 13 ? '16A' : '25A'));
+      const cable = amps <= 8 ? '1.5 mm²' : (amps <= 15 ? '2.5 mm²' : '4.0 mm²');
+      const dly = -((Date.now() / 1000) % 2.6).toFixed(2);
+      const wLine = (d, active) => active
+        ? `<path d="${d}" class="wire-live"/><path d="${d}" class="wire-live-flow" style="animation-delay:${dly}s"/>`
+        : `<path d="${d}" class="wire-off"/>`;
+
+      const keys = Object.keys(loads);
+      const branches = keys.map((k, idx) => {
+        const l = loads[k];
+        const x = 190 + idx * 96;
+        return `
+          ${wLine(`M ${x} 52 L ${x} 96`, l.on)}
+          <rect x="${x - 36}" y="96" width="72" height="44" rx="7" fill="#111c32" stroke="${l.on ? '#10b981' : '#334155'}" stroke-width="1.8"/>
+          <text x="${x}" y="114" class="svg-label-bold" fill="${l.on ? '#34d399' : '#64748b'}" style="font-size:9px">${l.label}</text>
+          <text x="${x}" y="129" class="svg-label" fill="${l.on ? '#e2e8f0' : '#475569'}">${l.watts}W</text>
+        `;
+      }).join('');
+
+      hcSvg.innerHTML = `
+        <svg viewBox="0 0 680 152" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="26" width="106" height="52" rx="8" fill="#111c32" stroke="${totalW > 0 ? '#10b981' : '#475569'}" stroke-width="2"/>
+          <text x="67" y="47" class="svg-label-bold" fill="#fbbf24">230V MAIN DB</text>
+          <text x="67" y="64" class="svg-label" fill="#34d399">${amps.toFixed(2)} A · ${mcb}</text>
+          ${wLine('M 120 52 L 574 52', totalW > 0)}
+          ${branches}
+        </svg>
+      `;
+
+      hcState.textContent = `TOTAL: ${totalW} W · ${amps.toFixed(2)} A · MCB: ${mcb} · CABLE: ${cable}`;
+      hcFormula.textContent = `I = P / (V × PF) = ${totalW} / (230 × 0.85) = ${amps.toFixed(2)} A → Recommended: ${mcb} MCB & ${cable} Copper Cable`;
+
+      hcBtns.forEach(btn => {
+        const key = btn.getAttribute('data-hc-load');
+        const l = loads[key];
+        btn.textContent = `${l.label} (${l.watts}W): ${l.on ? 'ON' : 'OFF'}`;
+        btn.className = `ctrl-btn ${l.on ? 'btn-start' : 'btn-neutral'}`;
+      });
+    }
+
+    hcBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-hc-load');
+        loads[key].on = !loads[key].on;
+        renderHc();
+      });
+    });
+
+    if (hcReset) {
+      hcReset.addEventListener('click', () => {
+        loads.light.on = true; loads.fan.on = true;
+        loads.fridge.on = false; loads.pump.on = false; loads.ac.on = false;
+        renderHc();
+      });
+    }
+
+    renderHc();
+  }
 })();
 

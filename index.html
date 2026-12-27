@@ -13,7 +13,7 @@ live
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 
 <body>
@@ -178,6 +178,22 @@ live
             <span class="menu-sub">4 Slides &middot; S7-1200 + HMI</span>
           </span>
         </button>
+
+        <button class="menu-btn" data-category="substation">
+          <span class="menu-num">08</span>
+          <span class="menu-meta">
+            <span>11kV/415V Substation</span>
+            <span class="menu-sub">1 Slide &middot; SLD + PFI Sim</span>
+          </span>
+        </button>
+
+        <button class="menu-btn" data-category="solar">
+          <span class="menu-num">09</span>
+          <span class="menu-meta">
+            <span>Solar PV System</span>
+            <span class="menu-sub">1 Slide &middot; MPPT + Net Meter</span>
+          </span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -263,6 +279,35 @@ live
                   <li><strong>Cable Sizing:</strong> 1.5 mm&sup2; for lighting (6A–10A MCB), 2.5 mm&sup2; for power
                     sockets (16A MCB).</li>
                 </ul>
+              </div>
+            </div>
+
+            <!-- Live Animated Home Load & Cable/MCB Calculator -->
+            <div class="sim-grid" style="margin-top:16px;">
+              <div class="canvas-panel" style="padding:14px 16px;">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">Live Home Distribution Bus &amp; Load Current Animation (230V AC, PF = 0.85)</div>
+                    <div id="hcCanvasState" class="canvas-state is-live">TOTAL: 111 W &middot; 0.57 A &middot; MCB: 6A &middot; CABLE: 1.5 mm&sup2;</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="hcSvgContainer" style="margin:4px 0 6px;"></div>
+                <div id="hcFormulaBox" class="flow-terminal" style="margin-bottom:0;">
+                  I = P / (V &times; PF) = 111 / (230 &times; 0.85) = 0.57 A &rarr; Recommended: 6A MCB &amp; 1.5 mm&sup2; Cable
+                </div>
+              </div>
+              <div class="control-panel" style="padding:14px 16px;gap:10px;">
+                <div class="control-header">
+                  <div class="control-title">&#9889; Toggle Home Loads (Live Calculation)</div>
+                  <button id="hcResetBtn" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button class="ctrl-btn btn-start" data-hc-load="light">LED Lights (36W): ON</button>
+                  <button class="ctrl-btn btn-start" data-hc-load="fan">Ceiling Fan (75W): ON</button>
+                  <button class="ctrl-btn btn-neutral" data-hc-load="fridge">Fridge (250W): OFF</button>
+                  <button class="ctrl-btn btn-neutral" data-hc-load="pump">Water Pump (750W): OFF</button>
+                </div>
+                <button class="ctrl-btn btn-neutral" data-hc-load="ac">Split AC 1.5 Ton (1500W): OFF</button>
               </div>
             </div>
           </div>
@@ -1560,19 +1605,164 @@ live
         </section>
       </div>
 
+      <!-- ================================================================
+           DECK 8: 11kV / 415V INDUSTRIAL SUBSTATION LIVE SIMULATOR
+           ================================================================ -->
+      <div class="category-deck" data-deck="substation" data-title="08 · 11kV / 415V Distribution Substation Simulator">
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 08 &middot; Distribution Substation (SLD)</div>
+                <h2 class="slide-title">11kV / 415V Substation, Transformer &amp; PFI Bank Simulator</h2>
+                <p class="slide-subtitle">Live Single-Line Diagram: 11kV VCB &rarr; 500 kVA Step-Down Transformer &rarr; LT ACB &rarr; PFI Power Factor Improvement.</p>
+              </div>
+            </div>
+
+            <div id="subBanner" class="status-banner running">
+              <div class="status-left"><span>&#9889;</span><span id="subText">SUBSTATION ONLINE — 11kV VCB &amp; LT ACB Closed, 500 kVA Transformer feeding 415V LT Busbar.</span></div>
+              <div id="subRight" class="status-right">PF: 0.78 &middot; 415V LT</div>
+            </div>
+
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">11kV / 0.415kV Substation Single-Line Diagram (HT &rarr; Transformer &rarr; LT + PFI)</div>
+                    <div id="subCanvasState" class="canvas-state is-live">HT: 11kV LIVE &middot; LT: 415V LIVE</div>
+                  </div>
+                </div>
+                <div class="vfd-readout-grid">
+                  <div class="vfd-meter"><div id="subDispKva" class="m-val">320 kVA</div><div class="m-lbl">Apparent Load</div></div>
+                  <div class="vfd-meter"><div id="subDispPf" class="m-val">0.78</div><div class="m-lbl">Power Factor</div></div>
+                  <div class="vfd-meter"><div id="subDispAmp" class="m-val">445 A</div><div class="m-lbl">LT Current</div></div>
+                  <div class="vfd-meter"><div id="subDispKw" class="m-val">250 kW</div><div class="m-lbl">Active Power</div></div>
+                </div>
+                <div class="svg-wrap" id="subSvg"></div>
+                <div id="subFlow" class="flow-terminal"></div>
+              </div>
+
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#9889; Substation Switchgear Panel</div>
+                  <button id="subResetBtn" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnSubVcb" class="ctrl-btn btn-start">11kV VCB: CLOSED</button>
+                  <button id="btnSubAcb" class="ctrl-btn btn-start">LT ACB (800A): CLOSED</button>
+                </div>
+                <button id="btnSubPfi" class="ctrl-btn btn-amber">&#9889; PFI Capacitor Bank: OFF (PF 0.78)</button>
+                <button id="btnSubFault" class="ctrl-btn btn-danger-outline">Simulate 11kV Overcurrent Fault</button>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>Factory Active Load (kW)</span>
+                    <span id="subKwVal" class="slider-val">250 kW</span>
+                  </div>
+                  <input id="subKwSlider" type="range" min="50" max="420" step="10" value="250" />
+                </div>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="subIcon" class="motor-rotor running">11kV</div>
+                    <div class="motor-info">
+                      <h4>500 kVA Transformer (&Delta;-Y)</h4>
+                      <p id="subSpec">11kV / 415V &middot; Load: 64% &middot; Temp: 52&deg;C</p>
+                    </div>
+                  </div>
+                  <div id="subBadge" class="motor-badge run">LIVE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           DECK 9: SOLAR PV + MPPT + NET METERING LIVE SIMULATOR
+           ================================================================ -->
+      <div class="category-deck" data-deck="solar" data-title="09 · Solar PV, MPPT & Net Metering Simulator">
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 09 &middot; Renewable Energy</div>
+                <h2 class="slide-title">Hybrid Solar PV System, MPPT &amp; Net Metering Simulator</h2>
+                <p class="slide-subtitle">Adjust Sunlight Intensity &amp; Load to watch MPPT power generation, Battery SOC charging, and Grid Net Export!</p>
+              </div>
+            </div>
+
+            <div id="solBanner" class="status-banner running">
+              <div class="status-left"><span>&#9728;</span><span id="solText">SOLAR SURPLUS — Powering Load 100% + Exporting Extra Energy to Utility Grid!</span></div>
+              <div id="solRight" class="status-right">NET EXPORT: +1.8 kW</div>
+            </div>
+
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">5 kW Solar PV Array &rarr; MPPT Controller &rarr; Battery &rarr; Hybrid Inverter &rarr; Net Meter</div>
+                    <div id="solCanvasState" class="canvas-state is-live">SOLAR: 4.0 kW &middot; EXPORTING TO GRID</div>
+                  </div>
+                </div>
+                <div class="vfd-readout-grid">
+                  <div class="vfd-meter"><div id="solDispPv" class="m-val">4.0 kW</div><div class="m-lbl">Solar PV Out</div></div>
+                  <div class="vfd-meter"><div id="solDispLoad" class="m-val">2.2 kW</div><div class="m-lbl">Building Load</div></div>
+                  <div class="vfd-meter"><div id="solDispBat" class="m-val">82%</div><div class="m-lbl">Battery SOC</div></div>
+                  <div class="vfd-meter"><div id="solDispNet" class="m-val">+1.8 kW</div><div class="m-lbl">Net Meter</div></div>
+                </div>
+                <div class="svg-wrap" id="solSvg"></div>
+                <div id="solFlow" class="flow-terminal"></div>
+              </div>
+
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#9728; Solar &amp; Load Controls</div>
+                  <button id="solResetBtn" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>Sunlight Irradiance (%)</span>
+                    <span id="solSunVal" class="slider-val">80% (Sunny)</span>
+                  </div>
+                  <input id="solSunSlider" type="range" min="0" max="100" value="80" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>Building Load Demand (kW)</span>
+                    <span id="solLoadVal" class="slider-val">2.2 kW</span>
+                  </div>
+                  <input id="solLoadSlider" type="range" min="0.5" max="5.0" step="0.1" value="2.2" />
+                </div>
+                <button id="btnSolGrid" class="ctrl-btn btn-start">Utility Grid Net Meter: CONNECTED</button>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="solIcon" class="motor-rotor running">PV</div>
+                    <div class="motor-info">
+                      <h4>5 kW Hybrid Solar Inverter</h4>
+                      <p id="solSpec">230V AC 50Hz &middot; Efficiency: 96%</p>
+                    </div>
+                  </div>
+                  <div id="solBadge" class="motor-badge run">EXPORT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
     </div><!-- /stage-wrap -->
   </div><!-- /app-shell -->
 
   <!-- Modular Simulation Scripts -->
   <script src="js/deck-presentation.js?v=9"></script>
-  <script src="js/sim-house.js?v=9"></script>
-  <script src="js/sim-motor.js?v=9"></script>
-  <script src="js/sim-relay.js?v=9"></script>
-  <script src="js/sim-timer.js?v=9"></script>
-  <script src="js/sim-counter.js?v=9"></script>
-  <script src="js/sim-vfd.js?v=9"></script>
-  <script src="js/sim-plc-hmi.js?v=9"></script>
-  <script src="js/main.js?v=9"></script>
+  <script src="js/sim-house.js?v=10"></script>
+  <script src="js/sim-motor.js?v=10"></script>
+  <script src="js/sim-relay.js?v=10"></script>
+  <script src="js/sim-timer.js?v=10"></script>
+  <script src="js/sim-counter.js?v=10"></script>
+  <script src="js/sim-vfd.js?v=10"></script>
+  <script src="js/sim-plc-hmi.js?v=10"></script>
+  <script src="js/sim-power-systems.js?v=10"></script>
+  <script src="js/main.js?v=10"></script>
 </body>
 
 </html>
