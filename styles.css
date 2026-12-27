@@ -325,6 +325,52 @@ html, body {
   color: #0b1220;
 }
 
+/* Back to Presentation Exact-Slide Button */
+.btn-back-pres {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  background: linear-gradient(90deg, #059669, #0ea5e9);
+  color: #ffffff;
+  border-radius: 9px;
+  padding: 6px 13px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12.2px;
+  font-weight: 700;
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.32);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-back-pres.visible {
+  display: inline-flex;
+  animation: slideEnter 0.3s ease both;
+}
+
+.btn-back-pres:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 16px rgba(16, 185, 129, 0.45);
+}
+
+/* Sleek Top Slide Scroll Progress Line */
+.stage-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(226, 232, 240, 0.6);
+  overflow: hidden;
+}
+
+.stage-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #10b981, #38bdf8);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .slide-nav-controls {
   display: flex;
   align-items: center;
@@ -417,7 +463,7 @@ html, body {
 @keyframes slideEnter {
   from {
     opacity: 0;
-    transform: translateY(22px) scale(0.988);
+    transform: translateY(30px) scale(0.975);
   }
   to {
     opacity: 1;
@@ -425,9 +471,38 @@ html, body {
   }
 }
 
+@keyframes cardStagger {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .slide.in-view .slide-card,
 .slide.in-view .hero-card {
-  animation: slideEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slideEnter 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide.in-view .pres-banner {
+  animation: cardStagger 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.slide.in-view .pres-point-card:nth-child(1),
+.slide.in-view .theory-card:nth-child(1) {
+  animation: cardStagger 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.slide.in-view .pres-point-card:nth-child(2),
+.slide.in-view .theory-card:nth-child(2) {
+  animation: cardStagger 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.slide.in-view .theory-card:nth-child(3) {
+  animation: cardStagger 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
 }
 
 .slide-card {

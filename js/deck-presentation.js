@@ -341,8 +341,19 @@
     `;
 
     // --- SLIDES 1–20: 5 MEMBERS x 4 DETAILED SLIDES ---
+    const simMetaBySlide = (num, fallbackCat) => {
+      if (num <= 4) return { cat: 'house', label: 'House Wiring Simulator' };
+      if (num <= 8) return { cat: 'motor', label: 'Motor Control Simulator' };
+      if (num <= 12) return { cat: 'relay', label: 'Relay & ATS Simulator' };
+      if (num === 13) return { cat: 'timer', label: '14-Pin Timer Simulator' };
+      if (num === 14) return { cat: 'counter', label: 'Counter & Traffic Simulator' };
+      if (num <= 16) return { cat: 'vfd', label: 'VFD Drive Simulator' };
+      return { cat: fallbackCat || 'plc', label: 'S7-1200 PLC & HMI Simulator' };
+    };
+
     SLIDES_DATA.forEach(s => {
       const m = TEAM[s.member];
+      const sim = simMetaBySlide(s.num, m.simCat);
       const cardsHtml = s.cards.map(c => `
         <div class="pres-point-card">
           <h4>&#9889; ${c.h}</h4>
@@ -378,7 +389,7 @@
             <div class="pres-body-grid">${cardsHtml}</div>
 
             <div class="pres-footer-bar">
-              <button class="ctrl-btn btn-neutral" data-jump="${m.simCat}" style="padding:7px 14px;font-size:12px;">&#9881; Open Live ${m.topic.split(' ')[0]} Simulator &nearr;</button>
+              <button class="ctrl-btn btn-neutral" data-jump="${sim.cat}" data-return-slide="${s.num}" style="padding:7px 14px;font-size:12px;">&#9881; Open Live ${sim.label} &nearr;</button>
               <button class="scroll-cue" data-next-slide>${s.num % 4 === 0 ? 'Finish Section &amp; Handoff &darr;' : 'Next Slide &darr;'}</button>
             </div>
           </div>
@@ -693,3 +704,4 @@
   window.SPI_HANDOFF_POINTS = HANDOFF_POINTS;
   window.SPI_INSTITUTE = INSTITUTE;
 })();
+

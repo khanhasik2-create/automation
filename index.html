@@ -1,18 +1,25 @@
+live
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Industrial Automation &amp; Control Lab — Mohammad Shoriful Islam</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%2310b981'%3EIA%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%2310b981'%3EIA%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
+
 <body>
   <!-- Developer Intro Popup (5s Auto-Close + Manual Cross) -->
-  <div id="devPopupOverlay" class="dev-popup-overlay" role="dialog" aria-modal="true" aria-label="Developer Information">
+  <div id="devPopupOverlay" class="dev-popup-overlay" role="dialog" aria-modal="true"
+    aria-label="Developer Information">
     <div class="dev-popup">
       <button id="devPopupClose" class="dev-popup-close" aria-label="Close popup">&times;</button>
       <div class="dev-avatar">MS</div>
@@ -33,16 +40,19 @@
   </div>
 
   <!-- Mobile Desktop Mode & Rotate Animated Popup (Triggered on Relay Logic) -->
-  <div id="mobileTipOverlay" class="dev-popup-overlay hidden" role="dialog" aria-modal="true" aria-label="Display Recommendation">
+  <div id="mobileTipOverlay" class="dev-popup-overlay hidden" role="dialog" aria-modal="true"
+    aria-label="Display Recommendation">
     <div class="dev-popup">
       <button id="mobileTipClose" class="dev-popup-close" aria-label="Close tip">&times;</button>
-      <div class="dev-popup-badge" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);">
+      <div class="dev-popup-badge"
+        style="color:#38bdf8;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);">
         <span class="pulse-dot" style="background:#38bdf8;box-shadow:0 0 8px #38bdf8;"></span>
         Best Viewing Mode
       </div>
       <h3 style="font-size:19px;">Desktop Mode &amp; Rotate Phone</h3>
       <p style="margin-bottom:4px;font-size:12.5px;">
-        For full schematic visibility on mobile, switch browser to <strong>Desktop Site</strong> and rotate to <strong>Landscape</strong>.
+        For full schematic visibility on mobile, switch browser to <strong>Desktop Site</strong> and rotate to
+        <strong>Landscape</strong>.
       </p>
 
       <!-- Live CSS Animated Visuals: Desktop Toggle + Rotating Phone -->
@@ -68,7 +78,8 @@
   </div>
 
   <!-- Presenter Handoff Alert Modal (1st Scroll = Alert, 2nd Scroll = Proceed!) -->
-  <div id="handoffOverlay" class="dev-popup-overlay hidden" role="dialog" aria-modal="true" aria-label="Next Presenter Handoff">
+  <div id="handoffOverlay" class="dev-popup-overlay hidden" role="dialog" aria-modal="true"
+    aria-label="Next Presenter Handoff">
     <div class="dev-popup">
       <button id="handoffClose" class="dev-popup-close" aria-label="Close alert">&times;</button>
       <div id="handoffAvatar" class="dev-avatar">P2</div>
@@ -79,7 +90,8 @@
       <h3 id="handoffName" style="font-size:21px;">Next Presenter</h3>
       <p id="handoffMeta" style="margin-bottom:8px;color:#38bdf8;font-family:var(--font-mono);font-size:12px;"></p>
       <p id="handoffTopic" style="margin-bottom:18px;font-size:13px;color:#cbd5e1;"></p>
-      <button id="handoffProceed" class="ctrl-btn btn-start" style="width:100%;">Scroll Again or Click to Continue &rarr;</button>
+      <button id="handoffProceed" class="ctrl-btn btn-start" style="width:100%;">Scroll Again or Click to Continue
+        &rarr;</button>
     </div>
   </div>
 
@@ -184,13 +196,15 @@
       <header class="stage-topbar">
         <div class="stage-crumb">
           <button id="mobileMenuBtn" class="mobile-menu-btn">&#9776; Modules</button>
-          <span id="stageTitle">00 &middot; Cover &amp; Presentation Roadmap</span>
+          <button id="btnBackToPres" class="btn-back-pres">&larr; Back to Slide 1</button>
+          <span id="stageTitle">00 &middot; Sherpur Polytechnic Institute — Group Presentation</span>
         </div>
         <div class="slide-nav-controls">
           <span id="slideCounter" class="slide-counter">Slide 1 / 1</span>
           <button id="btnPrevSlide" class="slide-arrow-btn">&uarr; Prev</button>
           <button id="btnNextSlide" class="slide-arrow-btn">Next &darr;</button>
         </div>
+        <div class="stage-progress-track"><div id="stageProgressFill" class="stage-progress-fill"></div></div>
       </header>
 
       <div id="slideDots" class="slide-dots"></div>
@@ -199,7 +213,8 @@
            DECK 0: SHERPUR POLYTECHNIC INSTITUTE — 5-MEMBER GROUP PRESENTATION
            (Slide 0: Cover + 5 Members | Slides 1–20: 5x4 Slides | Slides 21–22: Future Project)
            ================================================================ -->
-      <div class="category-deck active" id="groupPresentationDeck" data-deck="overview" data-title="00 · Sherpur Polytechnic Institute — Group Presentation"></div>
+      <div class="category-deck active" id="groupPresentationDeck" data-deck="overview"
+        data-title="00 · Sherpur Polytechnic Institute — Group Presentation"></div>
 
       <!-- ================================================================
            DECK 1: HOUSE WIRING (Slide 1: Theory | Slide 2: Live Sim)
@@ -220,25 +235,33 @@
                 <h4>&#128268; Single-Phase Wire Color Codes</h4>
                 <p>Standard 230V AC, 50Hz domestic wiring uses 3 distinct conductors for safety:</p>
                 <ul>
-                  <li><span class="wire-badge wb-red">L</span> <strong>Phase / Live (Red/Brown):</strong> Carries 230V AC supply through switches &amp; breakers.</li>
-                  <li><span class="wire-badge wb-blue">N</span> <strong>Neutral (Blue/Black):</strong> Return path at ~0V potential to complete the circuit.</li>
-                  <li><span class="wire-badge wb-green">PE</span> <strong>Earth (Green/Yellow):</strong> Safety path discharging leakage current to ground.</li>
+                  <li><span class="wire-badge wb-red">L</span> <strong>Phase / Live (Red/Brown):</strong> Carries 230V
+                    AC supply through switches &amp; breakers.</li>
+                  <li><span class="wire-badge wb-blue">N</span> <strong>Neutral (Blue/Black):</strong> Return path at
+                    ~0V potential to complete the circuit.</li>
+                  <li><span class="wire-badge wb-green">PE</span> <strong>Earth (Green/Yellow):</strong> Safety path
+                    discharging leakage current to ground.</li>
                 </ul>
               </div>
               <div class="theory-card">
                 <h4>&#128737; Protection Devices (MCB vs RCCB)</h4>
                 <ul>
-                  <li><strong>MCB (Miniature Circuit Breaker):</strong> Protects cables from <em>Overload</em> and <em>Short Circuit</em>.</li>
-                  <li><strong>RCCB / ELCB (30mA):</strong> Detects earth leakage (&ge;30mA) and trips in &lt;40ms to save human life.</li>
-                  <li><strong>Safety Rule:</strong> Always place switches and MCB on the <strong>Phase (Live)</strong> wire.</li>
+                  <li><strong>MCB (Miniature Circuit Breaker):</strong> Protects cables from <em>Overload</em> and
+                    <em>Short Circuit</em>.</li>
+                  <li><strong>RCCB / ELCB (30mA):</strong> Detects earth leakage (&ge;30mA) and trips in &lt;40ms to
+                    save human life.</li>
+                  <li><strong>Safety Rule:</strong> Always place switches and MCB on the <strong>Phase (Live)</strong>
+                    wire.</li>
                 </ul>
               </div>
               <div class="theory-card">
                 <h4>&#128161; Parallel Loads &amp; Two-Way Switching</h4>
                 <ul>
                   <li><strong>Parallel Connection:</strong> Every home load receives full 230V independently.</li>
-                  <li><strong>Two-Way Staircase:</strong> Two SPDT switches connected via 2 traveler wires control 1 lamp from 2 floors.</li>
-                  <li><strong>Cable Sizing:</strong> 1.5 mm&sup2; for lighting (6A–10A MCB), 2.5 mm&sup2; for power sockets (16A MCB).</li>
+                  <li><strong>Two-Way Staircase:</strong> Two SPDT switches connected via 2 traveler wires control 1
+                    lamp from 2 floors.</li>
+                  <li><strong>Cable Sizing:</strong> 1.5 mm&sup2; for lighting (6A–10A MCB), 2.5 mm&sup2; for power
+                    sockets (16A MCB).</li>
                 </ul>
               </div>
             </div>
@@ -255,7 +278,8 @@
               </div>
             </div>
             <div id="houseStatusBanner" class="status-banner standby">
-              <div class="status-left"><span id="houseStatusIcon">&#9889;</span><span id="houseStatusText">STANDBY</span></div>
+              <div class="status-left"><span id="houseStatusIcon">&#9889;</span><span
+                  id="houseStatusText">STANDBY</span></div>
               <div id="houseStatusRight" class="status-right">230V AC &middot; 50Hz</div>
             </div>
             <div class="sim-grid">
@@ -309,7 +333,8 @@
       <!-- ================================================================
            DECK 2: MOTOR CONTROLLING (Slide 1: DOL | Slide 2: FWD/REV | Slide 3: Star-Delta)
            ================================================================ -->
-      <div class="category-deck" data-deck="motor" data-title="02 · Industrial Motor Controlling (DOL · F/R · Star-Delta)">
+      <div class="category-deck" data-deck="motor"
+        data-title="02 · Industrial Motor Controlling (DOL · F/R · Star-Delta)">
         <!-- Slide 1: DOL Starter (Full Power + Control Ladder) -->
         <section class="slide">
           <div class="slide-card">
@@ -322,14 +347,16 @@
               <button class="scroll-cue" data-next-slide>Forward / Reverse &darr;</button>
             </div>
             <div id="dolStatusBanner" class="status-banner standby">
-              <div class="status-left"><span id="dolStatusIcon">&#9881;</span><span id="dolStatusText">STANDBY</span></div>
+              <div class="status-left"><span id="dolStatusIcon">&#9881;</span><span id="dolStatusText">STANDBY</span>
+              </div>
               <div id="dolStatusRight" class="status-right">TON T1: Ready</div>
             </div>
             <div class="sim-grid">
               <div class="canvas-panel">
                 <div class="canvas-header">
                   <div>
-                    <div id="dolCanvasTitle" class="canvas-title">IEC 3-Phase DOL Power Circuit — Live KM1 Contactor Blades &amp; 6-Terminal Motor</div>
+                    <div id="dolCanvasTitle" class="canvas-title">IEC 3-Phase DOL Power Circuit — Live KM1 Contactor
+                      Blades &amp; 6-Terminal Motor</div>
                     <div id="dolCanvasState" class="canvas-state">KM1: STANDBY</div>
                   </div>
                   <div class="canvas-tabs" id="dolViewTabs">
@@ -391,14 +418,16 @@
               <button class="scroll-cue" data-next-slide>Star-Delta Starter &darr;</button>
             </div>
             <div id="frStatusBanner" class="status-banner standby">
-              <div class="status-left"><span id="frStatusIcon">&#8644;</span><span id="frStatusText">STANDBY</span></div>
+              <div class="status-left"><span id="frStatusIcon">&#8644;</span><span id="frStatusText">STANDBY</span>
+              </div>
               <div id="frStatusRight" class="status-right">INTERLOCK: SAFE</div>
             </div>
             <div class="sim-grid">
               <div class="canvas-panel">
                 <div class="canvas-header">
                   <div>
-                    <div id="frCanvasTitle" class="canvas-title">IEC 3-Phase Reversing Power Circuit — Live Contactor Blades &amp; 6-Terminal Motor</div>
+                    <div id="frCanvasTitle" class="canvas-title">IEC 3-Phase Reversing Power Circuit — Live Contactor
+                      Blades &amp; 6-Terminal Motor</div>
                     <div id="frCanvasState" class="canvas-state">MOTOR: STOPPED</div>
                   </div>
                   <div class="canvas-tabs" id="frViewTabs">
@@ -450,18 +479,21 @@
               <div>
                 <div class="section-tag">Module 02 &middot; Star-Delta (Y-&Delta;)</div>
                 <h2 class="slide-title">Automatic Star-Delta Motor Starter</h2>
-                <p class="slide-subtitle">6-terminal motor startup: STAR (KM1+KM2, 33% inrush) &rarr; DELTA (KM1+KM3, 100% power).</p>
+                <p class="slide-subtitle">6-terminal motor startup: STAR (KM1+KM2, 33% inrush) &rarr; DELTA (KM1+KM3,
+                  100% power).</p>
               </div>
             </div>
             <div id="sdStatusBanner" class="status-banner standby">
-              <div class="status-left"><span id="sdStatusIcon">&#9733;</span><span id="sdStatusText">STANDBY — Press Start PB to begin Star-to-Delta startup sequence.</span></div>
+              <div class="status-left"><span id="sdStatusIcon">&#9733;</span><span id="sdStatusText">STANDBY — Press
+                  Start PB to begin Star-to-Delta startup sequence.</span></div>
               <div id="sdStatusRight" class="status-right">MODE: STOPPED</div>
             </div>
             <div class="sim-grid">
               <div class="canvas-panel">
                 <div class="canvas-header">
                   <div>
-                    <div id="sdCanvasTitle" class="canvas-title">IEC Star-Delta Power Circuit — Main (KM1), Delta (KM3) &amp; Star (KM2) Blades + 6-Terminal Motor</div>
+                    <div id="sdCanvasTitle" class="canvas-title">IEC Star-Delta Power Circuit — Main (KM1), Delta (KM3)
+                      &amp; Star (KM2) Blades + 6-Terminal Motor</div>
                     <div id="sdCanvasState" class="canvas-state">STARTER: STANDBY</div>
                   </div>
                   <div class="canvas-tabs" id="sdViewTabs">
@@ -472,7 +504,8 @@
                 <div class="svg-wrap" id="sdSvgContainer"></div>
                 <div id="sdFlowBox" class="flow-terminal standby"></div>
                 <div class="canvas-legend">
-                  <span class="legend-item"><span class="legend-line green"></span> Live Current (STAR &rarr; DELTA)</span>
+                  <span class="legend-item"><span class="legend-line green"></span> Live Current (STAR &rarr;
+                    DELTA)</span>
                   <span class="legend-item"><span class="legend-line amber"></span> Standby Supply</span>
                   <span class="legend-item"><span class="legend-line red"></span> OLR Trip / Interlock Open</span>
                 </div>
@@ -521,12 +554,14 @@
               <div>
                 <div class="section-tag">Module 03 &middot; Relay Locking</div>
                 <h2 class="slide-title">Relay Holding / Self-Locking Circuit</h2>
-                <p class="slide-subtitle">Momentary Start PB latches R1 via parallel R1-NO contact; Stop PB releases.</p>
+                <p class="slide-subtitle">Momentary Start PB latches R1 via parallel R1-NO contact; Stop PB releases.
+                </p>
               </div>
               <button class="scroll-cue" data-next-slide>3-Relay Interlock &darr;</button>
             </div>
             <div id="rlLockBanner" class="status-banner standby">
-              <div class="status-left"><span>&#128274;</span><span id="rlLockText">STANDBY — Press Start PB to lock Relay R1.</span></div>
+              <div class="status-left"><span>&#128274;</span><span id="rlLockText">STANDBY — Press Start PB to lock
+                  Relay R1.</span></div>
               <div id="rlLockRight" class="status-right">R1: OFF</div>
             </div>
             <div class="sim-grid">
@@ -576,19 +611,22 @@
               <div>
                 <div class="section-tag">Module 03 &middot; Self-Interlocking</div>
                 <h2 class="slide-title">3-Relay Priority Interlock Circuit</h2>
-                <p class="slide-subtitle">PB1 latches R1 &amp; R2 ON; PB3 latches R3 ON and cuts off R1 &amp; R2 via R3-NC.</p>
+                <p class="slide-subtitle">PB1 latches R1 &amp; R2 ON; PB3 latches R3 ON and cuts off R1 &amp; R2 via
+                  R3-NC.</p>
               </div>
               <button class="scroll-cue" data-next-slide>ATS Transfer Switch &darr;</button>
             </div>
             <div id="rlIntBanner" class="status-banner standby">
-              <div class="status-left"><span>&#128257;</span><span id="rlIntText">STANDBY — Press PB1 (R1+R2 ON) or PB3 (R3 Priority Override).</span></div>
+              <div class="status-left"><span>&#128257;</span><span id="rlIntText">STANDBY — Press PB1 (R1+R2 ON) or PB3
+                  (R3 Priority Override).</span></div>
               <div id="rlIntRight" class="status-right">R1:0 &middot; R2:0 &middot; R3:0</div>
             </div>
             <div class="sim-grid">
               <div class="canvas-panel">
                 <div class="canvas-header">
                   <div>
-                    <div class="canvas-title">3-Relay Priority Interlock Ladder (PB1 &rarr; R1 &amp; R2 ON | PB3 &rarr; R3-NC Cuts R1 &amp; R2)</div>
+                    <div class="canvas-title">3-Relay Priority Interlock Ladder (PB1 &rarr; R1 &amp; R2 ON | PB3 &rarr;
+                      R3-NC Cuts R1 &amp; R2)</div>
                     <div id="rlIntCanvasState" class="canvas-state">ALL RELAYS: OFF</div>
                   </div>
                 </div>
@@ -620,8 +658,10 @@
                   </div>
                   <div class="io-box">
                     <h6>Interlock State</h6>
-                    <div class="io-row"><span>R3-NC Contact</span><span id="txtIntR3Nc" style="font-family:var(--font-mono);color:#059669;">CLOSED</span></div>
-                    <div class="io-row"><span>Active Group</span><span id="txtIntGroup" style="font-family:var(--font-mono);">NONE</span></div>
+                    <div class="io-row"><span>R3-NC Contact</span><span id="txtIntR3Nc"
+                        style="font-family:var(--font-mono);color:#059669;">CLOSED</span></div>
+                    <div class="io-row"><span>Active Group</span><span id="txtIntGroup"
+                        style="font-family:var(--font-mono);">NONE</span></div>
                   </div>
                 </div>
               </div>
@@ -636,19 +676,22 @@
               <div>
                 <div class="section-tag">Module 03 &middot; ATS Panel</div>
                 <h2 class="slide-title">ATS — Automatic Transfer Switch (Main Grid &harr; Generator)</h2>
-                <p class="slide-subtitle">Voltage relay detects grid failure, auto-starts generator, waits 3s warm-up &amp; transfers load safely with electrical interlock.</p>
+                <p class="slide-subtitle">Voltage relay detects grid failure, auto-starts generator, waits 3s warm-up
+                  &amp; transfers load safely with electrical interlock.</p>
               </div>
               <button class="scroll-cue" data-next-slide>Safety E-Stop &amp; Alarm &darr;</button>
             </div>
             <div id="atsBanner" class="status-banner running">
-              <div class="status-left"><span>&#9889;</span><span id="atsText">MAIN GRID NORMAL — Load powered by Utility Grid (KM_GRID Closed, KM_GEN Interlocked Open).</span></div>
+              <div class="status-left"><span>&#9889;</span><span id="atsText">MAIN GRID NORMAL — Load powered by Utility
+                  Grid (KM_GRID Closed, KM_GEN Interlocked Open).</span></div>
               <div id="atsRight" class="status-right">SOURCE: MAIN GRID</div>
             </div>
             <div class="sim-grid">
               <div class="canvas-panel">
                 <div class="canvas-header">
                   <div>
-                    <div class="canvas-title">ATS Power &amp; Interlock Relay Schematic (Utility Grid &harr; Standby Generator)</div>
+                    <div class="canvas-title">ATS Power &amp; Interlock Relay Schematic (Utility Grid &harr; Standby
+                      Generator)</div>
                     <div id="atsCanvasState" class="canvas-state is-live">LOAD BUS: POWERED BY MAIN GRID (415V)</div>
                   </div>
                 </div>
@@ -672,12 +715,14 @@
                 <div class="plc-io-grid">
                   <div class="io-box">
                     <h6>Power Sources</h6>
-                    <div class="io-row"><span>Main Utility Grid</span><span id="ledAtsGrid" class="led on-green"></span></div>
+                    <div class="io-row"><span>Main Utility Grid</span><span id="ledAtsGrid" class="led on-green"></span>
+                    </div>
                     <div class="io-row"><span>Standby Generator</span><span id="ledAtsGen" class="led"></span></div>
                   </div>
                   <div class="io-box">
                     <h6>Interlocked Contactors</h6>
-                    <div class="io-row"><span>KM_GRID Contactor</span><span id="ledAtsKmGrid" class="led on-green"></span></div>
+                    <div class="io-row"><span>KM_GRID Contactor</span><span id="ledAtsKmGrid"
+                        class="led on-green"></span></div>
                     <div class="io-row"><span>KM_GEN Contactor</span><span id="ledAtsKmGen" class="led"></span></div>
                   </div>
                 </div>
@@ -703,18 +748,21 @@
               <div>
                 <div class="section-tag">Module 03 &middot; Safety &amp; Alarm Relay</div>
                 <h2 class="slide-title">Emergency Stop (E-Stop) &amp; Fault Alarm Silence Circuit</h2>
-                <p class="slide-subtitle">Fault trips machine, latches Red Lamp &amp; Buzzer; Acknowledge PB silences buzzer while Red Lamp remains until Reset.</p>
+                <p class="slide-subtitle">Fault trips machine, latches Red Lamp &amp; Buzzer; Acknowledge PB silences
+                  buzzer while Red Lamp remains until Reset.</p>
               </div>
             </div>
             <div id="almBanner" class="status-banner standby">
-              <div class="status-left"><span>&#128680;</span><span id="almText">SYSTEM READY — Press Start PB to run machine, then test Fault / Buzzer Silence / E-Stop.</span></div>
+              <div class="status-left"><span>&#128680;</span><span id="almText">SYSTEM READY — Press Start PB to run
+                  machine, then test Fault / Buzzer Silence / E-Stop.</span></div>
               <div id="almRight" class="status-right">STATUS: IDLE</div>
             </div>
             <div class="sim-grid">
               <div class="canvas-panel">
                 <div class="canvas-header">
                   <div>
-                    <div class="canvas-title">Safety Relay Ladder — E-Stop (NC) + Fault Latch + Horn Acknowledge Relay</div>
+                    <div class="canvas-title">Safety Relay Ladder — E-Stop (NC) + Fault Latch + Horn Acknowledge Relay
+                    </div>
                     <div id="almCanvasState" class="canvas-state">MACHINE: STANDBY &middot; ALARM: NORMAL</div>
                   </div>
                 </div>
@@ -756,7 +804,8 @@
       <!-- ================================================================
            DECK 4: TIMER CONTROL (Slide 1: 14-Pin Base | Slide 2: Timer+Relay | Slide 3: Traffic Light)
            ================================================================ -->
-      <div class="category-deck" data-deck="timer" data-title="04 · Timer Control (14-Pin Base · Timer-Relay · Traffic Light)">
+      <div class="category-deck" data-deck="timer"
+        data-title="04 · Timer Control (14-Pin Base · Timer-Relay · Traffic Light)">
         <!-- Slide 1: 14-Pin Timer Base Interactive Pinout -->
         <section class="slide">
           <div class="slide-card">
@@ -769,7 +818,8 @@
               <button class="scroll-cue" data-next-slide>Timer + Relay &darr;</button>
             </div>
             <div id="tmBaseBanner" class="status-banner standby">
-              <div class="status-left"><span>&#9201;</span><span id="tmBaseText">14-PIN BASE READY — Press Energize Coil (13–14) to watch all 4 poles switch from NC (1-4) to NO (5-8)!</span></div>
+              <div class="status-left"><span>&#9201;</span><span id="tmBaseText">14-PIN BASE READY — Press Energize Coil
+                  (13–14) to watch all 4 poles switch from NC (1-4) to NO (5-8)!</span></div>
               <div id="tmBaseRight" class="status-right">COIL 13-14: OFF</div>
             </div>
             <div class="sim-grid">
@@ -807,13 +857,17 @@
                 <div class="plc-io-grid">
                   <div class="io-box">
                     <h6>Pin Mapping</h6>
-                    <div class="io-row"><span>Coil Supply</span><span style="font-family:var(--font-mono);">13 (-), 14 (+)</span></div>
-                    <div class="io-row"><span>Common (COM)</span><span style="font-family:var(--font-mono);">9, 10, 11, 12</span></div>
+                    <div class="io-row"><span>Coil Supply</span><span style="font-family:var(--font-mono);">13 (-), 14
+                        (+)</span></div>
+                    <div class="io-row"><span>Common (COM)</span><span style="font-family:var(--font-mono);">9, 10, 11,
+                        12</span></div>
                   </div>
                   <div class="io-box">
                     <h6>Output Poles</h6>
-                    <div class="io-row"><span>Normally Closed</span><span style="font-family:var(--font-mono);color:#d97706;">1, 2, 3, 4</span></div>
-                    <div class="io-row"><span>Normally Open</span><span style="font-family:var(--font-mono);color:#059669;">5, 6, 7, 8</span></div>
+                    <div class="io-row"><span>Normally Closed</span><span
+                        style="font-family:var(--font-mono);color:#d97706;">1, 2, 3, 4</span></div>
+                    <div class="io-row"><span>Normally Open</span><span
+                        style="font-family:var(--font-mono);color:#059669;">5, 6, 7, 8</span></div>
                   </div>
                 </div>
               </div>
@@ -828,12 +882,14 @@
               <div>
                 <div class="section-tag">Module 04 &middot; Timer + Relay</div>
                 <h2 class="slide-title">On-Delay Timer &amp; Relay Control</h2>
-                <p class="slide-subtitle">Start PB latches R1 &rarr; Timer T1 delays load activation; Stop PB resets.</p>
+                <p class="slide-subtitle">Start PB latches R1 &rarr; Timer T1 delays load activation; Stop PB resets.
+                </p>
               </div>
               <button class="scroll-cue" data-next-slide>Traffic Light &darr;</button>
             </div>
             <div id="tmRelBanner" class="status-banner standby">
-              <div class="status-left"><span>&#9201;</span><span id="tmRelText">STANDBY — Press Start PB to latch Relay R1 and start Timer T1.</span></div>
+              <div class="status-left"><span>&#9201;</span><span id="tmRelText">STANDBY — Press Start PB to latch Relay
+                  R1 and start Timer T1.</span></div>
               <div id="tmRelRight" class="status-right">T1: 0.0s / 5.0s</div>
             </div>
             <div class="sim-grid">
@@ -894,14 +950,16 @@
               </div>
             </div>
             <div id="tlStatusBanner" class="status-banner standby">
-              <div class="status-left"><span id="tlStatusIcon">&#128678;</span><span id="tlStatusText">TRAFFIC CONTROLLER STANDBY</span></div>
+              <div class="status-left"><span id="tlStatusIcon">&#128678;</span><span id="tlStatusText">TRAFFIC
+                  CONTROLLER STANDBY</span></div>
               <div id="tlStatusRight" class="status-right">STATE: OFF</div>
             </div>
             <div class="sim-grid">
               <div class="canvas-panel">
                 <div class="canvas-header">
                   <div>
-                    <div class="canvas-title">Single-Line Timer Relay Ladder (T1 Red &rarr; T2 Green &rarr; T3 Yellow) + Live Signal Pole</div>
+                    <div class="canvas-title">Single-Line Timer Relay Ladder (T1 Red &rarr; T2 Green &rarr; T3 Yellow) +
+                      Live Signal Pole</div>
                     <div id="tlCanvasState" class="canvas-state">SIGNAL: STANDBY</div>
                   </div>
                 </div>
@@ -949,7 +1007,8 @@
       <!-- ================================================================
            DECK 5: COUNTER CONTROL (Slide 1: Counter Base | Slide 2: Sensor+Relay+Start/Stop Sim)
            ================================================================ -->
-      <div class="category-deck" data-deck="counter" data-title="05 · Counter Control (Base Wiring & Sensor-Relay Simulation)">
+      <div class="category-deck" data-deck="counter"
+        data-title="05 · Counter Control (Base Wiring & Sensor-Relay Simulation)">
         <!-- Slide 1: Counter Base & Connection Diagram -->
         <section class="slide">
           <div class="slide-card">
@@ -957,19 +1016,22 @@
               <div>
                 <div class="section-tag">Module 05 &middot; Counter Base</div>
                 <h2 class="slide-title">8-Pin Digital Preset Counter &amp; Sensor Wiring</h2>
-                <p class="slide-subtitle">Power: 2, 7 | NPN Sensor: +12V (4), CP (3), 0V (1) | Relay Out: 8-COM, 5-NC, 6-NO.</p>
+                <p class="slide-subtitle">Power: 2, 7 | NPN Sensor: +12V (4), CP (3), 0V (1) | Relay Out: 8-COM, 5-NC,
+                  6-NO.</p>
               </div>
               <button class="scroll-cue" data-next-slide>Conveyor Sim &darr;</button>
             </div>
             <div id="cntBaseBanner" class="status-banner standby">
-              <div class="status-left"><span>&#128290;</span><span id="cntBaseText">COUNTER BASE READY — Click Test Sensor Pulse to watch CP pin count up &amp; trip Relay Out (8-6)!</span></div>
+              <div class="status-left"><span>&#128290;</span><span id="cntBaseText">COUNTER BASE READY — Click Test
+                  Sensor Pulse to watch CP pin count up &amp; trip Relay Out (8-6)!</span></div>
               <div id="cntBaseRight" class="status-right">PV: 3 &middot; CV: 0</div>
             </div>
             <div class="sim-grid">
               <div class="canvas-panel">
                 <div class="canvas-header">
                   <div>
-                    <div class="canvas-title">8-Pin Industrial Counter Base (DH48S / Autonics Style) + 3-Wire Proximity Sensor Wiring</div>
+                    <div class="canvas-title">8-Pin Industrial Counter Base (DH48S / Autonics Style) + 3-Wire Proximity
+                      Sensor Wiring</div>
                     <div id="cntBaseCanvasState" class="canvas-state">OUTPUT RELAY: NC (8-5 CLOSED)</div>
                   </div>
                 </div>
@@ -993,15 +1055,21 @@
                 <div class="plc-io-grid">
                   <div class="io-box">
                     <h6>Power &amp; Sensor Pins</h6>
-                    <div class="io-row"><span>220V Supply</span><span style="font-family:var(--font-mono);">Pin 2 &amp; Pin 7</span></div>
-                    <div class="io-row"><span>Sensor +12V / 0V</span><span style="font-family:var(--font-mono);">Pin 4 / Pin 1</span></div>
-                    <div class="io-row"><span>Count Input (CP)</span><span style="font-family:var(--font-mono);color:#2563eb;">Pin 3</span></div>
+                    <div class="io-row"><span>220V Supply</span><span style="font-family:var(--font-mono);">Pin 2 &amp;
+                        Pin 7</span></div>
+                    <div class="io-row"><span>Sensor +12V / 0V</span><span style="font-family:var(--font-mono);">Pin 4 /
+                        Pin 1</span></div>
+                    <div class="io-row"><span>Count Input (CP)</span><span
+                        style="font-family:var(--font-mono);color:#2563eb;">Pin 3</span></div>
                   </div>
                   <div class="io-box">
                     <h6>Relay Output Pins</h6>
-                    <div class="io-row"><span>Common (COM)</span><span style="font-family:var(--font-mono);">Pin 8</span></div>
-                    <div class="io-row"><span>Normally Closed</span><span style="font-family:var(--font-mono);color:#d97706;">Pin 5 (8-5)</span></div>
-                    <div class="io-row"><span>Normally Open</span><span style="font-family:var(--font-mono);color:#059669;">Pin 6 (8-6)</span></div>
+                    <div class="io-row"><span>Common (COM)</span><span style="font-family:var(--font-mono);">Pin
+                        8</span></div>
+                    <div class="io-row"><span>Normally Closed</span><span
+                        style="font-family:var(--font-mono);color:#d97706;">Pin 5 (8-5)</span></div>
+                    <div class="io-row"><span>Normally Open</span><span
+                        style="font-family:var(--font-mono);color:#059669;">Pin 6 (8-6)</span></div>
                   </div>
                 </div>
               </div>
@@ -1020,14 +1088,16 @@
               </div>
             </div>
             <div id="cntStatusBanner" class="status-banner standby">
-              <div class="status-left"><span id="cntStatusIcon">&#128230;</span><span id="cntStatusText">SYSTEM STOPPED — Press Start PB to latch Relay R1 and start conveyor!</span></div>
+              <div class="status-left"><span id="cntStatusIcon">&#128230;</span><span id="cntStatusText">SYSTEM STOPPED
+                  — Press Start PB to latch Relay R1 and start conveyor!</span></div>
               <div id="cntStatusRight" class="status-right">CV: 0 / PV: 5</div>
             </div>
             <div class="sim-grid">
               <div class="canvas-panel">
                 <div class="canvas-header">
                   <div>
-                    <div class="canvas-title">Start/Stop PB + Relay R1 + Photo-Sensor I0.2 + CTU Counter Batch Control</div>
+                    <div class="canvas-title">Start/Stop PB + Relay R1 + Photo-Sensor I0.2 + CTU Counter Batch Control
+                    </div>
                     <div id="cntCanvasState" class="canvas-state">CONVEYOR: STOPPED (0 / 5)</div>
                   </div>
                 </div>
@@ -1083,7 +1153,8 @@
               <div>
                 <div class="section-tag">Module 06 &middot; VFD Theory</div>
                 <h2 class="slide-title">Variable Frequency Drive (VFD) Architecture</h2>
-                <p class="slide-subtitle">Rectifier, DC Bus &amp; IGBT PWM Inverter stages with constant V/f control.</p>
+                <p class="slide-subtitle">Rectifier, DC Bus &amp; IGBT PWM Inverter stages with constant V/f control.
+                </p>
               </div>
               <button class="scroll-cue" data-next-slide>VFD Simulator &darr;</button>
             </div>
@@ -1099,8 +1170,10 @@
               <div class="theory-card">
                 <h4>&#128200; Speed &amp; V/f Law</h4>
                 <p>Motor synchronous speed is governed by:</p>
-                <p style="font-family:var(--font-mono);font-weight:800;color:#0f172a;margin:8px 0;">Ns = (120 &times; f) / P</p>
-                <p>Constant <strong>V/f ratio</strong> (415V / 50Hz = <strong>8.3 V/Hz</strong>) keeps motor torque steady.</p>
+                <p style="font-family:var(--font-mono);font-weight:800;color:#0f172a;margin:8px 0;">Ns = (120 &times; f)
+                  / P</p>
+                <p>Constant <strong>V/f ratio</strong> (415V / 50Hz = <strong>8.3 V/Hz</strong>) keeps motor torque
+                  steady.</p>
               </div>
               <div class="theory-card">
                 <h4>&#128640; Industrial Advantages</h4>
@@ -1124,7 +1197,8 @@
               </div>
             </div>
             <div id="vfdStatusBanner" class="status-banner standby">
-              <div class="status-left"><span id="vfdStatusIcon">&#9889;</span><span id="vfdStatusText">VFD READY</span></div>
+              <div class="status-left"><span id="vfdStatusIcon">&#9889;</span><span id="vfdStatusText">VFD READY</span>
+              </div>
               <div id="vfdStatusRight" class="status-right">V/f Ratio: 8.3 V/Hz</div>
             </div>
             <div class="sim-grid">
@@ -1136,10 +1210,22 @@
                   </div>
                 </div>
                 <div class="vfd-readout-grid">
-                  <div class="vfd-meter"><div id="vfdDispHz" class="m-val">0.0 Hz</div><div class="m-lbl">Output Freq</div></div>
-                  <div class="vfd-meter"><div id="vfdDispRpm" class="m-val">0 RPM</div><div class="m-lbl">Sync Speed</div></div>
-                  <div class="vfd-meter"><div id="vfdDispVolt" class="m-val">0 V</div><div class="m-lbl">Output Volt</div></div>
-                  <div class="vfd-meter"><div id="vfdDispAmp" class="m-val">0.0 A</div><div class="m-lbl">Load Current</div></div>
+                  <div class="vfd-meter">
+                    <div id="vfdDispHz" class="m-val">0.0 Hz</div>
+                    <div class="m-lbl">Output Freq</div>
+                  </div>
+                  <div class="vfd-meter">
+                    <div id="vfdDispRpm" class="m-val">0 RPM</div>
+                    <div class="m-lbl">Sync Speed</div>
+                  </div>
+                  <div class="vfd-meter">
+                    <div id="vfdDispVolt" class="m-val">0 V</div>
+                    <div class="m-lbl">Output Volt</div>
+                  </div>
+                  <div class="vfd-meter">
+                    <div id="vfdDispAmp" class="m-val">0.0 A</div>
+                    <div class="m-lbl">Load Current</div>
+                  </div>
                 </div>
                 <div class="svg-wrap" id="vfdSvgContainer"></div>
                 <div id="vfdFlowBox" class="flow-terminal standby"></div>
@@ -1213,24 +1299,29 @@
               <div class="theory-card">
                 <h4>&#128260; The 3-Step PLC Scan Cycle</h4>
                 <ul>
-                  <li><strong>1. Input Scan:</strong> Reads field sensors &amp; push buttons (<code>%I0.0–%I0.7</code>).</li>
+                  <li><strong>1. Input Scan:</strong> Reads field sensors &amp; push buttons (<code>%I0.0–%I0.7</code>).
+                  </li>
                   <li><strong>2. Program Execution:</strong> Solves IEC 61131-3 Ladder Logic rungs top-to-bottom.</li>
-                  <li><strong>3. Output Update:</strong> Energizes field actuators — belts, lamps, valves (<code>%Q0.0–%Q0.7</code>).</li>
+                  <li><strong>3. Output Update:</strong> Energizes field actuators — belts, lamps, valves
+                    (<code>%Q0.0–%Q0.7</code>).</li>
                 </ul>
               </div>
               <div class="theory-card">
                 <h4>&#128187; S7-1200 &amp; HMI Tag Table</h4>
                 <ul>
-                  <li><strong>Inputs (<code>%I</code>):</strong> Start/Stop pushbuttons, photo-sensors, level switches.</li>
+                  <li><strong>Inputs (<code>%I</code>):</strong> Start/Stop pushbuttons, photo-sensors, level switches.
+                  </li>
                   <li><strong>Outputs (<code>%Q</code>):</strong> Motor contactors, conveyor belts, signal beacons.</li>
-                  <li><strong>Memory (<code>%M</code>) &amp; DBs:</strong> Internal latches, <code>CLK_1HZ</code>, <code>CTU %DB1</code>, <code>TON</code> timers.</li>
+                  <li><strong>Memory (<code>%M</code>) &amp; DBs:</strong> Internal latches, <code>CLK_1HZ</code>,
+                    <code>CTU %DB1</code>, <code>TON</code> timers.</li>
                 </ul>
               </div>
               <div class="theory-card">
                 <h4>&#128202; Included PLC + HMI Projects</h4>
                 <ul>
                   <li><strong>Project 1:</strong> Conveyor Box Counter (<code>CTU %DB1</code> + 1Hz Full Alarm).</li>
-                  <li><strong>Project 2:</strong> 2-Way Crossroad Traffic Light (Cascaded <code>TON</code> + Live Cars).</li>
+                  <li><strong>Project 2:</strong> 2-Way Crossroad Traffic Light (Cascaded <code>TON</code> + Live Cars).
+                  </li>
                   <li><strong>Project 3:</strong> Automated Water Tank Level Control (Hysteresis).</li>
                 </ul>
               </div>
@@ -1276,24 +1367,38 @@
                 <div class="s7-panel">
                   <div class="s7-tag-title">ONLINE TAG TABLE</div>
                   <div class="s7-tag-group">INPUTS</div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagI00" class="s7-dot"></span>START</span><span class="s7-tag-addr">%I0.0</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagI01" class="s7-dot on-green"></span>STOP_OK (NC)</span><span class="s7-tag-addr">%I0.1</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagI02" class="s7-dot"></span>SENSOR</span><span class="s7-tag-addr">%I0.2</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagI03" class="s7-dot"></span>RESET</span><span class="s7-tag-addr">%I0.3</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagI00"
+                        class="s7-dot"></span>START</span><span class="s7-tag-addr">%I0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagI01"
+                        class="s7-dot on-green"></span>STOP_OK (NC)</span><span class="s7-tag-addr">%I0.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagI02"
+                        class="s7-dot"></span>SENSOR</span><span class="s7-tag-addr">%I0.2</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagI03"
+                        class="s7-dot"></span>RESET</span><span class="s7-tag-addr">%I0.3</span></div>
 
                   <div class="s7-tag-group">OUTPUTS</div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagQ00" class="s7-dot"></span>BELT</span><span class="s7-tag-addr">%Q0.0</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagQ01" class="s7-dot"></span>LAMP (1Hz)</span><span class="s7-tag-addr">%Q0.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagQ00"
+                        class="s7-dot"></span>BELT</span><span class="s7-tag-addr">%Q0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagQ01" class="s7-dot"></span>LAMP
+                      (1Hz)</span><span class="s7-tag-addr">%Q0.1</span></div>
 
                   <div class="s7-tag-group">MEMORY</div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagM100" class="s7-dot"></span>RUN</span><span class="s7-tag-addr">%M10.0</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagM101" class="s7-dot"></span>BATCH_FULL</span><span class="s7-tag-addr">%M10.1</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagM05" class="s7-dot"></span>CLK_1HZ</span><span class="s7-tag-addr">%M0.5</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagM100"
+                        class="s7-dot"></span>RUN</span><span class="s7-tag-addr">%M10.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagM101"
+                        class="s7-dot"></span>BATCH_FULL</span><span class="s7-tag-addr">%M10.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagM05"
+                        class="s7-dot"></span>CLK_1HZ</span><span class="s7-tag-addr">%M0.5</span></div>
 
                   <div style="margin-top:auto;padding-top:6px;">
-                    <div class="s7-tag-row"><span style="color:#94a3b8;">COUNT</span><span id="tagCountVal" style="color:#34d399;font-weight:800;">0 / 5</span></div>
+                    <div class="s7-tag-row"><span style="color:#94a3b8;">COUNT</span><span id="tagCountVal"
+                        style="color:#34d399;font-weight:800;">0 / 5</span></div>
                     <div class="s7-seg-bar" id="s7ConvSegBar">
-                      <div class="s7-seg"></div><div class="s7-seg"></div><div class="s7-seg"></div><div class="s7-seg"></div><div class="s7-seg"></div>
+                      <div class="s7-seg"></div>
+                      <div class="s7-seg"></div>
+                      <div class="s7-seg"></div>
+                      <div class="s7-seg"></div>
+                      <div class="s7-seg"></div>
                     </div>
                   </div>
                 </div>
@@ -1343,20 +1448,30 @@
                 <div class="s7-panel">
                   <div class="s7-tag-title">ONLINE TAG TABLE</div>
                   <div class="s7-tag-group">INPUTS</div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagI00" class="s7-dot"></span>START</span><span class="s7-tag-addr">%I0.0</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagI01" class="s7-dot on-green"></span>STOP_OK (NC)</span><span class="s7-tag-addr">%I0.1</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagI02" class="s7-dot"></span>NIGHT_MODE</span><span class="s7-tag-addr">%I0.2</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagI00"
+                        class="s7-dot"></span>START</span><span class="s7-tag-addr">%I0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagI01"
+                        class="s7-dot on-green"></span>STOP_OK (NC)</span><span class="s7-tag-addr">%I0.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagI02"
+                        class="s7-dot"></span>NIGHT_MODE</span><span class="s7-tag-addr">%I0.2</span></div>
 
                   <div class="s7-tag-group">OUTPUTS</div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagQ00" class="s7-dot"></span>RED_LAMP</span><span class="s7-tag-addr">%Q0.0</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagQ01" class="s7-dot"></span>YELLOW_LAMP</span><span class="s7-tag-addr">%Q0.1</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagQ02" class="s7-dot"></span>GREEN_LAMP</span><span class="s7-tag-addr">%Q0.2</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagQ00"
+                        class="s7-dot"></span>RED_LAMP</span><span class="s7-tag-addr">%Q0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagQ01"
+                        class="s7-dot"></span>YELLOW_LAMP</span><span class="s7-tag-addr">%Q0.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagQ02"
+                        class="s7-dot"></span>GREEN_LAMP</span><span class="s7-tag-addr">%Q0.2</span></div>
 
                   <div class="s7-tag-group">MEMORY &amp; TIMERS</div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagM200" class="s7-dot"></span>SYS_RUN</span><span class="s7-tag-addr">%M20.0</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagT1" class="s7-dot"></span>T1_RED (5s)</span><span class="s7-tag-addr">%DB2</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagT2" class="s7-dot"></span>T2_GRN (5s)</span><span class="s7-tag-addr">%DB3</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagT3" class="s7-dot"></span>T3_YEL (2s)</span><span class="s7-tag-addr">%DB4</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagM200"
+                        class="s7-dot"></span>SYS_RUN</span><span class="s7-tag-addr">%M20.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagT1" class="s7-dot"></span>T1_RED
+                      (5s)</span><span class="s7-tag-addr">%DB2</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagT2" class="s7-dot"></span>T2_GRN
+                      (5s)</span><span class="s7-tag-addr">%DB3</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagT3" class="s7-dot"></span>T3_YEL
+                      (2s)</span><span class="s7-tag-addr">%DB4</span></div>
                 </div>
               </div>
 
@@ -1403,23 +1518,36 @@
                 <div class="s7-panel">
                   <div class="s7-tag-title">ONLINE TAG TABLE</div>
                   <div class="s7-tag-group">INPUTS</div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagI00" class="s7-dot"></span>START</span><span class="s7-tag-addr">%I0.0</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagI01" class="s7-dot on-green"></span>STOP_OK (NC)</span><span class="s7-tag-addr">%I0.1</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagI02" class="s7-dot"></span>LOW_SENS (&le;20%)</span><span class="s7-tag-addr">%I0.2</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagI03" class="s7-dot"></span>HIGH_SENS (&ge;85%)</span><span class="s7-tag-addr">%I0.3</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagI00"
+                        class="s7-dot"></span>START</span><span class="s7-tag-addr">%I0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagI01"
+                        class="s7-dot on-green"></span>STOP_OK (NC)</span><span class="s7-tag-addr">%I0.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagI02" class="s7-dot"></span>LOW_SENS
+                      (&le;20%)</span><span class="s7-tag-addr">%I0.2</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagI03" class="s7-dot"></span>HIGH_SENS
+                      (&ge;85%)</span><span class="s7-tag-addr">%I0.3</span></div>
 
                   <div class="s7-tag-group">OUTPUTS</div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagQ00" class="s7-dot"></span>FILL_PUMP</span><span class="s7-tag-addr">%Q0.0</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagQ01" class="s7-dot"></span>DRAIN_VALVE</span><span class="s7-tag-addr">%Q0.1</span></div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagQ02" class="s7-dot"></span>FULL_LAMP</span><span class="s7-tag-addr">%Q0.2</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagQ00"
+                        class="s7-dot"></span>FILL_PUMP</span><span class="s7-tag-addr">%Q0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagQ01"
+                        class="s7-dot"></span>DRAIN_VALVE</span><span class="s7-tag-addr">%Q0.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagQ02"
+                        class="s7-dot"></span>FULL_LAMP</span><span class="s7-tag-addr">%Q0.2</span></div>
 
                   <div class="s7-tag-group">MEMORY</div>
-                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagM00" class="s7-dot"></span>AUTO_RUN</span><span class="s7-tag-addr">%M0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagM00"
+                        class="s7-dot"></span>AUTO_RUN</span><span class="s7-tag-addr">%M0.0</span></div>
 
                   <div style="margin-top:auto;padding-top:6px;">
-                    <div class="s7-tag-row"><span style="color:#94a3b8;">TANK LEVEL</span><span id="tkTagLvlVal" style="color:#38bdf8;font-weight:800;">25%</span></div>
+                    <div class="s7-tag-row"><span style="color:#94a3b8;">TANK LEVEL</span><span id="tkTagLvlVal"
+                        style="color:#38bdf8;font-weight:800;">25%</span></div>
                     <div class="s7-seg-bar" id="s7TkSegBar">
-                      <div class="s7-seg"></div><div class="s7-seg"></div><div class="s7-seg"></div><div class="s7-seg"></div><div class="s7-seg"></div>
+                      <div class="s7-seg"></div>
+                      <div class="s7-seg"></div>
+                      <div class="s7-seg"></div>
+                      <div class="s7-seg"></div>
+                      <div class="s7-seg"></div>
                     </div>
                   </div>
                 </div>
@@ -1436,14 +1564,15 @@
   </div><!-- /app-shell -->
 
   <!-- Modular Simulation Scripts -->
-  <script src="js/deck-presentation.js?v=8"></script>
-  <script src="js/sim-house.js?v=8"></script>
-  <script src="js/sim-motor.js?v=8"></script>
-  <script src="js/sim-relay.js?v=8"></script>
-  <script src="js/sim-timer.js?v=8"></script>
-  <script src="js/sim-counter.js?v=8"></script>
-  <script src="js/sim-vfd.js?v=8"></script>
-  <script src="js/sim-plc-hmi.js?v=8"></script>
-  <script src="js/main.js?v=8"></script>
+  <script src="js/deck-presentation.js?v=9"></script>
+  <script src="js/sim-house.js?v=9"></script>
+  <script src="js/sim-motor.js?v=9"></script>
+  <script src="js/sim-relay.js?v=9"></script>
+  <script src="js/sim-timer.js?v=9"></script>
+  <script src="js/sim-counter.js?v=9"></script>
+  <script src="js/sim-vfd.js?v=9"></script>
+  <script src="js/sim-plc-hmi.js?v=9"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
+
 </html>

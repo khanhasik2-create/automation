@@ -13,6 +13,10 @@
   const sidebarBackdrop = document.getElementById('sidebarBackdrop');
   const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const btnBackToPres = document.getElementById('btnBackToPres');
+  const progressFill = document.getElementById('stageProgressFill');
+
+  let savedPresentationSlide = 0;
 
   function setSidebarOpen(open) {
     sidebar.classList.toggle('open', open);
@@ -89,6 +93,11 @@
     btnPrev.style.opacity = currentIndex === 0 ? '0.45' : '1';
     btnNext.style.opacity = currentIndex >= total - 1 ? '0.45' : '1';
 
+    if (progressFill && total > 0) {
+      const pct = total === 1 ? 100 : ((currentIndex / (total - 1)) * 100);
+      progressFill.style.width = `${pct.toFixed(1)}%`;
+    }
+
     const dots = slideDotsWrap.querySelectorAll('.slide-dot');
     dots.forEach((d, idx) => d.classList.toggle('active', idx === currentIndex));
   }
@@ -133,11 +142,18 @@
 
     currentIndex = clamped;
     activeSlides[clamped].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    activeSlides[clamped].classList.remove('in-view');
+    void activeSlides[clamped].offsetWidth;
     activeSlides[clamped].classList.add('in-view');
     updateSlideUI();
   }
 
-  function switchCategory(catName) {
+  function switchCategory(catName, targetSlideIdx = 0) {
+    // Remember presentation slide when leaving overview into a simulator
+    if (activeDeck && activeDeck.getAttribute('data-deck') === 'overview' && catName !== 'overview') {
+      savedPresentationSlide = currentIndex;
+    }
+
     menuBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-category') === catName));
     decks.forEach(d => {
       const match = d.getAttribute('data-deck') === catName;
@@ -150,11 +166,29 @@
     });
 
     activeSlides = Array.from(activeDeck.querySelectorAll('.slide'));
-    currentIndex = 0;
+    currentIndex = Math.max(0, Math.min(activeSlides.length - 1, targetSlideIdx));
     buildDots();
     updateSlideUI();
     animateActiveSlides();
     setSidebarOpen(false);
+
+    if (targetSlideIdx > 0 && activeSlides[currentIndex]) {
+      setTimeout(() => {
+        activeSlides[currentIndex].scrollIntoView({ behavior: 'auto', block: 'start' });
+        activeSlides[currentIndex].classList.add('in-view');
+      }, 20);
+    }
+
+    // Show "← Back to Presentation (Slide X)" button whenever viewing a Simulator module!
+    if (btnBackToPres) {
+      if (catName !== 'overview') {
+        const lbl = savedPresentationSlide > 0 ? `← Back to Slide ${savedPresentationSlide}` : '← Back to Presentation';
+        btnBackToPres.textContent = lbl;
+        btnBackToPres.classList.add('visible');
+      } else {
+        btnBackToPres.classList.remove('visible');
+      }
+    }
 
     if (catName === 'relay' && !relayTipShown && mobileTipOverlay) {
       relayTipShown = true;
@@ -175,8 +209,12 @@
       if (found !== currentIndex) {
         currentIndex = found;
         updateSlideUI();
+        if (slides[found]) {
+          slides[found].classList.remove('in-view');
+          void slides[found].offsetWidth;
+          slides[found].classList.add('in-view');
+        }
       }
-      if (slides[found]) slides[found].classList.add('in-view');
     });
   });
 
@@ -190,9 +228,17 @@
   // Cover roadmap tile clicks & direct slide jumps
   document.querySelectorAll('[data-jump]').forEach(tile => {
     tile.addEventListener('click', () => {
+      const retSlide = tile.getAttribute('data-return-slide');
+      if (retSlide !== null) savedPresentationSlide = Number(retSlide);
       switchCategory(tile.getAttribute('data-jump'));
     });
   });
+
+  if (btnBackToPres) {
+    btnBackToPres.addEventListener('click', () => {
+      switchCategory('overview', savedPresentationSlide);
+    });
+  }
 
   document.querySelectorAll('[data-pres-slide]').forEach(btn => {
     btn.addEventListener('click', () => {
