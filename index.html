@@ -67,8 +67,11 @@
   </div>
 
   <div class="app-shell">
+    <!-- Dimmed Backdrop when Sidebar Drawer Opens -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
     <!-- ==================================================================
-         LEFT SIDEBAR MENU
+         LEFT SIDEBAR MENU (Hidden by Default — Click Menu to Open)
          ================================================================== -->
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-brand">
@@ -77,6 +80,7 @@
           <h1>Automation Lab</h1>
           <span>Electrical &amp; PLC Control</span>
         </div>
+        <button id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Close menu">&times;</button>
       </div>
 
       <div class="sidebar-section-label">Modules</div>
@@ -110,7 +114,7 @@
           <span class="menu-num">03</span>
           <span class="menu-meta">
             <span>Relay Logic</span>
-            <span class="menu-sub">2 Slides &middot; Lock &amp; Interlock</span>
+            <span class="menu-sub">4 Slides &middot; Lock, Interlock, ATS</span>
           </span>
         </button>
 
@@ -141,8 +145,8 @@
         <button class="menu-btn" data-category="plc">
           <span class="menu-num">07</span>
           <span class="menu-meta">
-            <span>PLC Automation</span>
-            <span class="menu-sub">2 Slides &middot; Scan + Tank PLC</span>
+            <span>PLC &amp; HMI Projects</span>
+            <span class="menu-sub">4 Slides &middot; S7-1200 + HMI</span>
           </span>
         </button>
       </nav>
@@ -162,7 +166,7 @@
     <div class="stage-wrap">
       <header class="stage-topbar">
         <div class="stage-crumb">
-          <button id="mobileMenuBtn" class="mobile-menu-btn">&#9776;</button>
+          <button id="mobileMenuBtn" class="mobile-menu-btn">&#9776; Modules</button>
           <span id="stageTitle">00 &middot; Cover &amp; Presentation Roadmap</span>
         </div>
         <div class="slide-nav-controls">
@@ -176,55 +180,100 @@
 
       <!-- ================================================================
            DECK 0: OVERVIEW / COVER
+           DECK 0: COVER & INDUSTRIAL ATTACHMENT PRESENTATION INTRO
            ================================================================ -->
       <div class="category-deck active" data-deck="overview" data-title="00 · Cover & Presentation Roadmap">
+      <div class="category-deck active" data-deck="overview" data-title="00 · Industrial Attachment Presentation">
         <section class="slide">
           <div class="hero-card">
             <div class="hero-inner">
               <div class="hero-badge">
                 <span class="pulse-dot"></span>
                 Practical Lab &middot; Live Circuit Simulation
+                3-Month Industrial Attachment Presentation
               </div>
               <h2>Industrial <span>Automation</span> &amp; Control Lab</h2>
+              <h2>Industrial <span>Automation</span> &amp; Electrical Control Systems</h2>
               <p>
                 House Wiring, 3-Phase Motor Starters, Relay Logic, 14-Pin Timers, Counters, VFD Drives &amp; PLC Automation.
+                A practical overview and live simulation of the electrical &amp; automation systems learned during my 3-month industrial attachment training — from domestic wiring and motor starters to ATS, VFD drives, and S7-1200 PLC/HMI control.
               </p>
+
+              <!-- Clean Presenter & Attachment Info Card -->
+              <div class="presenter-strip">
+                <div class="presenter-item">
+                  <span class="presenter-lbl">Presented By</span>
+                  <span class="presenter-val">Mohammad Shoriful Islam</span>
+                </div>
+                <div class="presenter-item">
+                  <span class="presenter-lbl">Training Program</span>
+                  <span class="presenter-val">Industrial Attachment</span>
+                </div>
+                <div class="presenter-item">
+                  <span class="presenter-lbl">Duration</span>
+                  <span class="presenter-val">3 Months (Practical)</span>
+                </div>
+                <div class="presenter-item">
+                  <span class="presenter-lbl">Core Focus</span>
+                  <span class="presenter-val">Automation, VFD &amp; PLC</span>
+                </div>
+              </div>
+
+              <div class="cover-actions">
+                <span class="cover-section-lbl">Training Modules Covered (Click any topic to present)</span>
+                <button class="ctrl-btn btn-start" data-jump="house" style="padding:8px 18px;font-size:12.5px;">Start Presentation &rarr;</button>
+              </div>
 
               <div class="roadmap-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
                 <button class="roadmap-tile" data-jump="house">
                   <div class="r-num">MODULE 01</div>
+                  <div class="r-num">01 &middot; WIRING</div>
                   <h4>House Wiring</h4>
                   <p>Theory, MCB/RCCB &amp; Two-Way Sim</p>
+                  <p>Safety Theory, MCB/RCCB &amp; Two-Way Switch</p>
                 </button>
                 <button class="roadmap-tile" data-jump="motor">
                   <div class="r-num">MODULE 02</div>
+                  <div class="r-num">02 &middot; MOTORS</div>
                   <h4>Motor Control</h4>
                   <p>DOL, FWD/REV &amp; Star-Delta Full Sim</p>
+                  <p>DOL, Forward/Reverse &amp; Star-Delta Starters</p>
                 </button>
                 <button class="roadmap-tile" data-jump="relay">
                   <div class="r-num">MODULE 03</div>
                   <h4>Relay Logic</h4>
                   <p>Locking &amp; 3-Relay Self-Interlock</p>
+                  <div class="r-num">03 &middot; RELAYS</div>
+                  <h4>Relay Logic &amp; ATS</h4>
+                  <p>Locking, Interlock, ATS &amp; Safety Alarm</p>
                 </button>
                 <button class="roadmap-tile" data-jump="timer">
                   <div class="r-num">MODULE 04</div>
+                  <div class="r-num">04 &middot; TIMERS</div>
                   <h4>Timer Control</h4>
                   <p>14-Pin Base, Relay-Timer &amp; Traffic Light</p>
                 </button>
                 <button class="roadmap-tile" data-jump="counter">
                   <div class="r-num">MODULE 05</div>
+                  <div class="r-num">05 &middot; COUNTERS</div>
                   <h4>Counter Control</h4>
                   <p>Counter Base &amp; Sensor-Relay Sim</p>
+                  <p>8-Pin Counter Base &amp; Conveyor Sensor</p>
                 </button>
                 <button class="roadmap-tile" data-jump="vfd">
                   <div class="r-num">MODULE 06</div>
+                  <div class="r-num">06 &middot; DRIVES</div>
                   <h4>VFD Drive</h4>
                   <p>V/f Speed Control &amp; 3-Phase Wave</p>
+                  <p>V/f Speed Control &amp; 3-Phase Waveform</p>
                 </button>
                 <button class="roadmap-tile" data-jump="plc">
                   <div class="r-num">MODULE 07</div>
                   <h4>PLC System</h4>
                   <p>Scan Cycle &amp; Tank Level PLC</p>
+                  <div class="r-num">07 &middot; PLC + HMI</div>
+                  <h4>S7-1200 PLC</h4>
+                  <p>Conveyor, Traffic Light &amp; Tank HMI</p>
                 </button>
               </div>
             </div>
@@ -609,6 +658,7 @@
                 <h2 class="slide-title">3-Relay Priority Interlock Circuit</h2>
                 <p class="slide-subtitle">PB1 latches R1 &amp; R2 ON; PB3 latches R3 ON and cuts off R1 &amp; R2 via R3-NC.</p>
               </div>
+              <button class="scroll-cue" data-next-slide>ATS Transfer Switch &darr;</button>
             </div>
             <div id="rlIntBanner" class="status-banner standby">
               <div class="status-left"><span>&#128257;</span><span id="rlIntText">STANDBY — Press PB1 (R1+R2 ON) or PB3 (R3 Priority Override).</span></div>
@@ -653,6 +703,129 @@
                     <div class="io-row"><span>R3-NC Contact</span><span id="txtIntR3Nc" style="font-family:var(--font-mono);color:#059669;">CLOSED</span></div>
                     <div class="io-row"><span>Active Group</span><span id="txtIntGroup" style="font-family:var(--font-mono);">NONE</span></div>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3: ATS (Automatic Transfer Switch — Main Grid <-> Standby Generator) -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 03 &middot; ATS Panel</div>
+                <h2 class="slide-title">ATS — Automatic Transfer Switch (Main Grid &harr; Generator)</h2>
+                <p class="slide-subtitle">Voltage relay detects grid failure, auto-starts generator, waits 3s warm-up &amp; transfers load safely with electrical interlock.</p>
+              </div>
+              <button class="scroll-cue" data-next-slide>Safety E-Stop &amp; Alarm &darr;</button>
+            </div>
+            <div id="atsBanner" class="status-banner running">
+              <div class="status-left"><span>&#9889;</span><span id="atsText">MAIN GRID NORMAL — Load powered by Utility Grid (KM_GRID Closed, KM_GEN Interlocked Open).</span></div>
+              <div id="atsRight" class="status-right">SOURCE: MAIN GRID</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">ATS Power &amp; Interlock Relay Schematic (Utility Grid &harr; Standby Generator)</div>
+                    <div id="atsCanvasState" class="canvas-state is-live">LOAD BUS: POWERED BY MAIN GRID (415V)</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="atsSvg"></div>
+                <div id="atsFlow" class="flow-terminal"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Main Grid Supply</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Standby Generator / Warm-up</span>
+                  <span class="legend-item"><span class="legend-line red"></span> Grid Failure / Interlock Open</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#9889; ATS Controller Panel</div>
+                  <button id="atsReset" class="btn-reset">&#8635; Reset</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnAtsCutGrid" class="ctrl-btn btn-danger-outline">Simulate Grid Failure</button>
+                  <button id="btnAtsRestoreGrid" class="ctrl-btn btn-start">Restore Main Grid</button>
+                </div>
+                <div class="plc-io-grid">
+                  <div class="io-box">
+                    <h6>Power Sources</h6>
+                    <div class="io-row"><span>Main Utility Grid</span><span id="ledAtsGrid" class="led on-green"></span></div>
+                    <div class="io-row"><span>Standby Generator</span><span id="ledAtsGen" class="led"></span></div>
+                  </div>
+                  <div class="io-box">
+                    <h6>Interlocked Contactors</h6>
+                    <div class="io-row"><span>KM_GRID Contactor</span><span id="ledAtsKmGrid" class="led on-green"></span></div>
+                    <div class="io-row"><span>KM_GEN Contactor</span><span id="ledAtsKmGen" class="led"></span></div>
+                  </div>
+                </div>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="atsLoadIcon" class="motor-rotor running">BUS</div>
+                    <div class="motor-info">
+                      <h4>Factory Load Bus (415V)</h4>
+                      <p id="atsLoadSpec">MAIN GRID &middot; 415V 50Hz &middot; Normal</p>
+                    </div>
+                  </div>
+                  <div id="atsLoadBadge" class="motor-badge run">GRID</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 4: Industrial E-Stop Safety Relay & Fault Alarm Acknowledge Panel -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 03 &middot; Safety &amp; Alarm Relay</div>
+                <h2 class="slide-title">Emergency Stop (E-Stop) &amp; Fault Alarm Silence Circuit</h2>
+                <p class="slide-subtitle">Fault trips machine, latches Red Lamp &amp; Buzzer; Acknowledge PB silences buzzer while Red Lamp remains until Reset.</p>
+              </div>
+            </div>
+            <div id="almBanner" class="status-banner standby">
+              <div class="status-left"><span>&#128680;</span><span id="almText">SYSTEM READY — Press Start PB to run machine, then test Fault / Buzzer Silence / E-Stop.</span></div>
+              <div id="almRight" class="status-right">STATUS: IDLE</div>
+            </div>
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">Safety Relay Ladder — E-Stop (NC) + Fault Latch + Horn Acknowledge Relay</div>
+                    <div id="almCanvasState" class="canvas-state">MACHINE: STANDBY &middot; ALARM: NORMAL</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="almSvg"></div>
+                <div id="almFlow" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Normal Run</span>
+                  <span class="legend-item"><span class="legend-line red"></span> Fault / E-Stop Tripped</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Buzzer Silenced (Ack)</span>
+                </div>
+              </div>
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#128680; Safety &amp; Alarm Panel</div>
+                  <button id="almReset" class="btn-reset">&#8635; Reset All</button>
+                </div>
+                <div class="btn-grid-2">
+                  <button id="btnAlmStart" class="ctrl-btn btn-start">Start Machine</button>
+                  <button id="btnAlmFault" class="ctrl-btn btn-danger-outline">Trigger Fault Trip</button>
+                  <button id="btnAlmAck" class="ctrl-btn btn-amber">Silence Buzzer (Ack)</button>
+                  <button id="btnAlmEstop" class="ctrl-btn btn-stop">E-STOP (Mushroom NC)</button>
+                </div>
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="almIcon" class="motor-rotor">OK</div>
+                    <div class="motor-info">
+                      <h4>Indicator Lamps &amp; Alarm Horn</h4>
+                      <p id="almSpec">GREEN: OFF &middot; RED: OFF &middot; BUZZER: OFF</p>
+                    </div>
+                  </div>
+                  <div id="almBadge" class="motor-badge">IDLE</div>
                 </div>
               </div>
             </div>
@@ -1102,111 +1275,238 @@
       </div>
 
       <!-- ================================================================
-           DECK 7: PLC AUTOMATION (Slide 1: Theory | Slide 2: Live PLC Tank Sim)
+           DECK 7: PLC & HMI PROJECTS (4 Slides: Theory | Conveyor HMI | Traffic HMI | Tank PLC)
            ================================================================ -->
-      <div class="category-deck" data-deck="plc" data-title="07 · PLC (Programmable Logic Controller)">
+      <div class="category-deck" data-deck="plc" data-title="07 · S7-1200 PLC & HMI SCADA Projects">
+        <!-- Slide 1: PLC Theory -->
         <section class="slide">
           <div class="slide-card">
             <div class="slide-header">
               <div>
                 <div class="section-tag">Module 07 &middot; PLC Theory</div>
-                <h2 class="slide-title">PLC Hardware &amp; Scan Cycle</h2>
-                <p class="slide-subtitle">Input scan, ladder logic execution &amp; output update loop.</p>
+                <h2 class="slide-title">PLC Hardware, HMI &amp; Scan Cycle</h2>
+                <p class="slide-subtitle">Input scan, ladder logic execution, output update &amp; HMI tag binding.</p>
               </div>
-              <button class="scroll-cue" data-next-slide>PLC Tank Sim &darr;</button>
+              <button class="scroll-cue" data-next-slide>Conveyor PLC + HMI &darr;</button>
             </div>
             <div class="theory-grid">
               <div class="theory-card">
                 <h4>&#128260; The 3-Step PLC Scan Cycle</h4>
                 <ul>
-                  <li><strong>1. Input Scan:</strong> Reads field sensors &amp; push buttons (<code>I0.0–I0.7</code>).</li>
+                  <li><strong>1. Input Scan:</strong> Reads field sensors &amp; push buttons (<code>%I0.0–%I0.7</code>).</li>
                   <li><strong>2. Program Execution:</strong> Solves IEC 61131-3 Ladder Logic rungs top-to-bottom.</li>
-                  <li><strong>3. Output Update:</strong> Energizes field actuators — pumps, solenoids, lamps (<code>Q0.0–Q0.7</code>).</li>
+                  <li><strong>3. Output Update:</strong> Energizes field actuators — belts, lamps, valves (<code>%Q0.0–%Q0.7</code>).</li>
                 </ul>
               </div>
               <div class="theory-card">
-                <h4>&#128187; Key PLC Components</h4>
+                <h4>&#128187; S7-1200 &amp; HMI Tag Table</h4>
                 <ul>
-                  <li><strong>Power Supply:</strong> 24V DC regulated industrial supply.</li>
-                  <li><strong>CPU &amp; Memory:</strong> Executes logic and stores timers, counters, and memory bits.</li>
-                  <li><strong>Digital / Analog I/O:</strong> Optical isolation protects CPU from field surges.</li>
+                  <li><strong>Inputs (<code>%I</code>):</strong> Start/Stop pushbuttons, photo-sensors, level switches.</li>
+                  <li><strong>Outputs (<code>%Q</code>):</strong> Motor contactors, conveyor belts, signal beacons.</li>
+                  <li><strong>Memory (<code>%M</code>) &amp; DBs:</strong> Internal latches, <code>CLK_1HZ</code>, <code>CTU %DB1</code>, <code>TON</code> timers.</li>
                 </ul>
               </div>
               <div class="theory-card">
-                <h4>&#127754; Automated Tank Hysteresis</h4>
-                <p>Monitors <strong>Low Sensor (20%)</strong> and <strong>High Sensor (85%)</strong>. When water drops &le;20%, Fill Pump <code>Q0.0</code> latches ON until 85%.</p>
+                <h4>&#128202; Included PLC + HMI Projects</h4>
+                <ul>
+                  <li><strong>Project 1:</strong> Conveyor Box Counter (<code>CTU %DB1</code> + 1Hz Full Alarm).</li>
+                  <li><strong>Project 2:</strong> 2-Way Crossroad Traffic Light (Cascaded <code>TON</code> + Live Cars).</li>
+                  <li><strong>Project 3:</strong> Automated Water Tank Level Control (Hysteresis).</li>
+                </ul>
               </div>
             </div>
           </div>
         </section>
 
+        <!-- Slide 2: S7-1200 CONVEYOR COUNTER PLC + HMI (Exact Reference Style!) -->
         <section class="slide">
-          <div class="slide-card">
-            <div class="slide-header">
+          <div class="slide-card" style="padding:18px 20px;">
+            <div class="slide-header" style="margin-bottom:10px;">
               <div>
-                <div class="section-tag">Module 07 &middot; PLC Simulator</div>
-                <h2 class="slide-title">Automated Water Tank Level PLC</h2>
-                <p class="slide-subtitle">CPU RUN/STOP, digital I/O LEDs &amp; hysteresis pump control (20%–85%).</p>
+                <div class="section-tag">Project 01 &middot; S7-1200 LAD + HMI</div>
+                <h2 class="slide-title">Conveyor Box Counter PLC &amp; Online Tag HMI</h2>
               </div>
+              <button class="scroll-cue" data-next-slide>Traffic Light PLC + HMI &darr;</button>
             </div>
-            <div id="plcStatusBanner" class="status-banner running">
-              <div class="status-left"><span id="plcStatusIcon">&#128187;</span><span id="plcStatusText">PLC IN RUN MODE</span></div>
-              <div id="plcStatusRight" class="status-right">SCAN: 2.4 ms &middot; CPU RUN</div>
-            </div>
-            <div class="sim-grid">
-              <div class="canvas-panel">
-                <div class="canvas-header">
-                  <div>
-                    <div class="canvas-title">PLC Ladder Program (NW1–NW3) + Live Process Tank</div>
-                    <div id="plcCanvasState" class="canvas-state is-live">CPU: RUN &middot; LEVEL: 25%</div>
-                  </div>
-                </div>
-                <div class="svg-wrap" id="plcSvgContainer"></div>
-                <div id="plcFlowBox" class="flow-terminal"></div>
-                <div class="canvas-legend">
-                  <span class="legend-item"><span class="legend-line green"></span> Logic TRUE (1)</span>
-                  <span class="legend-item"><span class="legend-line amber"></span> Standby / Armed</span>
-                  <span class="legend-item">Low: &le;20% &middot; High: &ge;85%</span>
-                </div>
+
+            <div class="s7-board">
+              <div class="s7-header">
+                <span class="s7-pill">S7-1200 &middot; LAD</span>
+                <span class="s7-title">CONVEYOR COUNTER PLC</span>
               </div>
-              <div class="control-panel">
-                <div class="control-header">
-                  <div class="control-title">&#128187; PLC CPU &amp; Operator Panel</div>
-                  <button id="plcResetBtn" class="btn-reset">&#8635; Reset</button>
-                </div>
-                <div class="btn-grid-3">
-                  <button id="btnPlcCpu" class="ctrl-btn btn-start">CPU: RUN</button>
-                  <button id="btnPlcStart" class="ctrl-btn btn-amber">Start (I0.0)</button>
-                  <button id="btnPlcStop" class="ctrl-btn btn-stop">Stop (I0.1)</button>
-                </div>
-                <button id="btnPlcDrain" class="ctrl-btn btn-neutral">Open Drain Valve (Consume Water): OFF</button>
-                <div class="plc-io-grid">
-                  <div class="io-box">
-                    <h6>Digital Inputs (DI)</h6>
-                    <div class="io-row"><span>I0.0 Auto Start</span><span id="ledI00" class="led"></span></div>
-                    <div class="io-row"><span>I0.1 Auto Stop</span><span id="ledI01" class="led on-green"></span></div>
-                    <div class="io-row"><span>I0.2 Low (&le;20%)</span><span id="ledI02" class="led"></span></div>
-                    <div class="io-row"><span>I0.3 High (&ge;85%)</span><span id="ledI03" class="led"></span></div>
-                  </div>
-                  <div class="io-box">
-                    <h6>Digital Outputs (DO)</h6>
-                    <div class="io-row"><span>Q0.0 Fill Pump</span><span id="ledQ00" class="led"></span></div>
-                    <div class="io-row"><span>Q0.1 Drain Valve</span><span id="ledQ01" class="led"></span></div>
-                    <div class="io-row"><span>Q0.2 Tank Full LED</span><span id="ledQ02" class="led"></span></div>
-                    <div class="io-row"><span>M0.0 Auto Active</span><span id="ledM00" class="led"></span></div>
-                  </div>
-                </div>
-                <div class="motor-widget">
-                  <div class="motor-left">
-                    <div id="plcPumpIcon" class="motor-rotor">P1</div>
-                    <div class="motor-info">
-                      <h4>Automated Fill Pump (Q0.0)</h4>
-                      <p id="plcPumpSpec">IDLE &middot; Tank Level: 25%</p>
+
+              <div class="s7-top-grid">
+                <!-- Left: Interactive HMI Process View -->
+                <div class="s7-panel">
+                  <div class="s7-hmi-bar">
+                    <div class="s7-hmi-badges">
+                      <span id="s7ConvCountChip" class="s7-chip">COUNT <strong>0 / 5</strong></span>
+                      <span id="s7ConvBeltChip" class="s7-chip">BELT <strong>OFF</strong></span>
+                    </div>
+                    <div class="hmi-pb-row">
+                      <button id="btnS7ConvStart" class="hmi-pb green"><span class="hmi-pb-cap"></span>START</button>
+                      <button id="btnS7ConvStop" class="hmi-pb red"><span class="hmi-pb-cap"></span>STOP</button>
+                      <button id="btnS7ConvReset" class="hmi-pb blue"><span class="hmi-pb-cap"></span>RESET</button>
                     </div>
                   </div>
-                  <div id="plcPumpBadge" class="motor-badge">IDLE</div>
+                  <div class="svg-wrap" id="s7ConvHmiSvg" style="margin:2px 0 0;"></div>
+                </div>
+
+                <!-- Right: Live Online Tag Table -->
+                <div class="s7-panel">
+                  <div class="s7-tag-title">ONLINE TAG TABLE</div>
+                  <div class="s7-tag-group">INPUTS</div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagI00" class="s7-dot"></span>START</span><span class="s7-tag-addr">%I0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagI01" class="s7-dot on-green"></span>STOP_OK (NC)</span><span class="s7-tag-addr">%I0.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagI02" class="s7-dot"></span>SENSOR</span><span class="s7-tag-addr">%I0.2</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagI03" class="s7-dot"></span>RESET</span><span class="s7-tag-addr">%I0.3</span></div>
+
+                  <div class="s7-tag-group">OUTPUTS</div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagQ00" class="s7-dot"></span>BELT</span><span class="s7-tag-addr">%Q0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagQ01" class="s7-dot"></span>LAMP (1Hz)</span><span class="s7-tag-addr">%Q0.1</span></div>
+
+                  <div class="s7-tag-group">MEMORY</div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagM100" class="s7-dot"></span>RUN</span><span class="s7-tag-addr">%M10.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagM101" class="s7-dot"></span>BATCH_FULL</span><span class="s7-tag-addr">%M10.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tagM05" class="s7-dot"></span>CLK_1HZ</span><span class="s7-tag-addr">%M0.5</span></div>
+
+                  <div style="margin-top:auto;padding-top:6px;">
+                    <div class="s7-tag-row"><span style="color:#94a3b8;">COUNT</span><span id="tagCountVal" style="color:#34d399;font-weight:800;">0 / 5</span></div>
+                    <div class="s7-seg-bar" id="s7ConvSegBar">
+                      <div class="s7-seg"></div><div class="s7-seg"></div><div class="s7-seg"></div><div class="s7-seg"></div><div class="s7-seg"></div>
+                    </div>
+                  </div>
                 </div>
               </div>
+
+              <!-- Bottom: Live TIA Portal Ladder Networks (NW2, NW3 CTU, NW4 Flasher) -->
+              <div class="s7-lad-box" id="s7ConvLadSvg"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3: S7-1200 SINGLE-LINE (1-SIDE) TRAFFIC LIGHT PLC + HMI -->
+        <section class="slide">
+          <div class="slide-card" style="padding:18px 20px;">
+            <div class="slide-header" style="margin-bottom:10px;">
+              <div>
+                <div class="section-tag">Project 02 &middot; S7-1200 LAD + HMI</div>
+                <h2 class="slide-title">Single-Line Traffic Light PLC &amp; Live HMI</h2>
+              </div>
+              <button class="scroll-cue" data-next-slide>Water Tank PLC + HMI &darr;</button>
+            </div>
+
+            <div class="s7-board">
+              <div class="s7-header">
+                <span class="s7-pill">S7-1200 &middot; LAD</span>
+                <span class="s7-title">SINGLE-LINE TRAFFIC LIGHT PLC</span>
+              </div>
+
+              <div class="s7-top-grid">
+                <!-- Left: 1-Way Road + Traffic Pole + Moving Cars -->
+                <div class="s7-panel">
+                  <div class="s7-hmi-bar">
+                    <div class="s7-hmi-badges">
+                      <span id="s7TfPhaseChip" class="s7-chip">SIGNAL <strong>STOPPED</strong></span>
+                      <span id="s7TfTimerChip" class="s7-chip">TIMER <strong>--</strong></span>
+                    </div>
+                    <div class="hmi-pb-row">
+                      <button id="btnS7TfStart" class="hmi-pb green"><span class="hmi-pb-cap"></span>START</button>
+                      <button id="btnS7TfNight" class="hmi-pb amber"><span class="hmi-pb-cap"></span>NIGHT</button>
+                      <button id="btnS7TfStop" class="hmi-pb red"><span class="hmi-pb-cap"></span>STOP</button>
+                    </div>
+                  </div>
+                  <div class="svg-wrap" id="s7TfHmiSvg" style="margin:2px 0 0;"></div>
+                </div>
+
+                <!-- Right: Single-Line Traffic Online Tag Table -->
+                <div class="s7-panel">
+                  <div class="s7-tag-title">ONLINE TAG TABLE</div>
+                  <div class="s7-tag-group">INPUTS</div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagI00" class="s7-dot"></span>START</span><span class="s7-tag-addr">%I0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagI01" class="s7-dot on-green"></span>STOP_OK (NC)</span><span class="s7-tag-addr">%I0.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagI02" class="s7-dot"></span>NIGHT_MODE</span><span class="s7-tag-addr">%I0.2</span></div>
+
+                  <div class="s7-tag-group">OUTPUTS</div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagQ00" class="s7-dot"></span>RED_LAMP</span><span class="s7-tag-addr">%Q0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagQ01" class="s7-dot"></span>YELLOW_LAMP</span><span class="s7-tag-addr">%Q0.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagQ02" class="s7-dot"></span>GREEN_LAMP</span><span class="s7-tag-addr">%Q0.2</span></div>
+
+                  <div class="s7-tag-group">MEMORY &amp; TIMERS</div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagM200" class="s7-dot"></span>SYS_RUN</span><span class="s7-tag-addr">%M20.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagT1" class="s7-dot"></span>T1_RED (5s)</span><span class="s7-tag-addr">%DB2</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagT2" class="s7-dot"></span>T2_GRN (5s)</span><span class="s7-tag-addr">%DB3</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tfTagT3" class="s7-dot"></span>T3_YEL (2s)</span><span class="s7-tag-addr">%DB4</span></div>
+                </div>
+              </div>
+
+              <!-- Bottom: Full 4-Network Single-Line Traffic Ladder -->
+              <div class="s7-lad-box" id="s7TfLadSvg"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 4: S7-1200 AUTOMATED WATER TANK LEVEL PLC + HMI -->
+        <section class="slide">
+          <div class="slide-card" style="padding:18px 20px;">
+            <div class="slide-header" style="margin-bottom:10px;">
+              <div>
+                <div class="section-tag">Project 03 &middot; S7-1200 LAD + HMI</div>
+                <h2 class="slide-title">Automated Water Tank Level PLC &amp; Live HMI</h2>
+              </div>
+            </div>
+
+            <div class="s7-board">
+              <div class="s7-header">
+                <span class="s7-pill">S7-1200 &middot; LAD</span>
+                <span class="s7-title">WATER TANK LEVEL CONTROL PLC</span>
+              </div>
+
+              <div class="s7-top-grid">
+                <!-- Left: Tank HMI Visual -->
+                <div class="s7-panel">
+                  <div class="s7-hmi-bar">
+                    <div class="s7-hmi-badges">
+                      <span id="s7TkLvlChip" class="s7-chip">LEVEL <strong>25%</strong></span>
+                      <span id="s7TkPumpChip" class="s7-chip">PUMP <strong>OFF</strong></span>
+                    </div>
+                    <div class="hmi-pb-row">
+                      <button id="btnS7TkStart" class="hmi-pb green"><span class="hmi-pb-cap"></span>START</button>
+                      <button id="btnS7TkStop" class="hmi-pb red"><span class="hmi-pb-cap"></span>STOP</button>
+                      <button id="btnS7TkDrain" class="hmi-pb blue"><span class="hmi-pb-cap"></span>DRAIN</button>
+                    </div>
+                  </div>
+                  <div class="svg-wrap" id="s7TkHmiSvg" style="margin:2px 0 0;"></div>
+                </div>
+
+                <!-- Right: Tank Online Tag Table -->
+                <div class="s7-panel">
+                  <div class="s7-tag-title">ONLINE TAG TABLE</div>
+                  <div class="s7-tag-group">INPUTS</div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagI00" class="s7-dot"></span>START</span><span class="s7-tag-addr">%I0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagI01" class="s7-dot on-green"></span>STOP_OK (NC)</span><span class="s7-tag-addr">%I0.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagI02" class="s7-dot"></span>LOW_SENS (&le;20%)</span><span class="s7-tag-addr">%I0.2</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagI03" class="s7-dot"></span>HIGH_SENS (&ge;85%)</span><span class="s7-tag-addr">%I0.3</span></div>
+
+                  <div class="s7-tag-group">OUTPUTS</div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagQ00" class="s7-dot"></span>FILL_PUMP</span><span class="s7-tag-addr">%Q0.0</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagQ01" class="s7-dot"></span>DRAIN_VALVE</span><span class="s7-tag-addr">%Q0.1</span></div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagQ02" class="s7-dot"></span>FULL_LAMP</span><span class="s7-tag-addr">%Q0.2</span></div>
+
+                  <div class="s7-tag-group">MEMORY</div>
+                  <div class="s7-tag-row"><span class="s7-tag-left"><span id="tkTagM00" class="s7-dot"></span>AUTO_RUN</span><span class="s7-tag-addr">%M0.0</span></div>
+
+                  <div style="margin-top:auto;padding-top:6px;">
+                    <div class="s7-tag-row"><span style="color:#94a3b8;">TANK LEVEL</span><span id="tkTagLvlVal" style="color:#38bdf8;font-weight:800;">25%</span></div>
+                    <div class="s7-seg-bar" id="s7TkSegBar">
+                      <div class="s7-seg"></div><div class="s7-seg"></div><div class="s7-seg"></div><div class="s7-seg"></div><div class="s7-seg"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom: Full 3-Network Tank Level Ladder -->
+              <div class="s7-lad-box" id="s7TkLadSvg"></div>
             </div>
           </div>
         </section>
@@ -1222,7 +1522,7 @@
   <script src="js/sim-timer.js"></script>
   <script src="js/sim-counter.js"></script>
   <script src="js/sim-vfd.js"></script>
-  <script src="js/sim-plc.js"></script>
+  <script src="js/sim-plc-hmi.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

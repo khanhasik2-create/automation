@@ -290,4 +290,280 @@
   });
 
   renderInterlock();
+
+  // ==========================================================================
+  // SLIDE 3: ATS (AUTOMATIC TRANSFER SWITCH — MAIN GRID <-> STANDBY GENERATOR)
+  // ==========================================================================
+  const ats = {
+    gridOk: true,
+    genStarting: false,
+    genReady: false,
+    warmupSec: 0,
+    warmupTarget: 3.0
+  };
+
+  const aEls = {
+    svg: document.getElementById('atsSvg'),
+    banner: document.getElementById('atsBanner'),
+    text: document.getElementById('atsText'),
+    right: document.getElementById('atsRight'),
+    state: document.getElementById('atsCanvasState'),
+    flow: document.getElementById('atsFlow'),
+    btnCut: document.getElementById('btnAtsCutGrid'),
+    btnRestore: document.getElementById('btnAtsRestoreGrid'),
+    btnReset: document.getElementById('atsReset'),
+    ledGrid: document.getElementById('ledAtsGrid'),
+    ledGen: document.getElementById('ledAtsGen'),
+    ledKmGrid: document.getElementById('ledAtsKmGrid'),
+    ledKmGen: document.getElementById('ledAtsKmGen'),
+    icon: document.getElementById('atsLoadIcon'),
+    spec: document.getElementById('atsLoadSpec'),
+    badge: document.getElementById('atsLoadBadge')
+  };
+
+  if (aEls.svg) {
+    function wireSync(d, mode) {
+      if (mode === 'live') {
+        const dly = -((Date.now() / 1000) % 2.6).toFixed(2);
+        return `<path d="${d}" class="wire-live"/><path d="${d}" class="wire-live-flow" style="animation-delay:${dly}s"/>`;
+      }
+      if (mode === 'standby') return `<path d="${d}" class="wire-standby"/>`;
+      if (mode === 'fault') return `<path d="${d}" class="wire-fault"/>`;
+      return `<path d="${d}" class="wire-off"/>`;
+    }
+
+    function renderAts() {
+      const kmGrid = ats.gridOk;
+      const kmGen = !ats.gridOk && ats.genReady;
+      const loadPowered = kmGrid || kmGen;
+      const pct = Math.min(100, (ats.warmupSec / ats.warmupTarget) * 100);
+
+      aEls.svg.innerHTML = `
+        <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Source: Utility Main Grid -->
+          <rect x="42" y="16" width="176" height="58" rx="10" fill="#111c32" stroke="${ats.gridOk ? '#10b981' : '#ef4444'}" stroke-width="2"/>
+          <text x="130" y="38" class="svg-label-bold" fill="${ats.gridOk ? '#34d399' : '#f87171'}">UTILITY MAIN GRID</text>
+          <text x="130" y="56" class="svg-label" fill="${ats.gridOk ? '#cbd5e1' : '#f87171'}">${ats.gridOk ? '415V 50Hz · NORMAL' : '0V · BLACKOUT / FAILED'}</text>
+
+          <!-- Right Source: Standby Generator -->
+          <rect x="462" y="16" width="176" height="58" rx="10" fill="#111c32" stroke="${kmGen ? '#10b981' : (ats.genStarting ? '#f59e0b' : '#475569')}" stroke-width="2"/>
+          <text x="550" y="38" class="svg-label-bold" fill="${kmGen ? '#34d399' : (ats.genStarting ? '#fbbf24' : '#94a3b8')}">STANDBY GENERATOR</text>
+          <text x="550" y="56" class="svg-label" fill="${kmGen ? '#34d399' : (ats.genStarting ? '#fbbf24' : '#64748b')}">${kmGen ? '415V · SUPPLYING LOAD' : (ats.genStarting ? `WARMING UP (${ats.warmupSec.toFixed(1)}s/${ats.warmupTarget}s)` : 'STANDBY (OFF)')}</text>
+
+          <!-- Feed Lines down to Contactors -->
+          ${wireSync('M 130 74 L 130 112', ats.gridOk ? 'live' : 'fault')}
+          ${wireSync('M 550 74 L 550 112', kmGen ? 'live' : (ats.genStarting ? 'standby' : 'off'))}
+
+          <!-- KM_GRID Contactor Block -->
+          <rect x="74" y="112" width="112" height="54" rx="9" fill="#060b14" stroke="${kmGrid ? '#10b981' : '#475569'}" stroke-width="2"/>
+          <line x1="130" y1="118" x2="${kmGrid ? 130 : 114}" y2="152" stroke="${kmGrid ? '#34d399' : '#64748b'}" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="130" y="104" class="svg-label-bold" fill="${kmGrid ? '#34d399' : '#94a3b8'}">KM_GRID (${kmGrid ? 'CLOSED' : 'OPEN'})</text>
+
+          <!-- KM_GEN Contactor Block -->
+          <rect x="494" y="112" width="112" height="54" rx="9" fill="#060b14" stroke="${kmGen ? '#10b981' : '#475569'}" stroke-width="2"/>
+          <line x1="550" y1="118" x2="${kmGen ? 550 : 534}" y2="152" stroke="${kmGen ? '#34d399' : '#64748b'}" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="550" y="104" class="svg-label-bold" fill="${kmGen ? '#34d399' : '#94a3b8'}">KM_GEN (${kmGen ? 'CLOSED' : 'OPEN'})</text>
+
+          <!-- Center Mechanical + Electrical Interlock Bar & Transfer Timer -->
+          <line x1="186" y1="139" x2="494" y2="139" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+          <rect x="255" y="108" width="170" height="58" rx="9" fill="#111c32" stroke="${ats.genStarting ? '#f59e0b' : '#334155'}" stroke-width="1.8"/>
+          <text x="340" y="126" class="svg-label-bold" fill="#fbbf24">ATS INTERLOCK</text>
+          <text x="340" y="140" class="svg-label" fill="#cbd5e1">${ats.genStarting ? `Transfer Delay: ${ats.warmupSec.toFixed(1)}s / 3.0s` : 'Prevents Grid-Gen Short'}</text>
+          <rect x="275" y="149" width="130" height="6" rx="3" fill="#1e293b"/>
+          <rect x="275" y="149" width="${(1.3 * pct).toFixed(1)}" height="6" rx="3" fill="${kmGen ? '#10b981' : '#f59e0b'}"/>
+
+          <!-- Output Lines Merging into Common Factory Load Bus -->
+          ${wireSync('M 130 166 L 130 202 L 340 202', kmGrid ? 'live' : 'off')}
+          ${wireSync('M 550 166 L 550 202 L 340 202', kmGen ? 'live' : 'off')}
+          ${wireSync('M 340 202 L 340 218', loadPowered ? 'live' : 'off')}
+
+          <!-- Factory Load Bus -->
+          <rect x="205" y="218" width="270" height="34" rx="8" fill="#060b14" stroke="${loadPowered ? '#10b981' : '#ef4444'}" stroke-width="2"/>
+          <text x="340" y="239" class="svg-label-bold" fill="${loadPowered ? '#34d399' : '#f87171'}">${kmGrid ? 'LOAD BUS: POWERED BY MAIN GRID' : (kmGen ? 'LOAD BUS: POWERED BY GENERATOR' : 'LOAD BUS: TRANSFER IN PROGRESS...')}</text>
+        </svg>
+      `;
+
+      aEls.ledGrid.className = `led ${ats.gridOk ? 'on-green' : 'on-red'}`;
+      aEls.ledGen.className = `led ${kmGen ? 'on-green' : (ats.genStarting ? 'on-amber' : '')}`;
+      aEls.ledKmGrid.className = `led ${kmGrid ? 'on-green' : ''}`;
+      aEls.ledKmGen.className = `led ${kmGen ? 'on-green' : ''}`;
+
+      if (kmGrid) {
+        aEls.banner.className = 'status-banner running';
+        aEls.text.textContent = 'MAIN GRID NORMAL — Load powered by Utility Grid (KM_GRID Closed, KM_GEN Interlocked Open).';
+        aEls.right.textContent = 'SOURCE: MAIN GRID';
+        aEls.state.className = 'canvas-state is-live'; aEls.state.textContent = 'LOAD BUS: POWERED BY MAIN GRID (415V)';
+        aEls.flow.className = 'flow-terminal'; aEls.flow.textContent = 'ATS NORMAL: Grid Voltage Relay OK -> KM_GRID Closed -> KM_GRID-NC locks out Generator Contactor.';
+        aEls.icon.className = 'motor-rotor running'; aEls.spec.textContent = 'MAIN GRID · 415V 50Hz · Normal'; aEls.badge.className = 'motor-badge run'; aEls.badge.textContent = 'GRID';
+      } else if (ats.genStarting) {
+        aEls.banner.className = 'status-banner standby';
+        aEls.textContent = `GRID FAILED! KM_GRID dropped — Standby Generator warming up (${ats.warmupSec.toFixed(1)}s / 3.0s) before transfer...`;
+        aEls.right.textContent = 'TRANSFERRING...';
+        aEls.state.className = 'canvas-state'; aEls.state.textContent = 'GENERATOR WARMING UP (3s DELAY)';
+        aEls.flow.className = 'flow-terminal standby'; aEls.flow.textContent = 'ATS SEQUENCE: Grid Lost -> KM_GRID Opened -> Auto-Crank Generator -> Waiting 3s voltage stabilize.';
+        aEls.icon.className = 'motor-rotor fault'; aEls.spec.textContent = 'TRANSFER DELAY · Warm-up active'; aEls.badge.className = 'motor-badge fault'; aEls.badge.textContent = 'WAIT';
+      } else {
+        aEls.banner.className = 'status-banner running';
+        aEls.textContent = 'GENERATOR ONLINE — KM_GEN Closed! Load restored by Standby Generator until Main Grid returns.';
+        aEls.right.textContent = 'SOURCE: GENERATOR';
+        aEls.state.className = 'canvas-state is-live'; aEls.state.textContent = 'LOAD BUS: POWERED BY GENERATOR (415V)';
+        aEls.flow.className = 'flow-terminal'; aEls.flow.textContent = 'ATS BACKUP ACTIVE: KM_GEN Closed -> Load Restored! Click "Restore Main Grid" to auto-transfer back.';
+        aEls.icon.className = 'motor-rotor running spin-cw'; aEls.spec.textContent = 'GENERATOR · 415V 50Hz · Backup Active'; aEls.badge.className = 'motor-badge run'; aEls.badge.textContent = 'GEN';
+      }
+    }
+
+    setInterval(() => {
+      if (!ats.gridOk && ats.genStarting) {
+        ats.warmupSec += 0.1;
+        if (ats.warmupSec >= ats.warmupTarget) {
+          ats.warmupSec = ats.warmupTarget;
+          ats.genStarting = false;
+          ats.genReady = true;
+        }
+        renderAts();
+      }
+    }, 100);
+
+    aEls.btnCut.addEventListener('click', () => {
+      if (!ats.gridOk) return;
+      ats.gridOk = false; ats.genStarting = true; ats.genReady = false; ats.warmupSec = 0;
+      renderAts();
+    });
+    aEls.btnRestore.addEventListener('click', () => {
+      ats.gridOk = true; ats.genStarting = false; ats.genReady = false; ats.warmupSec = 0;
+      renderAts();
+    });
+    aEls.btnReset.addEventListener('click', () => {
+      ats.gridOk = true; ats.genStarting = false; ats.genReady = false; ats.warmupSec = 0;
+      renderAts();
+    });
+    renderAts();
+  }
+
+  // ==========================================================================
+  // SLIDE 4: SAFETY E-STOP RELAY & FAULT ALARM ACKNOWLEDGE (SILENCE BUZZER)
+  // ==========================================================================
+  const alm = { running: false, fault: false, ack: false, estop: false, pulse: false };
+  const mEls = {
+    svg: document.getElementById('almSvg'),
+    banner: document.getElementById('almBanner'),
+    text: document.getElementById('almText'),
+    right: document.getElementById('almRight'),
+    state: document.getElementById('almCanvasState'),
+    flow: document.getElementById('almFlow'),
+    btnStart: document.getElementById('btnAlmStart'),
+    btnFault: document.getElementById('btnAlmFault'),
+    btnAck: document.getElementById('btnAlmAck'),
+    btnEstop: document.getElementById('btnAlmEstop'),
+    btnReset: document.getElementById('almReset'),
+    icon: document.getElementById('almIcon'),
+    spec: document.getElementById('almSpec'),
+    badge: document.getElementById('almBadge')
+  };
+
+  if (mEls.svg) {
+    function renderAlarm() {
+      const runOk = alm.running && !alm.fault && !alm.estop;
+      const redOn = alm.fault || alm.estop;
+      const buzzOn = redOn && !alm.ack;
+
+      mEls.svg.innerHTML = `
+        <svg viewBox="0 0 680 245" xmlns="http://www.w3.org/2000/svg">
+          <text x="44" y="22" class="svg-label-bold" fill="#f59e0b">+24V</text>
+          <text x="636" y="22" class="svg-label-bold" fill="#94a3b8">0V</text>
+          ${wire('M 44 30 L 44 228', runOk ? 'live' : (redOn ? 'fault' : 'standby'))}
+          ${wire('M 636 30 L 636 228', runOk || redOn ? 'live' : 'off')}
+
+          <!-- NW1: E-Stop NC -> Fault NC -> Start/Run -> Green Run Lamp & Motor -->
+          ${wire('M 44 62 L 118 62', alm.estop ? 'fault' : (runOk ? 'live' : 'standby'))}
+          <line x1="118" y1="50" x2="118" y2="74" stroke="${alm.estop ? '#ef4444' : '#34d399'}" stroke-width="3"/>
+          <line x1="136" y1="50" x2="136" y2="74" stroke="${alm.estop ? '#ef4444' : '#34d399'}" stroke-width="3"/>
+          ${!alm.estop ? `<line x1="116" y1="72" x2="138" y2="52" stroke="#34d399" stroke-width="2.4"/>` : ''}
+          <text x="127" y="42" class="svg-label-bold" fill="${alm.estop ? '#ef4444' : '#e2e8f0'}">E-STOP NC</text>
+
+          ${wire('M 136 62 L 260 62', alm.estop ? 'off' : (runOk ? 'live' : 'standby'))}
+          <line x1="260" y1="50" x2="260" y2="74" stroke="${alm.fault ? '#ef4444' : (runOk ? '#34d399' : '#94a3b8')}" stroke-width="3"/>
+          <line x1="278" y1="50" x2="278" y2="74" stroke="${alm.fault ? '#ef4444' : (runOk ? '#34d399' : '#94a3b8')}" stroke-width="3"/>
+          ${!alm.fault ? `<line x1="258" y1="72" x2="280" y2="52" stroke="${runOk ? '#34d399' : '#94a3b8'}" stroke-width="2.4"/>` : ''}
+          <text x="269" y="42" class="svg-label-bold">R_FLT (NC)</text>
+
+          ${wire('M 278 62 L 515 62', runOk ? 'live' : 'off')}
+          <circle cx="536" cy="62" r="18" fill="${runOk ? '#10b981' : '#111c32'}" stroke="${runOk ? '#6ee7b7' : '#475569'}" stroke-width="2.4"/>
+          <text x="536" y="66" class="svg-label-bold" fill="${runOk ? '#0f172a' : '#94a3b8'}">RUN</text>
+          ${wire('M 554 62 L 636 62', runOk ? 'live' : 'off')}
+
+          <!-- NW2: Fault / E-Stop -> Red Alarm Lamp (Latched) -->
+          ${wire('M 44 138 L 260 138', redOn ? 'fault' : 'standby')}
+          <line x1="260" y1="126" x2="260" y2="150" stroke="${redOn ? '#ef4444' : '#64748b'}" stroke-width="3"/>
+          <line x1="278" y1="126" x2="278" y2="150" stroke="${redOn ? '#ef4444' : '#64748b'}" stroke-width="3"/>
+          ${redOn ? `<line x1="260" y1="138" x2="278" y2="138" stroke="#ef4444" stroke-width="3"/>` : ''}
+          <text x="269" y="118" class="svg-label-bold">FLT / ESTOP</text>
+          ${wire('M 278 138 L 515 138', redOn ? 'fault' : 'off')}
+          ${redOn && alm.pulse ? `<circle cx="536" cy="138" r="25" fill="rgba(239,68,68,0.32)"/>` : ''}
+          <circle cx="536" cy="138" r="18" fill="${redOn ? '#ef4444' : '#111c32'}" stroke="${redOn ? '#fca5a5' : '#475569'}" stroke-width="2.4"/>
+          <text x="536" y="142" class="svg-label-bold" fill="${redOn ? '#ffffff' : '#94a3b8'}">RED</text>
+          ${wire('M 554 138 L 636 138', redOn ? 'fault' : 'off')}
+
+          <!-- NW3: Fault -> R_ACK (NC) -> Alarm Horn / Buzzer -->
+          ${wire('M 44 212 L 260 212', buzzOn ? 'fault' : (redOn ? 'standby' : 'off'))}
+          <line x1="260" y1="200" x2="260" y2="224" stroke="${alm.ack ? '#f59e0b' : (buzzOn ? '#ef4444' : '#64748b')}" stroke-width="3"/>
+          <line x1="278" y1="200" x2="278" y2="224" stroke="${alm.ack ? '#f59e0b' : (buzzOn ? '#ef4444' : '#64748b')}" stroke-width="3"/>
+          ${!alm.ack ? `<line x1="258" y1="222" x2="280" y2="202" stroke="${buzzOn ? '#ef4444' : '#94a3b8'}" stroke-width="2.4"/>` : ''}
+          <text x="269" y="192" class="svg-label-bold">R_ACK (NC)</text>
+          <text x="269" y="236" class="svg-label" fill="${alm.ack ? '#fbbf24' : '#94a3b8'}">${alm.ack ? 'SILENCED' : 'ARMED'}</text>
+          ${wire('M 278 212 L 502 212', buzzOn ? 'fault' : 'off')}
+          <rect x="502" y="194" width="68" height="36" rx="8" fill="${buzzOn ? '#ef4444' : '#111c32'}" stroke="${buzzOn ? '#fca5a5' : '#475569'}" stroke-width="2"/>
+          <text x="536" y="216" class="svg-label-bold" fill="${buzzOn ? '#ffffff' : '#94a3b8'}">${buzzOn ? 'BEEP!' : 'HORN'}</text>
+          ${wire('M 570 212 L 636 212', buzzOn ? 'fault' : 'off')}
+        </svg>
+      `;
+
+      mEls.btnEstop.className = `ctrl-btn ${alm.estop ? 'btn-danger-outline active' : 'btn-stop'}`;
+      mEls.btnEstop.textContent = alm.estop ? 'E-STOP: ENGAGED!' : 'E-STOP (Mushroom NC)';
+
+      if (redOn) {
+        mEls.banner.className = alm.ack ? 'status-banner standby' : 'status-banner fault';
+        mEls.text.textContent = alm.ack
+          ? 'ALARM ACKNOWLEDGED — Buzzer silenced via R_ACK-NC, Red Fault Lamp remains ON until Reset!'
+          : (alm.estop ? 'EMERGENCY STOP ENGAGED — Machine cut off immediately! Horn & Red Alarm ACTIVE!' : 'FAULT TRIPPED — Machine stopped, Red Alarm & Horn ACTIVE! Press Silence Buzzer to acknowledge.');
+        mEls.right.textContent = alm.ack ? 'ACK · SILENCED' : 'ALARM ACTIVE!';
+        mEls.state.className = `canvas-state ${alm.ack ? '' : 'is-fault'}`;
+        mEls.state.textContent = alm.ack ? 'FAULT LATCHED · BUZZER SILENCED' : 'TRIPPED · RED LAMP + HORN ON';
+        mEls.flow.className = `flow-terminal ${alm.ack ? 'standby' : 'fault'}`;
+        mEls.flow.textContent = alm.ack ? 'ACK RELAY: R_ACK-NC opened horn circuit while Fault Lamp stays latched for safety.' : 'FAULT ACTIVE: Press "Silence Buzzer (Ack)" to mute horn, or "Reset All" to clear.';
+        mEls.icon.className = 'motor-rotor fault'; mEls.icon.textContent = 'FLT';
+        mEls.spec.textContent = `GREEN: OFF · RED: ON · BUZZER: ${buzzOn ? 'SOUNDING' : 'SILENCED'}`;
+        mEls.badge.className = 'motor-badge fault'; mEls.badge.textContent = buzzOn ? 'ALARM' : 'ACK';
+      } else if (runOk) {
+        mEls.banner.className = 'status-banner running';
+        mEls.text.textContent = 'MACHINE RUNNING NORMALLY — Green Run Lamp ON, E-Stop NC & Fault Relay Healthy.';
+        mEls.right.textContent = 'STATUS: RUN';
+        mEls.state.className = 'canvas-state is-live'; mEls.state.textContent = 'MACHINE: RUNNING · ALARM: NORMAL';
+        mEls.flow.className = 'flow-terminal'; mEls.flow.textContent = 'NORMAL RUN: +24V -> E-STOP (NC) -> R_FLT (NC) -> RUN Coil & Green Lamp ON.';
+        mEls.icon.className = 'motor-rotor running spin-cw'; mEls.icon.textContent = 'RUN';
+        mEls.spec.textContent = 'GREEN: ON · RED: OFF · BUZZER: OFF';
+        mEls.badge.className = 'motor-badge run'; mEls.badge.textContent = 'RUN';
+      } else {
+        mEls.banner.className = 'status-banner standby';
+        mEls.text.textContent = 'SYSTEM READY — Press Start Machine, then test Fault Trip, Buzzer Silence & E-Stop.';
+        mEls.right.textContent = 'STATUS: IDLE';
+        mEls.state.className = 'canvas-state'; mEls.state.textContent = 'MACHINE: STANDBY · ALARM: NORMAL';
+        mEls.flow.className = 'flow-terminal standby'; mEls.flow.textContent = 'SAFETY READY: E-Stop NC closed, Fault Relay clear.';
+        mEls.icon.className = 'motor-rotor'; mEls.icon.textContent = 'OK';
+        mEls.spec.textContent = 'GREEN: OFF · RED: OFF · BUZZER: OFF';
+        mEls.badge.className = 'motor-badge'; mEls.badge.textContent = 'IDLE';
+      }
+    }
+
+    setInterval(() => {
+      if (alm.fault || alm.estop) { alm.pulse = !alm.pulse; renderAlarm(); }
+    }, 450);
+
+    mEls.btnStart.addEventListener('click', () => { if (!alm.fault && !alm.estop) alm.running = true; renderAlarm(); });
+    mEls.btnFault.addEventListener('click', () => { alm.fault = true; alm.running = false; alm.ack = false; renderAlarm(); });
+    mEls.btnAck.addEventListener('click', () => { if (alm.fault || alm.estop) alm.ack = true; renderAlarm(); });
+    mEls.btnEstop.addEventListener('click', () => { alm.estop = !alm.estop; if (alm.estop) { alm.running = false; alm.ack = false; } renderAlarm(); });
+    mEls.btnReset.addEventListener('click', () => { alm.running = false; alm.fault = false; alm.ack = false; alm.estop = false; renderAlarm(); });
+    renderAlarm();
+  }
 })();

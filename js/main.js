@@ -10,7 +10,14 @@
   const btnPrev = document.getElementById('btnPrevSlide');
   const btnNext = document.getElementById('btnNextSlide');
   const sidebar = document.getElementById('sidebar');
+  const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+  const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+  function setSidebarOpen(open) {
+    sidebar.classList.toggle('open', open);
+    if (sidebarBackdrop) sidebarBackdrop.classList.toggle('open', open);
+  }
 
   let activeDeck = document.querySelector('.category-deck.active');
   let activeSlides = [];
@@ -54,11 +61,21 @@
     });
   }
 
+  function animateActiveSlides() {
+    activeSlides.forEach((s, idx) => {
+      s.classList.remove('in-view');
+      if (idx === currentIndex) {
+        requestAnimationFrame(() => s.classList.add('in-view'));
+      }
+    });
+  }
+
   function goToSlide(idx) {
     if (!activeSlides.length) return;
     const clamped = Math.max(0, Math.min(activeSlides.length - 1, idx));
     currentIndex = clamped;
     activeSlides[clamped].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    activeSlides[clamped].classList.add('in-view');
     updateSlideUI();
   }
 
@@ -78,7 +95,8 @@
     currentIndex = 0;
     buildDots();
     updateSlideUI();
-    sidebar.classList.remove('open');
+    animateActiveSlides();
+    setSidebarOpen(false);
 
     if (catName === 'relay' && !relayTipShown && mobileTipOverlay) {
       relayTipShown = true;
@@ -100,6 +118,7 @@
         currentIndex = found;
         updateSlideUI();
       }
+      if (slides[found]) slides[found].classList.add('in-view');
     });
   });
 
@@ -137,9 +156,14 @@
     }
   });
 
-  // Mobile sidebar toggle
+  // Sidebar drawer open/close controls
   mobileMenuBtn.addEventListener('click', () => {
-    sidebar.classList.toggle('open');
+    setSidebarOpen(!sidebar.classList.contains('open'));
+  });
+  if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', () => setSidebarOpen(false));
+  if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setSidebarOpen(false);
   });
 
   // Developer Intro Popup (5-second auto-close + manual cross button)
