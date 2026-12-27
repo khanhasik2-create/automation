@@ -4,33 +4,33 @@
 
 :root {
   --sidebar-w: 268px;
-  --bg-page: #f1f5f9;
-  --bg-sidebar: #0b1220;
-  --bg-card: #ffffff;
-  --bg-canvas: #0b1220;
-  --border-light: #e2e8f0;
+  --bg-page: #050b16;
+  --bg-sidebar: #070e1c;
+  --bg-card: #0e1a2e;
+  --bg-canvas: #060d1a;
+  --border-light: rgba(148, 163, 184, 0.2);
   --border-dark: #1e293b;
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
 
   --live-green: #10b981;
-  --live-green-bg: #ecfdf5;
-  --live-green-border: #a7f3d0;
+  --live-green-bg: rgba(16, 185, 129, 0.14);
+  --live-green-border: rgba(16, 185, 129, 0.42);
 
   --standby-amber: #f59e0b;
-  --standby-amber-bg: #fffbeb;
-  --standby-amber-border: #fde68a;
+  --standby-amber-bg: rgba(245, 158, 11, 0.14);
+  --standby-amber-border: rgba(245, 158, 11, 0.42);
 
   --fault-red: #ef4444;
-  --fault-red-bg: #fef2f2;
-  --fault-red-border: #fecaca;
+  --fault-red-bg: rgba(239, 68, 68, 0.15);
+  --fault-red-border: rgba(239, 68, 68, 0.45);
 
-  --accent-blue: #2563eb;
+  --accent-blue: #38bdf8;
   --accent-cyan: #06b6d4;
 
-  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 18px 42px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.08);
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
 }
@@ -41,7 +41,10 @@ html, body {
   height: 100%;
   overflow: hidden;
   font-family: var(--font-sans);
-  background: var(--bg-page);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.1), transparent 42%),
+    radial-gradient(circle at 85% 90%, rgba(16, 185, 129, 0.09), transparent 45%),
+    linear-gradient(180deg, #050b16 0%, #091326 100%);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
 }
@@ -1936,3 +1939,181 @@ input[type="range"]::-webkit-slider-thumb {
   .team-grid-5 { grid-template-columns: repeat(2, 1fr); }
   .pres-body-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Royal Navy & Electric Cyan — Dark Executive Keynote Surface Overrides
+   ========================================================================== */
+.stage-topbar {
+  background: rgba(7, 14, 28, 0.9);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.mobile-menu-btn {
+  background: #13233e;
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #e2e8f0;
+}
+
+.slide-counter {
+  background: #13233e;
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.slide-arrow-btn {
+  background: #13233e;
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+}
+
+.slide-arrow-btn:hover {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #050b16;
+}
+
+.stage-progress-track {
+  background: rgba(30, 41, 59, 0.8);
+}
+
+.slide-dot {
+  background: #334155;
+}
+
+.slide-dot.active {
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+}
+
+.slide-card {
+  background: linear-gradient(160deg, #0f1d34 0%, #0b1526 100%);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.section-tag {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.scroll-cue {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.status-banner {
+  background: rgba(15, 29, 52, 0.9);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+}
+
+.status-banner.running { color: #6ee7b7; }
+.status-banner.standby { color: #fcd34d; }
+.status-banner.fault { color: #fca5a5; }
+
+.control-panel {
+  background: #091324;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.control-title { color: #f8fafc; }
+.btn-reset { color: #94a3b8; }
+.btn-reset:hover { background: #13233e; color: #38bdf8; }
+
+.btn-neutral {
+  background: #13233e;
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.28);
+  box-shadow: 0 3px 0 #070e1c;
+}
+
+.btn-neutral:hover { background: #1b3154; }
+.btn-neutral.active {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 3px 0 #0369a1;
+}
+
+.btn-amber {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 3px 0 rgba(180, 83, 9, 0.7);
+}
+
+.btn-amber.active {
+  background: #f59e0b;
+  color: #0b1220;
+}
+
+.btn-danger-outline {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.48);
+  box-shadow: 0 3px 0 rgba(153, 27, 27, 0.75);
+}
+
+.btn-danger-outline:hover { background: rgba(239, 68, 68, 0.22); }
+.btn-danger-outline.active { background: #ef4444; color: #ffffff; }
+
+.btn-stop {
+  background: #1e293b;
+  border-color: #475569;
+  color: #f8fafc;
+}
+
+.btn-stop:hover { background: #334155; }
+
+input[type="range"] { background: #1e293b; }
+
+.theory-card,
+.pres-point-card,
+.io-box {
+  background: rgba(6, 13, 26, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.theory-card h4,
+.pres-point-card h4 {
+  color: #38bdf8;
+}
+
+.theory-card p,
+.theory-card li,
+.pres-point-card p,
+.pres-point-card li,
+.io-row {
+  color: #cbd5e1;
+}
+
+.theory-card strong,
+.pres-point-card strong {
+  color: #f8fafc;
+}
+
+.theory-card code,
+.pres-point-card code {
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.wb-red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+.wb-blue { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+.wb-green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+
+.pres-footer-bar {
+  border-top-color: rgba(148, 163, 184, 0.18);
+}
+
+/* Custom sleek dark scrollbar */
+.category-deck::-webkit-scrollbar { width: 8px; }
+.category-deck::-webkit-scrollbar-track { background: #050b16; }
+.category-deck::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 999px; }
+.category-deck::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
