@@ -1,0 +1,695 @@
+// ============================================================================
+// SHERPUR POLYTECHNIC INSTITUTE — 5-MEMBER GROUP PRESENTATION DECK (23 SLIDES)
+// Slide 0: Institute Cover + 5 Members Side-by-Side
+// Slides 1–20: 5 Members x 4 Detailed Slides (with Presenter Handoff Alerts)
+// Slides 21–22: Future Unique Project (Plan, Flowchart & Live SCADA Simulation)
+// ============================================================================
+(function () {
+  const INSTITUTE = 'Sherpur Polytechnic Institute';
+
+  // Edit real names, rolls, phone numbers, and photo URLs here anytime!
+  const TEAM = [
+    {
+      id: 1,
+      name: 'Mohammad Shoriful Islam',
+      roll: 'Roll: 6xxxxx',
+      phone: '017xx-xxxxxx',
+      initials: 'MS',
+      photo: '',
+      topic: 'Domestic House Wiring & Electrical Safety',
+      slideRange: 'Slides 1–4',
+      startIndex: 1,
+      simCat: 'house'
+    },
+    {
+      id: 2,
+      name: 'Group Member 02',
+      roll: 'Roll: 6xxxxx',
+      phone: '017xx-xxxxxx',
+      initials: 'M2',
+      photo: '',
+      topic: '3-Phase Industrial Motor Controlling',
+      slideRange: 'Slides 5–8',
+      startIndex: 5,
+      simCat: 'motor'
+    },
+    {
+      id: 3,
+      name: 'Group Member 03',
+      roll: 'Roll: 6xxxxx',
+      phone: '017xx-xxxxxx',
+      initials: 'M3',
+      photo: '',
+      topic: 'Relay Logic, Interlocking, ATS & Safety',
+      slideRange: 'Slides 9–12',
+      startIndex: 9,
+      simCat: 'relay'
+    },
+    {
+      id: 4,
+      name: 'Group Member 04',
+      roll: 'Roll: 6xxxxx',
+      phone: '017xx-xxxxxx',
+      initials: 'M4',
+      photo: '',
+      topic: 'Timers, Counters & VFD Speed Drives',
+      slideRange: 'Slides 13–16',
+      startIndex: 13,
+      simCat: 'vfd'
+    },
+    {
+      id: 5,
+      name: 'Group Member 05',
+      roll: 'Roll: 6xxxxx',
+      phone: '017xx-xxxxxx',
+      initials: 'M5',
+      photo: '',
+      topic: 'Siemens S7-1200 PLC & HMI SCADA',
+      slideRange: 'Slides 17–20',
+      startIndex: 17,
+      simCat: 'plc'
+    }
+  ];
+
+  // 20 Detailed Slides (4 per Member)
+  const SLIDES_DATA = [
+    // --- MEMBER 1 (Slides 1-4): House Wiring & Safety ---
+    {
+      member: 0, num: 1, tag: 'Slide 01 · Attachment Intro',
+      title: '3-Month Industrial Attachment Overview & Safety',
+      subtitle: 'Objectives, industrial training roadmap, and electrical workshop safety discipline.',
+      cards: [
+        { h: 'Training Overview', list: ['3-Month practical Industrial Attachment focused on Electrical & Industrial Automation.', 'Hands-on wiring from domestic distribution boards to industrial PLC/HMI panels.', 'Real-world troubleshooting, panel assembly, testing, and safety compliance.'] },
+        { h: 'Electrical Workshop Safety Rules', list: ['Always isolate upstream MCB/MCCB and verify 0V with a multimeter before touching conductors.', 'Use insulated tools, safety shoes, and never bypass RCCB or Earth (PE) protection.', 'Follow Lockout/Tagout (LOTO) discipline when servicing 415V 3-phase motor panels.'] }
+      ]
+    },
+    {
+      member: 0, num: 2, tag: 'Slide 02 · Domestic Wiring',
+      title: 'Single-Phase House Wiring, Color Codes & Cable Sizing',
+      subtitle: 'Standard 230V AC 50Hz conductor identification and parallel load distribution.',
+      cards: [
+        { h: 'Conductor Color Standards', list: ['Phase / Live (Red / Brown): Carries 230V AC through breakers and control switches.', 'Neutral (Blue / Black): Return path near 0V potential completing the circuit.', 'Earth / PE (Green / Yellow): Protective path grounding metallic appliance bodies.'] },
+        { h: 'Parallel Wiring & Cable Selection', list: ['All domestic lights and sockets are wired in parallel so each load gets full 230V.', 'Lighting circuits: 1.5 mm² copper cable protected by 6A–10A B-Curve MCB.', 'Power sockets & AC loads: 2.5–4.0 mm² copper cable with 16A–20A C-Curve MCB.'] }
+      ]
+    },
+    {
+      member: 0, num: 3, tag: 'Slide 03 · Protection Devices',
+      title: 'MCB, RCCB (30mA) & Earthing Protection Systems',
+      subtitle: 'How modern distribution boards protect both electrical wiring and human life.',
+      cards: [
+        { h: 'MCB (Miniature Circuit Breaker)', list: ['Thermal bimetallic strip trips on sustained overload current.', 'Electromagnetic coil trips instantaneously during short-circuit faults.', 'Always connected strictly in series on the Phase (Live) conductor.'] },
+        { h: 'RCCB / ELCB (Earth Leakage Protection)', list: ['Continuously compares Phase current vs Neutral return current via core-balance CT.', 'If imbalance ≥ 30mA occurs (human electric shock), it isolates both poles in <40ms.', 'Regular monthly check via the built-in Test (T) pushbutton ensures reliability.'] }
+      ]
+    },
+    {
+      member: 0, num: 4, tag: 'Slide 04 · Practical Circuit',
+      title: 'Two-Way Staircase Switching & Distribution Layout',
+      subtitle: 'Independent lamp control from two floors using SPDT switches and traveler wires.',
+      cards: [
+        { h: 'Two-Way Switching Principle', list: ['Uses two 3-terminal SPDT switches linked by two traveler conductors.', 'Switch S1 (Ground) common connects to Phase; S2 (1st Floor) common feeds the Lamp.', 'When both switches align on the same traveler (UP-UP or DOWN-DOWN), lamp turns ON.'] },
+        { h: 'Live Demonstration Ready', list: ['Use the Live Simulator button below to test S1/S2 switching in real time.', 'Demonstrate live Earth Leakage (RCCB trip) and Short-Circuit (MCB trip) isolation.', 'Verify how Neutral return completes the 230V circuit safely.'] }
+      ]
+    },
+
+    // --- MEMBER 2 (Slides 5-8): 3-Phase Motor Controlling ---
+    {
+      member: 1, num: 5, tag: 'Slide 05 · 3-Phase Motors',
+      title: '3-Phase Induction Motor & 6-Terminal Box (U1–W2)',
+      subtitle: 'Stator winding arrangement, Star vs Delta terminal links, and contactor basics.',
+      cards: [
+        { h: '6-Terminal Motor Junction Box', list: ['Three stator windings bring out 6 terminals: U1-U2, V1-V2, and W1-W2.', 'Star Link (Y): Horizontal brass bar shorts U2-V2-W2; each winding gets 240V (58%).', 'Delta Link (Δ): 3 vertical brass bars connect windings across full 415V line voltage.'] },
+        { h: 'Magnetic Contactor & OLR Role', list: ['Magnetic Contactor uses low-power coil (A1-A2) to switch heavy 3-phase power poles.', 'Auxiliary NO/NC contacts enable holding latches, status lamps, and interlocking.', 'Overload Relay (OLR 95-96 NC) opens control circuit on motor overcurrent.'] }
+      ]
+    },
+    {
+      member: 1, num: 6, tag: 'Slide 06 · DOL Starter',
+      title: 'Direct-On-Line (DOL) Motor Starter & Latching',
+      subtitle: 'Standard starter for motors up to 5 HP with holding contact and TON auto-off.',
+      cards: [
+        { h: 'Power & Control Circuit Flow', list: ['Power: L1-L2-L3 → 3-Pole MCB → KM1 Main Blades → OLR Heaters → Motor U1-V1-W1.', 'Control: +24V → Stop PB (NC) → OLR (95-96 NC) → Start PB (NO) → KM1 Coil.', 'Parallel KM1-NO auxiliary contact seals (latches) the circuit after releasing Start PB.'] },
+        { h: 'Advantages & Limitations', list: ['Simple, compact, economical, and provides 100% full starting torque.', 'High starting inrush current (5× to 7× full-load current), so limited to smaller motors.', 'Includes optional TON Auto-Off timer for timed pump or fan runs.'] }
+      ]
+    },
+    {
+      member: 1, num: 7, tag: 'Slide 07 · Forward / Reverse',
+      title: 'Forward / Reverse Starter with Electrical Interlocking',
+      subtitle: 'Safe bidirectional motor control via phase swapping and cross-wired NC interlocks.',
+      cards: [
+        { h: 'Phase Reversal Principle', list: ['Swapping any two supply phases (L1 ↔ L3) reverses the rotating magnetic field.', 'KM1 (FWD) feeds L1-L2-L3 (Clockwise); KM2 (REV) feeds L3-L2-L1 (Counter-Clockwise).', 'Used in cranes, hoists, elevators, conveyors, and industrial gates.'] },
+        { h: 'Cross-Wired NC Electrical Interlock', list: ['KM2-NC is wired in series with KM1 coil; KM1-NC is wired in series with KM2 coil.', 'Makes energizing KM1 and KM2 simultaneously impossible — preventing a dead 415V short.', 'Operator must press STOP before changing rotation direction safely.'] }
+      ]
+    },
+    {
+      member: 1, num: 8, tag: 'Slide 08 · Star-Delta Starter',
+      title: 'Automatic Star-Delta (Y-Δ) Motor Starter',
+      subtitle: 'Reduced-current soft starting for heavy 3-phase motors (>5 HP) using 3 contactors.',
+      cards: [
+        { h: 'Two-Stage Automatic Sequence', list: ['Stage 1 (STAR): KM1 (Main) + KM2 (Star) close — winding voltage drops to 58%, cutting inrush current to 1/3 (33%).', 'Timer T1 counts 5–10s while motor accelerates smoothly to ~80% rated speed.', 'Stage 2 (DELTA): KM2 opens, KM3 (Delta) closes — motor runs at 100% full 415V torque.'] },
+        { h: '6-Wire Direct Connection Rule', list: ['All brass terminal links must be REMOVED from the 6-terminal motor box.', '6 separate cables run from the panel: KM1→U1,V1,W1 and KM2/KM3→U2,V2,W2.', 'KM2-NC and KM3-NC interlocks guarantee Star opens before Delta closes.'] }
+      ]
+    },
+
+    // --- MEMBER 3 (Slides 9-12): Relay Logic, ATS & Safety ---
+    {
+      member: 2, num: 9, tag: 'Slide 09 · Relay Basics',
+      title: 'Electromagnetic Relay Construction & Self-Locking',
+      subtitle: 'Control isolation, NO/NC changeover poles, and relay holding circuits.',
+      cards: [
+        { h: 'How an Industrial Relay Works', list: ['Energizing the coil creates a magnetic field that pulls the armature mechanically.', 'Common (COM) switches from Normally Closed (NC) to Normally Open (NO) contact.', 'Allows a low-voltage 24V DC control circuit to safely command 230V/415V loads.'] },
+        { h: 'Self-Holding (Locking) Logic', list: ['Pressing momentary Start PB energizes Relay R1 coil.', 'R1-NO auxiliary contact wired in parallel with Start PB maintains coil power.', 'Pressing Stop PB (NC) breaks the holding path and unlocks the relay.'] }
+      ]
+    },
+    {
+      member: 2, num: 10, tag: 'Slide 10 · Priority Interlock',
+      title: 'Multi-Relay Priority Self-Interlocking Logic',
+      subtitle: 'Coordinated group activation and automatic override cut-off using NC interlocks.',
+      cards: [
+        { h: '3-Relay Priority Operation', list: ['Pressing PB1 latches Relay R1, whose NO contact simultaneously energizes Relay R2.', 'Both R1 and R2 run together through closed R3-NC interlock contacts.', 'Pressing PB3 latches Priority Relay R3 — its R3-NC contacts immediately drop R1 & R2.'] },
+        { h: 'Industrial Applications', list: ['Priority load shedding in factories when switching to emergency backup mode.', 'Sequential machine stages where an override process must halt upstream feeders.', 'Zero microcontroller needed — 100% hardwired fail-safe relay logic.'] }
+      ]
+    },
+    {
+      member: 2, num: 11, tag: 'Slide 11 · ATS Panel',
+      title: 'ATS — Automatic Transfer Switch (Grid ↔ Generator)',
+      subtitle: 'Uninterrupted factory power changeover with voltage sensing and 3s warm-up timer.',
+      cards: [
+        { h: 'Automatic Changeover Sequence', list: ['Normal: Utility Grid powers Factory Load Bus via KM_GRID; KM_GEN is interlocked open.', 'Grid Blackout: Voltage relay drops KM_GRID and triggers Standby Generator auto-crank.', 'After 3s warm-up stabilization, KM_GEN closes to restore 415V load power.'] },
+        { h: 'Safety Interlocking & Return', list: ['Both electrical (NC contacts) and mechanical interlock bars prevent Grid-Generator collision.', 'When Utility Grid returns and stabilizes, KM_GEN opens first and KM_GRID takes back load.', 'Essential for hospitals, data centers, garments, and continuous manufacturing plants.'] }
+      ]
+    },
+    {
+      member: 2, num: 12, tag: 'Slide 12 · Safety & Alarm',
+      title: 'Emergency Stop (E-Stop) & Fault Alarm Acknowledge',
+      subtitle: 'Factory safety shutdown with latched fault lamp and buzzer silence relay.',
+      cards: [
+        { h: 'Fail-Safe E-Stop Architecture', list: ['Mushroom E-Stop uses Normally Closed (NC) contacts so a broken wire also trips safely.', 'Pressing E-Stop or detecting a Fault immediately stops the machine and latches Red Alarm.', 'Alarm Horn sounds continuously to alert floor operators of the trip condition.'] },
+        { h: 'Buzzer Silence (Acknowledge) Logic', list: ['Pressing Acknowledge PB energizes R_ACK relay, opening R_ACK-NC to mute the loud horn.', 'Crucially, the Red Fault Lamp stays latched ON as a visual warning until cleared.', 'Only after resolving the fault and pressing Reset can the machine restart.'] }
+      ]
+    },
+
+    // --- MEMBER 4 (Slides 13-16): Timers, Counters & VFD ---
+    {
+      member: 3, num: 13, tag: 'Slide 13 · 14-Pin Timer',
+      title: '14-Pin Timer Relay Base (H3Y-4 / 4PDT) & On-Delay',
+      subtitle: 'Standard 14-pin socket pinout, coil terminals, and timed relay control.',
+      cards: [
+        { h: '14-Pin Socket Pin Mapping', list: ['Coil Power Supply: Pin 13 (-) and Pin 14 (+).', '4 Common (COM) terminals: Pins 9, 10, 11, and 12.', '4 NC Contacts: Pins 1, 2, 3, 4 | 4 NO Contacts: Pins 5, 6, 7, 8.'] },
+        { h: 'On-Delay (TON) Operation', list: ['When Coil (13–14) is energized, internal timer counts up to the dial preset.', 'During timing, COM stays connected to NC (1–4); upon Time-Up, all 4 poles snap to NO (5–8).', 'Combined with a latching relay & Start/Stop PB for delayed motor or heater startups.'] }
+      ]
+    },
+    {
+      member: 3, num: 14, tag: 'Slide 14 · Traffic & Counter',
+      title: 'Single-Line Traffic Light & 8-Pin Digital Counter Wiring',
+      subtitle: 'Cascaded timer loops and 3-wire NPN proximity sensor counting systems.',
+      cards: [
+        { h: 'Single-Line Traffic Sequencer', list: ['3 cascaded timers loop continuously: T1 (RED 5s) → T2 (GREEN 5s) → T3 (YELLOW 2s).', 'Includes Night Caution Mode that disables Red/Green and pulses Yellow at 1 Hz.', 'Demonstrates sequential time-driven automation without complex controllers.'] },
+        { h: '8-Pin Digital Preset Counter Base', list: ['Power: Pins 2 & 7 (220V AC) | Output Relay: Pin 8 (COM), Pin 5 (NC), Pin 6 (NO).', '3-Wire NPN Sensor: Brown (+12V Pin 4), Black (CP Count Input Pin 3), Blue (0V Pin 1).', 'When Count Value (CV) reaches Preset (PV), output switches 8-6 to stop/seal batch.'] }
+      ]
+    },
+    {
+      member: 3, num: 15, tag: 'Slide 15 · VFD Architecture',
+      title: 'VFD (Variable Frequency Drive) Power Stages',
+      subtitle: 'Converting fixed 50Hz AC into smooth variable-frequency 3-phase motor power.',
+      cards: [
+        { h: '3 Internal Power Electronics Stages', list: ['1. Rectifier Bridge: Converts 3-phase 415V 50Hz AC into pulsating DC.', '2. DC Bus Filter: High-capacity capacitors smooth DC voltage (~580V DC).', '3. IGBT PWM Inverter: Fast switching synthesizes variable-frequency 3-phase AC.'] },
+        { h: 'Constant V/f Ratio Law', list: ['Motor flux stays constant only when Voltage scales proportionally with Frequency.', 'For 415V / 50Hz motors: V/f ratio = 8.3 V/Hz (e.g., at 25Hz, VFD outputs ~207V).', 'Prevents magnetic core saturation and overheating at low speeds.'] }
+      ]
+    },
+    {
+      member: 3, num: 16, tag: 'Slide 16 · VFD Benefits',
+      title: 'VFD Speed Control Formula, Soft Start & Energy Savings',
+      subtitle: 'Precision RPM regulation, smooth acceleration ramps, and industrial ROI.',
+      cards: [
+        { h: 'Synchronous Speed Formula', list: ['Ns = (120 × f) / P — where f is VFD frequency (Hz) and P is motor poles (2, 4, 6).', 'A 4-pole motor runs at 1500 RPM at 50Hz, 750 RPM at 25Hz, and 300 RPM at 10Hz.', 'Instant electronic FWD/REV reversal without mechanical reversing contactors.'] },
+        { h: 'Industrial Advantages', list: ['Soft Accel/Decel eliminates 6× starting inrush current and mechanical belt shock.', 'Saves 30–50% electrical energy on centrifugal pumps, blowers, and HVAC fans.', 'Built-in Overcurrent (OC), Overvoltage, and Thermal Overload diagnostics.'] }
+      ]
+    },
+
+    // --- MEMBER 5 (Slides 17-20): S7-1200 PLC & HMI SCADA ---
+    {
+      member: 4, num: 17, tag: 'Slide 17 · PLC Architecture',
+      title: 'Siemens S7-1200 PLC Architecture & Scan Cycle',
+      subtitle: 'Replacing bulky hardwired relay cabinets with flexible software-programmed logic.',
+      cards: [
+        { h: 'The 3-Step Millisecond Scan Cycle', list: ['1. Input Scan: Reads all physical sensors and pushbuttons into Process Image (%I0.0–%I0.7).', '2. Program Execution: Evaluates IEC 61131-3 Ladder Networks top-to-bottom.', '3. Output Update: Writes logic results to physical Output coils (%Q0.0–%Q0.7).'] },
+        { h: 'PLC Addressing & Online Tag Table', list: ['Inputs (%I), Outputs (%Q), Memory Bits (%M), and Data Blocks (%DB for CTU/TON).', 'Live Online Tag Table lets engineers monitor every sensor and coil in real time.', 'Optical isolation protects the CPU from field voltage spikes.'] }
+      ]
+    },
+    {
+      member: 4, num: 18, tag: 'Slide 18 · Conveyor PLC+HMI',
+      title: 'S7-1200 Conveyor Box Counter PLC & HMI SCADA',
+      subtitle: 'Automated packaging line using CTU %DB1 counter and 1Hz full-batch alarm.',
+      cards: [
+        { h: '4-Network Ladder Program', list: ['NW1: Start (%I0.0) & Stop_OK (%I0.1) latch master RUN memory bit (%M10.0).', 'NW2: BELT (%Q0.0) runs whenever RUN is TRUE and BATCH_FULL (%M10.1) is FALSE.', 'NW3: Photo-Sensor (%I0.2) rising edge increments CTU %DB1 up to PV=5 → sets BATCH_FULL.'] },
+        { h: '1Hz Alarm Beacon & HMI Control', list: ['NW4: Combines BATCH_FULL (%M10.1) with system clock CLK_1HZ (%M0.5) to flash LAMP (%Q0.1).', 'HMI displays live moving boxes, laser beam break, batch progress slots, and Reset PB.', 'Zero manual counting errors — automatic belt stop at exact batch preset.'] }
+      ]
+    },
+    {
+      member: 4, num: 19, tag: 'Slide 19 · Traffic & Tank PLC',
+      title: 'PLC Traffic Light & Automated Water Tank Control',
+      subtitle: 'Multi-timer sequencing and hysteresis level automation on S7-1200 + HMI.',
+      cards: [
+        { h: 'Single-Line Traffic Light PLC', list: ['Uses 3 IEC TON timers (%DB2, %DB3, %DB4) for RED (5s), GREEN (5s), YELLOW (2s).', 'Includes Night Blink override (%I0.2) for low-traffic caution flashing.', 'Live HMI shows real-time signal countdown and vehicle stop-line compliance.'] },
+        { h: 'Water Tank Hysteresis Control', list: ['Low Level Probe (%I0.2 ≤20%) latches Fill Pump (%Q0.0) ON until High Probe (%I0.3 ≥85%).', 'Hysteresis band (20%–85%) prevents rapid pump chattering and extends motor life.', 'Full Indicator Lamp (%Q0.2) and Drain Valve (%Q0.1) monitored live on HMI.'] }
+      ]
+    },
+    {
+      member: 4, num: 20, tag: 'Slide 20 · Conclusion',
+      title: 'HMI SCADA Integration & Attachment Key Takeaways',
+      subtitle: 'Summary of 3 months of practical automation skills before our Future Project showcase.',
+      cards: [
+        { h: 'Skills Mastered in 3 Months', list: ['Domestic safety wiring, MCB/RCCB fault protection, and distribution board assembly.', 'Full 3-phase motor control: DOL, Forward/Reverse, Star-Delta, and VFD speed drives.', 'Industrial relay interlocking, ATS panels, 14-pin timers, counters, and S7-1200 PLC/HMI.'] },
+        { h: 'Next: Our Future Unique Project (Slides 21–22)', list: ['Combining everything we learned into one smart, real-world industrial innovation.', 'Next scroll reveals our Future Project Plan, Flowchart, and Live SCADA Simulation!', 'Thank you to Sherpur Polytechnic Institute faculty & our attachment instructors.'] }
+      ]
+    }
+  ];
+
+  // Handoff boundaries: index -> info for alert modal before moving to index+1
+  const HANDOFF_POINTS = {
+    4:  { label: 'Presenter 2 of 5', member: TEAM[1] },
+    8:  { label: 'Presenter 3 of 5', member: TEAM[2] },
+    12: { label: 'Presenter 4 of 5', member: TEAM[3] },
+    16: { label: 'Presenter 5 of 5', member: TEAM[4] },
+    20: {
+      label: 'Final Showcase · Slides 21–22',
+      member: {
+        name: 'Future Unique Project',
+        roll: 'Smart Solar-Grid Hybrid ATS + IoT PLC/VFD',
+        phone: 'Team Innovation Proposal',
+        initials: 'FP',
+        photo: '',
+        topic: 'Project Plan, System Flowchart & Live Real-Time Simulation'
+      }
+    }
+  };
+
+  function avatarContent(m) {
+    return m.photo ? `<img src="${m.photo}" alt="${m.name}"/>` : m.initials;
+  }
+
+  function buildDeckHTML() {
+    let html = '';
+
+    // --- SLIDE 0: SHERPUR POLYTECHNIC INSTITUTE COVER + 5 MEMBERS SIDE-BY-SIDE ---
+    const teamCards = TEAM.map(m => `
+      <button class="member-card" data-pres-slide="${m.startIndex}">
+        <div class="member-photo">${avatarContent(m)}</div>
+        <div class="member-name">${m.name}</div>
+        <div class="member-roll">${m.roll}</div>
+        <div class="member-topic">${m.topic}</div>
+        <div class="member-slides-pill">${m.slideRange}</div>
+      </button>
+    `).join('');
+
+    html += `
+      <section class="slide in-view">
+        <div class="hero-card" style="padding:32px 36px;">
+          <div class="hero-inner">
+            <div class="spi-cover-top">
+              <div class="spi-logo" aria-label="Sherpur Polytechnic Institute Crest">
+                <svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="32,4 58,18 58,46 32,60 6,46 6,18" fill="none" stroke="#10b981" stroke-width="3"/>
+                  <circle cx="32" cy="32" r="14" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                  <text x="32" y="37" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="900" font-size="13" fill="#ffffff">SPI</text>
+                </svg>
+              </div>
+              <div>
+                <div class="spi-inst-name">${INSTITUTE}</div>
+                <div class="spi-inst-sub">3-Month Industrial Attachment Group Presentation &middot; Electrical &amp; Automation</div>
+              </div>
+            </div>
+
+            <h2 style="font-size:clamp(22px,2.8vw,34px);margin-bottom:8px;">
+              Industrial <span>Automation</span>, Motor Control, VFD &amp; <span>PLC/HMI</span>
+            </h2>
+            <p style="margin-bottom:14px;font-size:14px;">
+              5-Member Group Presentation (20 Technical Slides + Future Unique Project &amp; Live Circuit Simulators). Click any member below or scroll down to begin!
+            </p>
+
+            <div class="team-grid-5">${teamCards}</div>
+
+            <div class="cover-actions" style="margin-bottom:0;">
+              <span class="cover-section-lbl">5 Presenters &times; 4 Slides = 20 Slides + Future Project (Slides 21–22)</span>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="ctrl-btn btn-start" data-pres-slide="1" style="padding:8px 18px;font-size:12.5px;">Start Slide 1 (Member 1) &darr;</button>
+                <button class="ctrl-btn btn-amber" data-pres-slide="21" style="padding:8px 16px;font-size:12.5px;">Future Project (Slide 21) &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    // --- SLIDES 1–20: 5 MEMBERS x 4 DETAILED SLIDES ---
+    SLIDES_DATA.forEach(s => {
+      const m = TEAM[s.member];
+      const cardsHtml = s.cards.map(c => `
+        <div class="pres-point-card">
+          <h4>&#9889; ${c.h}</h4>
+          <ul>${c.list.map(li => `<li>${li}</li>`).join('')}</ul>
+        </div>
+      `).join('');
+
+      html += `
+        <section class="slide">
+          <div class="slide-card">
+            <div class="pres-banner">
+              <div class="pres-left">
+                <div class="pres-avatar-sm">${avatarContent(m)}</div>
+                <div class="pres-info">
+                  <h4>${m.name}</h4>
+                  <div class="pres-meta"><strong>${m.roll}</strong> &middot; ${m.phone} &middot; Topic: ${m.topic}</div>
+                </div>
+              </div>
+              <div class="pres-right">
+                <span class="pres-inst-pill">${INSTITUTE}</span>
+                <span class="pres-slide-badge">Slide ${s.num} / 22</span>
+              </div>
+            </div>
+
+            <div class="slide-header" style="margin-bottom:8px;">
+              <div>
+                <div class="section-tag">${s.tag}</div>
+                <h2 class="slide-title">${s.title}</h2>
+                <p class="slide-subtitle">${s.subtitle}</p>
+              </div>
+            </div>
+
+            <div class="pres-body-grid">${cardsHtml}</div>
+
+            <div class="pres-footer-bar">
+              <button class="ctrl-btn btn-neutral" data-jump="${m.simCat}" style="padding:7px 14px;font-size:12px;">&#9881; Open Live ${m.topic.split(' ')[0]} Simulator &nearr;</button>
+              <button class="scroll-cue" data-next-slide>${s.num % 4 === 0 ? 'Finish Section &amp; Handoff &darr;' : 'Next Slide &darr;'}</button>
+            </div>
+          </div>
+        </section>
+      `;
+    });
+
+    // --- SLIDE 21: FUTURE UNIQUE PROJECT PLAN & SYSTEM FLOWCHART ---
+    html += `
+      <section class="slide">
+        <div class="slide-card">
+          <div class="pres-banner">
+            <div class="pres-left">
+              <div class="pres-avatar-sm">FP</div>
+              <div class="pres-info">
+                <h4>Future Unique Project — Team Innovation Proposal</h4>
+                <div class="pres-meta"><strong>Smart Solar-Grid Hybrid ATS + IoT PLC &amp; VFD Factory System</strong></div>
+              </div>
+            </div>
+            <div class="pres-right">
+              <span class="pres-inst-pill">${INSTITUTE}</span>
+              <span class="pres-slide-badge">Slide 21 / 22</span>
+            </div>
+          </div>
+
+          <div class="slide-header" style="margin-bottom:10px;">
+            <div>
+              <div class="section-tag">Future Project &middot; Plan &amp; Architecture Flowchart</div>
+              <h2 class="slide-title">Smart Solar-Grid Hybrid ATS + IoT PLC Energy Automation</h2>
+              <p class="slide-subtitle">Unifying Renewable Solar Priority, Zero-Downtime ATS, VFD Energy Saving &amp; Cloud IoT Monitoring.</p>
+            </div>
+            <button class="scroll-cue" data-next-slide>Live Project Simulation &darr;</button>
+          </div>
+
+          <div class="canvas-panel" style="margin-bottom:14px;padding:14px 16px;">
+            <div class="canvas-title" style="margin-bottom:6px;">System Architecture &amp; Decision Flowchart (Solar &rarr; Grid &rarr; Generator &rarr; PLC/VFD)</div>
+            <div class="svg-wrap" style="margin:0;">
+              <svg viewBox="0 0 860 175" xmlns="http://www.w3.org/2000/svg">
+                <!-- 3 Power Sources -->
+                <rect x="14" y="14" width="136" height="40" rx="8" fill="#111c32" stroke="#10b981" stroke-width="2"/>
+                <text x="82" y="31" class="svg-label-bold" fill="#34d399">1. SOLAR PV + BAT</text>
+                <text x="82" y="45" class="svg-label">Priority 1 (Green)</text>
+
+                <rect x="14" y="68" width="136" height="40" rx="8" fill="#111c32" stroke="#38bdf8" stroke-width="2"/>
+                <text x="82" y="85" class="svg-label-bold" fill="#38bdf8">2. UTILITY GRID</text>
+                <text x="82" y="99" class="svg-label">Priority 2 (415V)</text>
+
+                <rect x="14" y="122" width="136" height="40" rx="8" fill="#111c32" stroke="#f59e0b" stroke-width="2"/>
+                <text x="82" y="139" class="svg-label-bold" fill="#fbbf24">3. STANDBY GEN</text>
+                <text x="82" y="153" class="svg-label">Priority 3 (Backup)</text>
+
+                <!-- Flow Arrows to Hybrid ATS -->
+                <path d="M 150 34 L 210 34 L 210 88 L 235 88" class="wire-live"/>
+                <path d="M 150 88 L 235 88" class="wire-neutral"/>
+                <path d="M 150 142 L 210 142 L 210 88" class="wire-standby"/>
+
+                <!-- Smart Hybrid ATS -->
+                <rect x="235" y="48" width="150" height="80" rx="10" fill="#0d1c33" stroke="#10b981" stroke-width="2"/>
+                <text x="310" y="74" class="svg-label-bold" fill="#34d399">SMART HYBRID ATS</text>
+                <text x="310" y="92" class="svg-label" fill="#e2e8f0">Auto Source Select</text>
+                <text x="310" y="108" class="svg-label" fill="#fbbf24">Zero-Short Interlock</text>
+
+                <path d="M 385 88 L 440 88" class="wire-live"/>
+
+                <!-- S7-1200 PLC + ESP32 IoT -->
+                <rect x="440" y="34" width="165" height="108" rx="10" fill="#0d1c33" stroke="#38bdf8" stroke-width="2"/>
+                <text x="522" y="58" class="svg-label-bold" fill="#38bdf8">S7-1200 PLC + IoT</text>
+                <text x="522" y="76" class="svg-label" fill="#e2e8f0">Monitors SOC, kW, Faults</text>
+                <text x="522" y="94" class="svg-label" fill="#34d399">Sends Freq Ref to VFD</text>
+                <text x="522" y="114" class="svg-label" fill="#fbbf24">Live Mobile/Web Dashboard</text>
+
+                <path d="M 605 88 L 660 88" class="wire-live"/>
+
+                <!-- Smart VFD + Factory Load -->
+                <rect x="660" y="48" width="184" height="80" rx="10" fill="#111c32" stroke="#10b981" stroke-width="2"/>
+                <text x="752" y="74" class="svg-label-bold" fill="#34d399">VFD + FACTORY LOAD</text>
+                <text x="752" y="92" class="svg-label" fill="#e2e8f0">Adaptive RPM (0–50Hz)</text>
+                <text x="752" y="108" class="svg-label" fill="#34d399">Up to 45% Energy Saved</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="pres-body-grid">
+            <div class="pres-point-card">
+              <h4>&#127919; Project Goals &amp; Impact</h4>
+              <ul>
+                <li>Automatically prioritizes free <strong>Solar Energy</strong> first, falling back to <strong>Grid</strong> and <strong>Generator</strong> with zero downtime.</li>
+                <li>PLC dynamically reduces VFD motor speed during low-load periods to cut electricity bills by 30–45%.</li>
+                <li>IoT gateway sends live power, fault alerts, and kWh savings to mobile &amp; PC dashboards.</li>
+              </ul>
+            </div>
+            <div class="pres-point-card">
+              <h4>&#128295; Core Hardware &amp; Implementation Plan</h4>
+              <ul>
+                <li><strong>Control:</strong> Siemens S7-1200 PLC + ESP32 Modbus/MQTT IoT Module.</li>
+                <li><strong>Power:</strong> 3-Contactor Interlocked Hybrid ATS + 3-Phase VFD Drive + Voltage/Current Sensors.</li>
+                <li><strong>Next Slide:</strong> Test our live real-time interactive SCADA simulation of this system!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    // --- SLIDE 22: FUTURE UNIQUE PROJECT LIVE REAL-TIME SIMULATION ---
+    html += `
+      <section class="slide">
+        <div class="slide-card">
+          <div class="pres-banner">
+            <div class="pres-left">
+              <div class="pres-avatar-sm">SIM</div>
+              <div class="pres-info">
+                <h4>Future Project — Live Real-Time Simulation</h4>
+                <div class="pres-meta"><strong>Smart Solar-Grid Hybrid ATS + PLC/VFD Energy Optimizer</strong></div>
+              </div>
+            </div>
+            <div class="pres-right">
+              <span class="pres-inst-pill">${INSTITUTE}</span>
+              <span class="pres-slide-badge">Slide 22 / 22</span>
+            </div>
+          </div>
+
+          <div id="fpStatusBanner" class="status-banner running">
+            <div class="status-left"><span>&#9728;</span><span id="fpStatusText">SOLAR PRIORITY ACTIVE — Running Factory VFD Load on 100% Free Solar Energy!</span></div>
+            <div id="fpStatusRight" class="status-right">SOURCE: SOLAR PV</div>
+          </div>
+
+          <div class="sim-grid">
+            <div class="canvas-panel">
+              <div class="canvas-header">
+                <div>
+                  <div class="canvas-title">Live Hybrid Energy SCADA — Real-Time Source Switching &amp; VFD Power Flow</div>
+                  <div id="fpCanvasState" class="canvas-state is-live">ACTIVE SOURCE: SOLAR PV · ECO SAVING MODE</div>
+                </div>
+              </div>
+              <div class="vfd-readout-grid">
+                <div class="vfd-meter"><div id="fpDispSrc" class="m-val" style="font-size:15px;">SOLAR</div><div class="m-lbl">Active Source</div></div>
+                <div class="vfd-meter"><div id="fpDispKw" class="m-val">3.2 kW</div><div class="m-lbl">Load Power</div></div>
+                <div class="vfd-meter"><div id="fpDispSoc" class="m-val">88%</div><div class="m-lbl">Battery SOC</div></div>
+                <div class="vfd-meter"><div id="fpDispSave" class="m-val">100%</div><div class="m-lbl">Grid Saved</div></div>
+              </div>
+              <div class="svg-wrap" id="fpSvgContainer"></div>
+              <div id="fpFlowBox" class="flow-terminal"></div>
+            </div>
+
+            <div class="control-panel">
+              <div class="control-header">
+                <div class="control-title">&#9889; Live Environment &amp; Load Controls</div>
+                <button id="fpResetBtn" class="btn-reset">&#8635; Reset</button>
+              </div>
+              <div class="btn-grid-2">
+                <button id="btnFpSolar" class="ctrl-btn btn-start">Solar PV: SUNNY (ON)</button>
+                <button id="btnFpGrid" class="ctrl-btn btn-start">Main Grid: ONLINE</button>
+              </div>
+              <button id="btnFpEco" class="ctrl-btn btn-amber active">&#127807; PLC Auto-Eco VFD Optimizer: ON</button>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Factory Demand / VFD Frequency</span>
+                  <span id="fpFreqVal" class="slider-val">38 Hz</span>
+                </div>
+                <input id="fpFreqSlider" type="range" min="15" max="50" value="38" />
+              </div>
+              <div class="motor-widget">
+                <div class="motor-left">
+                  <div id="fpRotor" class="motor-rotor running spin-cw">M3~</div>
+                  <div class="motor-info">
+                    <h4>Smart VFD Factory Motor</h4>
+                    <p id="fpMotorSpec">1140 RPM &middot; 3.2 kW &middot; Solar Powered</p>
+                  </div>
+                </div>
+                <div id="fpBadge" class="motor-badge run">SOLAR</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    return html;
+  }
+
+  // Mount Presentation Deck
+  const deckEl = document.getElementById('groupPresentationDeck');
+  if (deckEl) {
+    deckEl.innerHTML = buildDeckHTML();
+  }
+
+  // ==========================================================================
+  // LIVE FUTURE PROJECT SIMULATION ENGINE (SLIDE 22)
+  // ==========================================================================
+  const fp = { solarOk: true, gridOk: true, ecoMode: true, freq: 38, soc: 88 };
+  const fpEls = {
+    svg: document.getElementById('fpSvgContainer'),
+    banner: document.getElementById('fpStatusBanner'),
+    text: document.getElementById('fpStatusText'),
+    right: document.getElementById('fpStatusRight'),
+    state: document.getElementById('fpCanvasState'),
+    flow: document.getElementById('fpFlowBox'),
+    dispSrc: document.getElementById('fpDispSrc'),
+    dispKw: document.getElementById('fpDispKw'),
+    dispSoc: document.getElementById('fpDispSoc'),
+    dispSave: document.getElementById('fpDispSave'),
+    btnSolar: document.getElementById('btnFpSolar'),
+    btnGrid: document.getElementById('btnFpGrid'),
+    btnEco: document.getElementById('btnFpEco'),
+    btnReset: document.getElementById('fpResetBtn'),
+    slider: document.getElementById('fpFreqSlider'),
+    freqVal: document.getElementById('fpFreqVal'),
+    rotor: document.getElementById('fpRotor'),
+    spec: document.getElementById('fpMotorSpec'),
+    badge: document.getElementById('fpBadge')
+  };
+
+  if (fpEls.svg) {
+    function wireSync(d, mode) {
+      if (mode === 'live') {
+        const dly = -((Date.now() / 1000) % 2.6).toFixed(2);
+        return `<path d="${d}" class="wire-live"/><path d="${d}" class="wire-live-flow" style="animation-delay:${dly}s"/>`;
+      }
+      if (mode === 'standby') return `<path d="${d}" class="wire-standby"/>`;
+      if (mode === 'fault') return `<path d="${d}" class="wire-fault"/>`;
+      return `<path d="${d}" class="wire-off"/>`;
+    }
+
+    function renderFp() {
+      const effFreq = fp.ecoMode ? Math.max(15, Math.round(fp.freq * 0.85)) : fp.freq;
+      const rpm = Math.round((120 * effFreq) / 4);
+      // Cubic affinity law for centrifugal pump/fan power!
+      const kw = (7.5 * Math.pow(effFreq / 50, 2.2)).toFixed(1);
+      const source = (fp.solarOk && fp.soc > 15) ? 'SOLAR' : (fp.gridOk ? 'GRID' : 'GEN');
+      const gridSaved = source === 'SOLAR' ? '100%' : (fp.ecoMode ? '32%' : '0%');
+
+      fpEls.dispSrc.textContent = source;
+      fpEls.dispSrc.style.color = source === 'SOLAR' ? '#34d399' : (source === 'GRID' ? '#38bdf8' : '#fbbf24');
+      fpEls.dispKw.textContent = `${kw} kW`;
+      fpEls.dispSoc.textContent = `${Math.round(fp.soc)}%`;
+      fpEls.dispSave.textContent = gridSaved;
+      fpEls.freqVal.textContent = `${fp.freq} Hz${fp.ecoMode ? ` (Eco: ${effFreq}Hz)` : ''}`;
+
+      fpEls.btnSolar.textContent = `Solar PV: ${fp.solarOk ? 'SUNNY (ON)' : 'CLOUDY (OFF)'}`;
+      fpEls.btnSolar.className = `ctrl-btn ${fp.solarOk ? 'btn-start' : 'btn-stop'}`;
+      fpEls.btnGrid.textContent = `Main Grid: ${fp.gridOk ? 'ONLINE' : 'BLACKOUT'}`;
+      fpEls.btnGrid.className = `ctrl-btn ${fp.gridOk ? 'btn-start' : 'btn-danger-outline active'}`;
+      fpEls.btnEco.textContent = `🌿 PLC Auto-Eco VFD Optimizer: ${fp.ecoMode ? 'ON' : 'OFF'}`;
+      fpEls.btnEco.className = `ctrl-btn btn-amber ${fp.ecoMode ? 'active' : ''}`;
+
+      fpEls.svg.innerHTML = `
+        <svg viewBox="0 0 680 195" xmlns="http://www.w3.org/2000/svg">
+          <!-- Solar PV -->
+          <rect x="16" y="14" width="128" height="44" rx="8" fill="#111c32" stroke="${source === 'SOLAR' ? '#10b981' : '#334155'}" stroke-width="2"/>
+          <text x="80" y="33" class="svg-label-bold" fill="${fp.solarOk ? '#34d399' : '#64748b'}">SOLAR PV</text>
+          <text x="80" y="48" class="svg-label">${fp.solarOk ? `SOC ${Math.round(fp.soc)}%` : 'NO SUN'}</text>
+          ${wireSync('M 144 36 L 210 36 L 210 95 L 250 95', source === 'SOLAR' ? 'live' : 'off')}
+
+          <!-- Main Grid -->
+          <rect x="16" y="74" width="128" height="44" rx="8" fill="#111c32" stroke="${source === 'GRID' ? '#38bdf8' : (fp.gridOk ? '#475569' : '#ef4444')}" stroke-width="2"/>
+          <text x="80" y="93" class="svg-label-bold" fill="${fp.gridOk ? '#38bdf8' : '#f87171'}">MAIN GRID</text>
+          <text x="80" y="108" class="svg-label">${fp.gridOk ? '415V READY' : 'BLACKOUT'}</text>
+          ${wireSync('M 144 96 L 250 96', source === 'GRID' ? 'live' : (fp.gridOk ? 'standby' : 'fault'))}
+
+          <!-- Backup Gen -->
+          <rect x="16" y="134" width="128" height="44" rx="8" fill="#111c32" stroke="${source === 'GEN' ? '#f59e0b' : '#334155'}" stroke-width="2"/>
+          <text x="80" y="153" class="svg-label-bold" fill="${source === 'GEN' ? '#fbbf24' : '#64748b'}">GENERATOR</text>
+          <text x="80" y="168" class="svg-label">${source === 'GEN' ? 'RUNNING' : 'STANDBY'}</text>
+          ${wireSync('M 144 156 L 210 156 L 210 96', source === 'GEN' ? 'live' : 'off')}
+
+          <!-- Hybrid ATS + PLC Core -->
+          <rect x="250" y="54" width="150" height="84" rx="10" fill="#060b14" stroke="#10b981" stroke-width="2"/>
+          <text x="325" y="78" class="svg-label-bold" fill="#34d399">HYBRID ATS + PLC</text>
+          <text x="325" y="97" class="svg-label" fill="#38bdf8">Selected: ${source}</text>
+          <text x="325" y="114" class="svg-label" fill="#fbbf24">IoT Telemetry: LIVE</text>
+
+          ${wireSync('M 400 96 L 485 96', 'live')}
+
+          <!-- Smart VFD + Motor -->
+          <rect x="485" y="54" width="175" height="84" rx="10" fill="#111c32" stroke="#10b981" stroke-width="2"/>
+          <text x="572" y="78" class="svg-label-bold" fill="#f8fafc">SMART VFD MOTOR</text>
+          <text x="572" y="98" class="svg-label" fill="#34d399">${effFreq} Hz &middot; ${rpm} RPM</text>
+          <text x="572" y="116" class="svg-label" fill="#38bdf8">Load: ${kw} kW</text>
+        </svg>
+      `;
+
+      fpEls.banner.className = `status-banner ${source === 'GEN' ? 'standby' : 'running'}`;
+      fpEls.text.textContent = source === 'SOLAR'
+        ? `SOLAR PRIORITY ACTIVE — Factory running at ${rpm} RPM (${kw} kW) on 100% Free Solar Energy!`
+        : (source === 'GRID'
+          ? `SOLAR LOW — Hybrid ATS seamlessly transferred load to Utility Grid (${kw} kW).`
+          : `GRID BLACKOUT + NO SOLAR — Standby Generator automatically took over Factory Load (${kw} kW)!`);
+      fpEls.right.textContent = `SOURCE: ${source}`;
+      fpEls.state.textContent = `ACTIVE SOURCE: ${source} · ${effFreq} Hz · ${kw} kW`;
+      fpEls.flow.textContent = `IOT PLC LOG: Source=${source} | VFD=${effFreq}Hz (${rpm} RPM) | Power=${kw}kW | Grid Energy Saved=${gridSaved}`;
+      fpEls.rotor.style.animationDuration = `${(50 / effFreq * 0.7).toFixed(2)}s`;
+      fpEls.spec.textContent = `${rpm} RPM · ${kw} kW · ${source} Powered`;
+      fpEls.badge.textContent = source;
+    }
+
+    setInterval(() => {
+      if (fp.solarOk) fp.soc = Math.min(100, fp.soc + 0.25);
+      else fp.soc = Math.max(12, fp.soc - 0.5);
+      renderFp();
+    }, 500);
+
+    fpEls.btnSolar.addEventListener('click', () => { fp.solarOk = !fp.solarOk; renderFp(); });
+    fpEls.btnGrid.addEventListener('click', () => { fp.gridOk = !fp.gridOk; renderFp(); });
+    fpEls.btnEco.addEventListener('click', () => { fp.ecoMode = !fp.ecoMode; renderFp(); });
+    fpEls.slider.addEventListener('input', (e) => { fp.freq = Number(e.target.value); renderFp(); });
+    fpEls.btnReset.addEventListener('click', () => { fp.solarOk = true; fp.gridOk = true; fp.ecoMode = true; fp.freq = 38; fp.soc = 88; fpEls.slider.value = 38; renderFp(); });
+    renderFp();
+  }
+
+  // Expose Handoff Data for main.js (1st Scroll = Alert, 2nd Scroll = Proceed!)
+  window.SPI_HANDOFF_POINTS = HANDOFF_POINTS;
+  window.SPI_INSTITUTE = INSTITUTE;
+})();

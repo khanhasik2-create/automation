@@ -24,6 +24,50 @@
   let currentIndex = 0;
   let relayTipShown = false;
 
+  // Presenter Handoff Alert State (1st Scroll = Show Alert, 2nd Scroll = Proceed!)
+  const handoffOverlay = document.getElementById('handoffOverlay');
+  const handoffClose = document.getElementById('handoffClose');
+  const handoffProceed = document.getElementById('handoffProceed');
+  const handoffAvatar = document.getElementById('handoffAvatar');
+  const handoffBadge = document.getElementById('handoffBadge');
+  const handoffName = document.getElementById('handoffName');
+  const handoffMeta = document.getElementById('handoffMeta');
+  const handoffTopic = document.getElementById('handoffTopic');
+
+  let pendingHandoffTarget = null;
+  let passedHandoffs = new Set();
+
+  function showHandoffAlert(boundaryIdx, targetIdx) {
+    const info = window.SPI_HANDOFF_POINTS && window.SPI_HANDOFF_POINTS[boundaryIdx];
+    if (!info || !handoffOverlay) return false;
+    const m = info.member;
+    pendingHandoffTarget = targetIdx;
+    handoffAvatar.innerHTML = m.photo ? `<img src="${m.photo}" alt="${m.name}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"/>` : m.initials;
+    handoffBadge.innerHTML = `<span class="pulse-dot"></span> ${info.label}`;
+    handoffName.textContent = m.name;
+    handoffMeta.textContent = `${m.roll} · ${m.phone} · ${window.SPI_INSTITUTE || ''}`;
+    handoffTopic.textContent = `Presentation Topic: ${m.topic}`;
+    handoffOverlay.classList.remove('hidden');
+    return true;
+  }
+
+  function proceedFromHandoff() {
+    if (pendingHandoffTarget === null) return;
+    const target = pendingHandoffTarget;
+    passedHandoffs.add(target - 1);
+    pendingHandoffTarget = null;
+    if (handoffOverlay) handoffOverlay.classList.add('hidden');
+    goToSlide(target, true);
+  }
+
+  if (handoffOverlay) {
+    handoffProceed.addEventListener('click', proceedFromHandoff);
+    handoffClose.addEventListener('click', () => {
+      pendingHandoffTarget = null;
+      handoffOverlay.classList.add('hidden');
+    });
+  }
+
   const mobileTipOverlay = document.getElementById('mobileTipOverlay');
   const mobileTipClose = document.getElementById('mobileTipClose');
   const mobileTipOk = document.getElementById('mobileTipOk');
@@ -70,9 +114,23 @@
     });
   }
 
-  function goToSlide(idx) {
+  function goToSlide(idx, bypassHandoff = false) {
     if (!activeSlides.length) return;
     const clamped = Math.max(0, Math.min(activeSlides.length - 1, idx));
+
+    // Check 1st-Scroll Handoff Alert on Group Presentation Deck (after slides 4, 8, 12, 16, 20)
+    if (
+      !bypassHandoff &&
+      activeDeck &&
+      activeDeck.getAttribute('data-deck') === 'overview' &&
+      clamped > currentIndex &&
+      window.SPI_HANDOFF_POINTS &&
+      window.SPI_HANDOFF_POINTS[currentIndex] &&
+      !passedHandoffs.has(currentIndex)
+    ) {
+      if (showHandoffAlert(currentIndex, clamped)) return;
+    }
+
     currentIndex = clamped;
     activeSlides[clamped].scrollIntoView({ behavior: 'smooth', block: 'start' });
     activeSlides[clamped].classList.add('in-view');
@@ -129,30 +187,80 @@
     });
   });
 
-  // Cover roadmap tile clicks
+  // Cover roadmap tile clicks & direct slide jumps
   document.querySelectorAll('[data-jump]').forEach(tile => {
     tile.addEventListener('click', () => {
       switchCategory(tile.getAttribute('data-jump'));
     });
   });
 
-  // "Scroll to Next Slide" pill buttons inside slides
-  document.querySelectorAll('[data-next-slide]').forEach(btn => {
-    btn.addEventListener('click', () => goToSlide(currentIndex + 1));
+  document.querySelectorAll('[data-pres-slide]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetIdx = Number(btn.getAttribute('data-pres-slide'));
+      goToSlide(targetIdx, true);
+    });
   });
 
-  btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
-  btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+  // 1st Wheel Scroll = Show Handoff Alert, 2nd Wheel Scroll = Proceed!
+  let wheelLock = false;
+  const overviewDeck = document.getElementById('groupPresentationDeck');
+  if (overviewDeck) {
+    overviewDeck.addEventListener('wheel', (e) => {
+      if (activeDeck !== overviewDeck || e.deltaY <= 25) return;
+      // If handoff popup is already visible -> 2nd scroll proceeds!
+      if (pendingHandoffTarget !== null) {
+        e.preventDefault();
+        if (!wheelLock) {
+          wheelLock = true;
+          proceedFromHandoff();
+          setTimeout(() => { wheelLock = false; }, 550);
+        }
+        return;
+      }
+      // If at the bottom of a boundary slide (4, 8, 12, 16, 20) -> 1st scroll shows alert!
+      if (
+        window.SPI_HANDOFF_POINTS &&
+        window.SPI_HANDOFF_POINTS[currentIndex] &&
+        !passedHandoffs.has(currentIndex)
+      ) {
+        const curSlide = activeSlides[currentIndex];
+        const nearBottom = (overviewDeck.scrollTop + overviewDeck.clientHeight) >= (curSlide.offsetTop + curSlide.offsetHeight - 40);
+        if (nearBottom) {
+          e.preventDefault();
+          if (!wheelLock) {
+            wheelLock = true;
+            showHandoffAlert(currentIndex, currentIndex + 1);
+            setTimeout(() => { wheelLock = false; }, 450);
+          }
+        }
+      }
+    }, { passive: false });
+  }
+
+  // "Scroll to Next Slide" pill buttons inside slides
+  document.querySelectorAll('[data-next-slide]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (pendingHandoffTarget !== null) proceedFromHandoff();
+      else goToSlide(currentIndex + 1);
+    });
+  });
+
+  btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1, true));
+  btnNext.addEventListener('click', () => {
+    if (pendingHandoffTarget !== null) proceedFromHandoff();
+    else goToSlide(currentIndex + 1);
+  });
 
   // Keyboard Arrow Up / Down for smooth presentation slide switching
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT') return;
     if (e.key === 'ArrowDown' || e.key === 'PageDown') {
       e.preventDefault();
-      goToSlide(currentIndex + 1);
+      if (pendingHandoffTarget !== null) proceedFromHandoff();
+      else goToSlide(currentIndex + 1);
     } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
       e.preventDefault();
-      goToSlide(currentIndex - 1);
+      goToSlide(currentIndex - 1, true);
     }
   });
 

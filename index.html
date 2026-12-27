@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <!-- Developer Intro Popup (5s Auto-Close + Manual Cross) -->
@@ -67,6 +67,22 @@
     </div>
   </div>
 
+  <!-- Presenter Handoff Alert Modal (1st Scroll = Alert, 2nd Scroll = Proceed!) -->
+  <div id="handoffOverlay" class="dev-popup-overlay hidden" role="dialog" aria-modal="true" aria-label="Next Presenter Handoff">
+    <div class="dev-popup">
+      <button id="handoffClose" class="dev-popup-close" aria-label="Close alert">&times;</button>
+      <div id="handoffAvatar" class="dev-avatar">P2</div>
+      <div id="handoffBadge" class="dev-popup-badge">
+        <span class="pulse-dot"></span>
+        Next Presenter Alert
+      </div>
+      <h3 id="handoffName" style="font-size:21px;">Next Presenter</h3>
+      <p id="handoffMeta" style="margin-bottom:8px;color:#38bdf8;font-family:var(--font-mono);font-size:12px;"></p>
+      <p id="handoffTopic" style="margin-bottom:18px;font-size:13px;color:#cbd5e1;"></p>
+      <button id="handoffProceed" class="ctrl-btn btn-start" style="width:100%;">Scroll Again or Click to Continue &rarr;</button>
+    </div>
+  </div>
+
   <div class="app-shell">
     <!-- Dimmed Backdrop when Sidebar Drawer Opens -->
     <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
@@ -90,8 +106,8 @@
         <button class="menu-btn active" data-category="overview">
           <span class="menu-num">00</span>
           <span class="menu-meta">
-            <span>Cover &amp; Roadmap</span>
-            <span class="menu-sub">1 Slide &middot; Introduction</span>
+            <span>Group Presentation</span>
+            <span class="menu-sub">23 Slides &middot; 5 Members + Project</span>
           </span>
         </button>
 
@@ -180,87 +196,10 @@
       <div id="slideDots" class="slide-dots"></div>
 
       <!-- ================================================================
-           DECK 0: COVER & INDUSTRIAL ATTACHMENT PRESENTATION INTRO
+           DECK 0: SHERPUR POLYTECHNIC INSTITUTE — 5-MEMBER GROUP PRESENTATION
+           (Slide 0: Cover + 5 Members | Slides 1–20: 5x4 Slides | Slides 21–22: Future Project)
            ================================================================ -->
-      <div class="category-deck active" data-deck="overview" data-title="00 · Industrial Attachment Presentation">
-        <section class="slide">
-          <div class="hero-card">
-            <div class="hero-inner">
-              <div class="hero-badge">
-                <span class="pulse-dot"></span>
-                3-Month Industrial Attachment Presentation
-              </div>
-              <h2>Industrial <span>Automation</span> &amp; Electrical Control Systems</h2>
-              <p>
-                A practical overview and live simulation of the electrical &amp; automation systems learned during my 3-month industrial attachment training — from domestic wiring and motor starters to ATS, VFD drives, and S7-1200 PLC/HMI control.
-              </p>
-
-              <!-- Clean Presenter & Attachment Info Card -->
-              <div class="presenter-strip">
-                <div class="presenter-item">
-                  <span class="presenter-lbl">Presented By</span>
-                  <span class="presenter-val">Mohammad Shoriful Islam</span>
-                </div>
-                <div class="presenter-item">
-                  <span class="presenter-lbl">Training Program</span>
-                  <span class="presenter-val">Industrial Attachment</span>
-                </div>
-                <div class="presenter-item">
-                  <span class="presenter-lbl">Duration</span>
-                  <span class="presenter-val">3 Months (Practical)</span>
-                </div>
-                <div class="presenter-item">
-                  <span class="presenter-lbl">Core Focus</span>
-                  <span class="presenter-val">Automation, VFD &amp; PLC</span>
-                </div>
-              </div>
-
-              <div class="cover-actions">
-                <span class="cover-section-lbl">Training Modules Covered (Click any topic to present)</span>
-                <button class="ctrl-btn btn-start" data-jump="house" style="padding:8px 18px;font-size:12.5px;">Start Presentation &rarr;</button>
-              </div>
-
-              <div class="roadmap-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
-                <button class="roadmap-tile" data-jump="house">
-                  <div class="r-num">01 &middot; WIRING</div>
-                  <h4>House Wiring</h4>
-                  <p>Safety Theory, MCB/RCCB &amp; Two-Way Switch</p>
-                </button>
-                <button class="roadmap-tile" data-jump="motor">
-                  <div class="r-num">02 &middot; MOTORS</div>
-                  <h4>Motor Control</h4>
-                  <p>DOL, Forward/Reverse &amp; Star-Delta Starters</p>
-                </button>
-                <button class="roadmap-tile" data-jump="relay">
-                  <div class="r-num">03 &middot; RELAYS</div>
-                  <h4>Relay Logic &amp; ATS</h4>
-                  <p>Locking, Interlock, ATS &amp; Safety Alarm</p>
-                </button>
-                <button class="roadmap-tile" data-jump="timer">
-                  <div class="r-num">04 &middot; TIMERS</div>
-                  <h4>Timer Control</h4>
-                  <p>14-Pin Base, Relay-Timer &amp; Traffic Light</p>
-                </button>
-                <button class="roadmap-tile" data-jump="counter">
-                  <div class="r-num">05 &middot; COUNTERS</div>
-                  <h4>Counter Control</h4>
-                  <p>8-Pin Counter Base &amp; Conveyor Sensor</p>
-                </button>
-                <button class="roadmap-tile" data-jump="vfd">
-                  <div class="r-num">06 &middot; DRIVES</div>
-                  <h4>VFD Drive</h4>
-                  <p>V/f Speed Control &amp; 3-Phase Waveform</p>
-                </button>
-                <button class="roadmap-tile" data-jump="plc">
-                  <div class="r-num">07 &middot; PLC + HMI</div>
-                  <h4>S7-1200 PLC</h4>
-                  <p>Conveyor, Traffic Light &amp; Tank HMI</p>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+      <div class="category-deck active" id="groupPresentationDeck" data-deck="overview" data-title="00 · Sherpur Polytechnic Institute — Group Presentation"></div>
 
       <!-- ================================================================
            DECK 1: HOUSE WIRING (Slide 1: Theory | Slide 2: Live Sim)
@@ -1497,13 +1436,14 @@
   </div><!-- /app-shell -->
 
   <!-- Modular Simulation Scripts -->
-  <script src="js/sim-house.js?v=6"></script>
-  <script src="js/sim-motor.js?v=6"></script>
-  <script src="js/sim-relay.js?v=6"></script>
-  <script src="js/sim-timer.js?v=6"></script>
-  <script src="js/sim-counter.js?v=6"></script>
-  <script src="js/sim-vfd.js?v=6"></script>
-  <script src="js/sim-plc-hmi.js?v=6"></script>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/deck-presentation.js?v=8"></script>
+  <script src="js/sim-house.js?v=8"></script>
+  <script src="js/sim-motor.js?v=8"></script>
+  <script src="js/sim-relay.js?v=8"></script>
+  <script src="js/sim-timer.js?v=8"></script>
+  <script src="js/sim-counter.js?v=8"></script>
+  <script src="js/sim-vfd.js?v=8"></script>
+  <script src="js/sim-plc-hmi.js?v=8"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>
