@@ -7,12 +7,14 @@
 (function () {
   const INSTITUTE = 'Sherpur Polytechnic Institute';
 
-  // Edit real names, rolls, phone numbers, and photo URLs here anytime!
+  // Edit real names, short URL slugs, rolls, phone numbers, and photo URLs here anytime!
+  // Individual URLs: /shoriful, /m2, /m3, /m4, /m5 (or ?p=shoriful, ?p=m2, ...)
   const TEAM = [
     {
       id: 1,
+      slug: 'shoriful',
       name: 'Mohammad Shoriful Islam',
-      roll: 'Roll: 6xxxxx',
+      roll: '6xxxxx',
       phone: '017xx-xxxxxx',
       initials: 'MS',
       photo: '',
@@ -23,50 +25,54 @@
     },
     {
       id: 2,
+      slug: 'm2',
       name: 'Group Member 02',
-      roll: 'Roll: 6xxxxx',
+      roll: '6xxxxx',
       phone: '017xx-xxxxxx',
       initials: 'M2',
       photo: '',
       topic: '3-Phase Industrial Motor Controlling',
       slideRange: 'Slides 5–8',
-      startIndex: 5,
+      startIndex: 6,
       simCat: 'motor'
     },
     {
       id: 3,
+      slug: 'm3',
       name: 'Group Member 03',
-      roll: 'Roll: 6xxxxx',
+      roll: '6xxxxx',
       phone: '017xx-xxxxxx',
       initials: 'M3',
       photo: '',
       topic: 'Relay Logic, Interlocking, ATS & Safety',
       slideRange: 'Slides 9–12',
-      startIndex: 9,
+      startIndex: 11,
       simCat: 'relay'
     },
     {
       id: 4,
+      slug: 'm4',
       name: 'Group Member 04',
-      roll: 'Roll: 6xxxxx',
+      roll: '6xxxxx',
       phone: '017xx-xxxxxx',
       initials: 'M4',
       photo: '',
       topic: 'Timers, Counters & VFD Speed Drives',
       slideRange: 'Slides 13–16',
-      startIndex: 13,
+      startIndex: 16,
       simCat: 'vfd'
     },
     {
       id: 5,
+      slug: 'm5',
       name: 'Group Member 05',
-      roll: 'Roll: 6xxxxx',
+      roll: '6xxxxx',
       phone: '017xx-xxxxxx',
       initials: 'M5',
       photo: '',
       topic: 'Siemens S7-1200 PLC & HMI SCADA',
       slideRange: 'Slides 17–20',
-      startIndex: 17,
+      startIndex: 21,
       simCat: 'plc'
     }
   ];
@@ -284,14 +290,21 @@
     }
   ];
 
-  // Handoff boundaries: index -> info for alert modal before moving to index+1
-  const HANDOFF_POINTS = {
-    4:  { label: 'Presenter 2 of 5', member: TEAM[1] },
-    8:  { label: 'Presenter 3 of 5', member: TEAM[2] },
-    12: { label: 'Presenter 4 of 5', member: TEAM[3] },
-    16: { label: 'Presenter 5 of 5', member: TEAM[4] },
-    20: {
-      label: 'Final Showcase · Slides 21–22',
+  // Detect Solo Presenter Mode via URL (?p=shoriful, ?p=m2, ...)
+  const urlParams = new URLSearchParams(window.location.search);
+  const soloParam = (urlParams.get('p') || '').trim().toLowerCase();
+  const soloMemberIdx = TEAM.findIndex(m => m.slug.toLowerCase() === soloParam);
+  const isSoloMode = soloMemberIdx !== -1;
+
+  // Handoff boundaries in Full Group Mode (after each member's 4th slide):
+  // idx 0=Cover, 1=M1 Intro, 2..5=M1 Slides -> Handoff at 5 -> 6=M2 Intro, 7..10=M2 Slides -> Handoff at 10 -> etc.
+  const HANDOFF_POINTS = isSoloMode ? {} : {
+    5:  { label: 'Presenter 2 of 5', member: TEAM[1] },
+    10: { label: 'Presenter 3 of 5', member: TEAM[2] },
+    15: { label: 'Presenter 4 of 5', member: TEAM[3] },
+    20: { label: 'Presenter 5 of 5', member: TEAM[4] },
+    25: {
+      label: 'Final Showcase',
       member: {
         name: 'Future Unique Project',
         roll: 'Smart Solar-Grid Hybrid ATS + IoT PLC/VFD',
@@ -307,15 +320,158 @@
     return m.photo ? `<img src="${m.photo}" alt="${m.name}"/>` : m.initials;
   }
 
+  function renderMemberIntroSlide(m, isFirstVisible) {
+    return `
+      <section class="slide${isFirstVisible ? ' in-view' : ''}">
+        <div class="slide-card intro-slide-card">
+          <div class="intro-top-bar">
+            <div class="intro-poly-brand">
+              <div class="intro-poly-logo">
+                <img src="assets/spi-logo.jpg" alt="${INSTITUTE}" />
+              </div>
+              <div>
+                <div class="intro-poly-name">${INSTITUTE}</div>
+                <div class="intro-poly-dept">Department of Electrical Technology &middot; Industrial Attachment</div>
+              </div>
+            </div>
+            <span class="pres-inst-pill">Presenter 0${m.id}</span>
+          </div>
+
+          <div class="intro-split">
+            <div class="intro-photo-col">
+              <div class="intro-photo-frame">
+                <div class="intro-photo-inner">${avatarContent(m)}</div>
+              </div>
+              <span class="intro-presenter-pill">Presenter 0${m.id} of 05</span>
+            </div>
+
+            <div class="intro-info-col">
+              <div class="section-tag" style="align-self:flex-start;">Presenter Introduction</div>
+              <h2 class="intro-name">${m.name}</h2>
+
+              <div class="intro-detail-grid">
+                <div class="intro-detail-item">
+                  <div class="intro-detail-lbl">Board Roll</div>
+                  <div class="intro-detail-val">${m.roll}</div>
+                </div>
+                <div class="intro-detail-item">
+                  <div class="intro-detail-lbl">Contact</div>
+                  <div class="intro-detail-val">${m.phone}</div>
+                </div>
+                <div class="intro-detail-item">
+                  <div class="intro-detail-lbl">Institute</div>
+                  <div class="intro-detail-val">${INSTITUTE}</div>
+                </div>
+                <div class="intro-detail-item">
+                  <div class="intro-detail-lbl">Department</div>
+                  <div class="intro-detail-val">Electrical Technology</div>
+                </div>
+              </div>
+
+              <div class="intro-topic-box">
+                <div class="intro-detail-lbl">Presentation Topic</div>
+                <div class="intro-detail-val">${m.topic}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pres-footer-bar">
+            <span style="font-family:var(--font-mono);font-size:12px;color:#94a3b8;">${m.name} &middot; ${m.topic}</span>
+            <button class="ctrl-btn btn-start" data-next-slide style="padding:9px 20px;font-size:13px;">Start Topic Slides &darr;</button>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
   function buildDeckHTML() {
     let html = '';
 
-    // --- SLIDE 0: SHERPUR POLYTECHNIC INSTITUTE COVER + 5 MEMBERS SIDE-BY-SIDE ---
+    const simMetaBySlide = (num, fallbackCat) => {
+      if (num <= 4) return { cat: 'house', label: 'House Wiring Simulator' };
+      if (num <= 8) return { cat: 'motor', label: 'Motor Control Simulator' };
+      if (num <= 12) return { cat: 'relay', label: 'Relay & ATS Simulator' };
+      if (num === 13) return { cat: 'timer', label: '14-Pin Timer Simulator' };
+      if (num === 14) return { cat: 'counter', label: 'Counter & Traffic Simulator' };
+      if (num <= 16) return { cat: 'vfd', label: 'VFD Drive Simulator' };
+      return { cat: fallbackCat || 'plc', label: 'S7-1200 PLC & HMI Simulator' };
+    };
+
+    const renderTechSlide = (s, domIdx, badgeText, isLastOfSection) => {
+      const m = TEAM[s.member];
+      const sim = simMetaBySlide(s.num, m.simCat);
+      const cardsHtml = s.cards.map(c => `
+        <div class="pres-point-card">
+          <h4>&#9889; ${c.h}</h4>
+          <ul>${c.list.map(li => `<li>${li}</li>`).join('')}</ul>
+        </div>
+      `).join('');
+
+      return `
+        <section class="slide">
+          <div class="slide-card pres-slide-card">
+            <div>
+              <div class="pres-banner">
+                <div class="pres-left">
+                  <div class="pres-avatar-sm">${avatarContent(m)}</div>
+                  <div class="pres-info">
+                    <h4>${m.name}</h4>
+                    <div class="pres-meta"><strong>Roll: ${m.roll}</strong> &middot; ${m.phone} &middot; Topic: ${m.topic}</div>
+                  </div>
+                </div>
+                <div class="pres-right">
+                  <span class="pres-inst-pill">${INSTITUTE}</span>
+                  <span class="pres-slide-badge">${badgeText}</span>
+                </div>
+              </div>
+
+              <div class="slide-header" style="margin-bottom:8px;">
+                <div>
+                  <div class="section-tag">${s.tag}</div>
+                  <h2 class="slide-title">${s.title}</h2>
+                  <p class="slide-subtitle">${s.subtitle}</p>
+                </div>
+              </div>
+
+              <div class="pres-body-grid">${cardsHtml}</div>
+
+              ${s.example ? `
+                <div class="pres-example-box">
+                  <div class="pres-example-label">&#128161; How It Works &amp; Simple Real-World Example</div>
+                  <div class="pres-example-text">${s.example}</div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="pres-footer-bar">
+              <button class="ctrl-btn btn-neutral" data-jump="${sim.cat}" data-return-slide="${domIdx}" style="padding:8px 16px;font-size:12.5px;">&#9881; Open Live ${sim.label} &nearr;</button>
+              ${isLastOfSection && isSoloMode
+                ? '<span style="font-family:var(--font-mono);font-size:12px;color:#34d399;font-weight:700;">&#10003; Thank You &mdash; End of Section</span>'
+                : `<button class="scroll-cue" data-next-slide>${isLastOfSection ? 'Finish Section &amp; Handoff &darr;' : 'Next Slide &darr;'}</button>`
+              }
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    // --- SOLO PRESENTER MODE (?p=shoriful, ?p=m2, etc.) ---
+    if (isSoloMode) {
+      const m = TEAM[soloMemberIdx];
+      const memberSlides = SLIDES_DATA.filter(s => s.member === soloMemberIdx);
+      html += renderMemberIntroSlide(m, true);
+      memberSlides.forEach((s, i) => {
+        html += renderTechSlide(s, i + 1, `Slide ${i + 1} / ${memberSlides.length}`, i === memberSlides.length - 1);
+      });
+      return html;
+    }
+
+    // --- FULL GROUP MODE: SLIDE 0 (COVER) ---
     const teamCards = TEAM.map(m => `
       <button class="member-card" data-pres-slide="${m.startIndex}">
         <div class="member-photo">${avatarContent(m)}</div>
         <div class="member-name">${m.name}</div>
-        <div class="member-roll">${m.roll}</div>
+        <div class="member-roll">Roll: ${m.roll}</div>
         <div class="member-topic">${m.topic}</div>
         <div class="member-slides-pill">${m.slideRange}</div>
       </button>
@@ -348,7 +504,7 @@
               <span class="cover-section-lbl">Electrical Technology &middot; Industrial Attachment</span>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button class="ctrl-btn btn-start" data-pres-slide="1" style="padding:8px 18px;font-size:12.5px;">Start Presentation &darr;</button>
-                <button class="ctrl-btn btn-amber" data-pres-slide="21" style="padding:8px 16px;font-size:12.5px;">Future Project &rarr;</button>
+                <button class="ctrl-btn btn-amber" data-pres-slide="26" style="padding:8px 16px;font-size:12.5px;">Future Project &rarr;</button>
               </div>
             </div>
           </div>
@@ -356,70 +512,16 @@
       </section>
     `;
 
-    // --- SLIDES 1–20: 5 MEMBERS x 4 DETAILED SLIDES ---
-    const simMetaBySlide = (num, fallbackCat) => {
-      if (num <= 4) return { cat: 'house', label: 'House Wiring Simulator' };
-      if (num <= 8) return { cat: 'motor', label: 'Motor Control Simulator' };
-      if (num <= 12) return { cat: 'relay', label: 'Relay & ATS Simulator' };
-      if (num === 13) return { cat: 'timer', label: '14-Pin Timer Simulator' };
-      if (num === 14) return { cat: 'counter', label: 'Counter & Traffic Simulator' };
-      if (num <= 16) return { cat: 'vfd', label: 'VFD Drive Simulator' };
-      return { cat: fallbackCat || 'plc', label: 'S7-1200 PLC & HMI Simulator' };
-    };
-
-    SLIDES_DATA.forEach(s => {
-      const m = TEAM[s.member];
-      const sim = simMetaBySlide(s.num, m.simCat);
-      const cardsHtml = s.cards.map(c => `
-        <div class="pres-point-card">
-          <h4>&#9889; ${c.h}</h4>
-          <ul>${c.list.map(li => `<li>${li}</li>`).join('')}</ul>
-        </div>
-      `).join('');
-
-      html += `
-        <section class="slide">
-          <div class="slide-card pres-slide-card">
-            <div>
-              <div class="pres-banner">
-                <div class="pres-left">
-                  <div class="pres-avatar-sm">${avatarContent(m)}</div>
-                  <div class="pres-info">
-                    <h4>${m.name}</h4>
-                    <div class="pres-meta"><strong>${m.roll}</strong> &middot; ${m.phone} &middot; Topic: ${m.topic}</div>
-                  </div>
-                </div>
-                <div class="pres-right">
-                  <span class="pres-inst-pill">${INSTITUTE}</span>
-                  <span class="pres-slide-badge">Slide ${s.num} / 22</span>
-                </div>
-              </div>
-
-              <div class="slide-header" style="margin-bottom:8px;">
-                <div>
-                  <div class="section-tag">${s.tag}</div>
-                  <h2 class="slide-title">${s.title}</h2>
-                  <p class="slide-subtitle">${s.subtitle}</p>
-                </div>
-              </div>
-
-              <div class="pres-body-grid">${cardsHtml}</div>
-
-              ${s.example ? `
-                <div class="pres-example-box">
-                  <div class="pres-example-label">&#128161; How It Works &amp; Simple Real-World Example</div>
-                  <div class="pres-example-text">${s.example}</div>
-                </div>
-              ` : ''}
-            </div>
-
-            <div class="pres-footer-bar">
-              <button class="ctrl-btn btn-neutral" data-jump="${sim.cat}" data-return-slide="${s.num}" style="padding:8px 16px;font-size:12.5px;">&#9881; Open Live ${sim.label} &nearr;</button>
-              <button class="scroll-cue" data-next-slide>${s.num % 4 === 0 ? 'Finish Section &amp; Handoff &darr;' : 'Next Slide &darr;'}</button>
-            </div>
-          </div>
-        </section>
-      `;
+    // --- 5 MEMBERS x (1 INTRO SLIDE + 4 TECHNICAL SLIDES) ---
+    let domIdx = 1;
+    TEAM.forEach((m, mIdx) => {
+      html += renderMemberIntroSlide(m, false);
+      domIdx++;
+      const memberSlides = SLIDES_DATA.filter(s => s.member === mIdx);
+      memberSlides.forEach((s, i) => {
+        html += renderTechSlide(s, domIdx, `Slide ${s.num} / 22`, i === memberSlides.length - 1);
+        domIdx++;
+      });
     });
 
     // --- SLIDE 21: FUTURE UNIQUE PROJECT PLAN & SYSTEM FLOWCHART ---
@@ -600,6 +702,11 @@
   const deckEl = document.getElementById('groupPresentationDeck');
   if (deckEl) {
     deckEl.innerHTML = buildDeckHTML();
+    if (isSoloMode) {
+      const m = TEAM[soloMemberIdx];
+      deckEl.setAttribute('data-title', `${INSTITUTE} · ${m.name} (${m.topic})`);
+      document.title = `${m.name} — ${INSTITUTE}`;
+    }
   }
 
   // ==========================================================================
