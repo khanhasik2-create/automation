@@ -46,10 +46,10 @@
     if (!info || !handoffOverlay) return false;
     const m = info.member;
     pendingHandoffTarget = targetIdx;
-    handoffAvatar.innerHTML = m.photo ? `<img src="${m.photo}" alt="${m.name}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"/>` : m.initials;
+    handoffAvatar.innerHTML = m.photo ? `<img src="${m.photo}" alt="${m.name}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center top;"/>` : m.initials;
     handoffBadge.innerHTML = `<span class="pulse-dot"></span> ${info.label}`;
     handoffName.textContent = m.name;
-    handoffMeta.textContent = `${m.roll} · ${m.phone} · ${window.SPI_INSTITUTE || ''}`;
+    handoffMeta.textContent = `Roll: ${m.roll}${m.phone ? ' · ' + m.phone : ''} · ${window.SPI_INSTITUTE || ''}`;
     handoffTopic.textContent = `Presentation Topic: ${m.topic}`;
     handoffOverlay.classList.remove('hidden');
     return true;

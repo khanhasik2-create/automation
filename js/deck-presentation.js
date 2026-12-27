@@ -7,17 +7,16 @@
 (function () {
   const INSTITUTE = 'Sherpur Polytechnic Institute';
 
-  // Edit real names, short URL slugs, rolls, phone numbers, and photo URLs here anytime!
-  // Individual URLs: /shoriful, /m2, /m3, /m4, /m5 (or ?p=shoriful, ?p=m2, ...)
+  // Real Team Members — Individual URLs: /mizanur, /kawser, /shoriful, /monir, /parvez
   const TEAM = [
     {
       id: 1,
-      slug: 'shoriful',
-      name: 'Mohammad Shoriful Islam',
-      roll: '6xxxxx',
-      phone: '017xx-xxxxxx',
-      initials: 'MS',
-      photo: '',
+      slug: 'mizanur',
+      name: 'Md Mizanur Rahman',
+      roll: '770480',
+      phone: '',
+      initials: 'MR',
+      photo: 'assets/mizanur.jpg',
       topic: 'Domestic House Wiring & Electrical Safety',
       slideRange: 'Slides 1–4',
       startIndex: 1,
@@ -25,12 +24,12 @@
     },
     {
       id: 2,
-      slug: 'm2',
-      name: 'Group Member 02',
-      roll: '6xxxxx',
-      phone: '017xx-xxxxxx',
-      initials: 'M2',
-      photo: '',
+      slug: 'kawser',
+      name: 'Kawser Ahmed',
+      roll: '794091',
+      phone: '',
+      initials: 'KA',
+      photo: 'assets/kawser.jpg',
       topic: '3-Phase Industrial Motor Controlling',
       slideRange: 'Slides 5–8',
       startIndex: 6,
@@ -38,12 +37,12 @@
     },
     {
       id: 3,
-      slug: 'm3',
-      name: 'Group Member 03',
-      roll: '6xxxxx',
-      phone: '017xx-xxxxxx',
-      initials: 'M3',
-      photo: '',
+      slug: 'shoriful',
+      name: 'Mohammad Shoriful Islam',
+      roll: '770475',
+      phone: '',
+      initials: 'MS',
+      photo: 'assets/shoriful.jpg',
       topic: 'Relay Logic, Interlocking, ATS & Safety',
       slideRange: 'Slides 9–12',
       startIndex: 11,
@@ -51,12 +50,12 @@
     },
     {
       id: 4,
-      slug: 'm4',
-      name: 'Group Member 04',
-      roll: '6xxxxx',
-      phone: '017xx-xxxxxx',
-      initials: 'M4',
-      photo: '',
+      slug: 'monir',
+      name: 'Mohammad Moniruzzaman',
+      roll: '770482',
+      phone: '',
+      initials: 'MM',
+      photo: 'assets/monir.jpg',
       topic: 'Timers, Counters & VFD Speed Drives',
       slideRange: 'Slides 13–16',
       startIndex: 16,
@@ -64,12 +63,12 @@
     },
     {
       id: 5,
-      slug: 'm5',
-      name: 'Group Member 05',
-      roll: '6xxxxx',
-      phone: '017xx-xxxxxx',
-      initials: 'M5',
-      photo: '',
+      slug: 'parvez',
+      name: 'Md Parvez Hasan',
+      roll: '770478',
+      phone: '',
+      initials: 'PH',
+      photo: 'assets/parvez.jpg',
       topic: 'Siemens S7-1200 PLC & HMI SCADA',
       slideRange: 'Slides 17–20',
       startIndex: 21,
@@ -355,8 +354,8 @@
                   <div class="intro-detail-val">${m.roll}</div>
                 </div>
                 <div class="intro-detail-item">
-                  <div class="intro-detail-lbl">Contact</div>
-                  <div class="intro-detail-val">${m.phone}</div>
+                  <div class="intro-detail-lbl">${m.phone ? 'Contact' : 'Section'}</div>
+                  <div class="intro-detail-val">${m.phone || m.slideRange}</div>
                 </div>
                 <div class="intro-detail-item">
                   <div class="intro-detail-lbl">Institute</div>
@@ -416,7 +415,7 @@
                   <div class="pres-avatar-sm">${avatarContent(m)}</div>
                   <div class="pres-info">
                     <h4>${m.name}</h4>
-                    <div class="pres-meta"><strong>Roll: ${m.roll}</strong> &middot; ${m.phone} &middot; Topic: ${m.topic}</div>
+                    <div class="pres-meta"><strong>Roll: ${m.roll}</strong>${m.phone ? ` &middot; ${m.phone}` : ''} &middot; Topic: ${m.topic}</div>
                   </div>
                 </div>
                 <div class="pres-right">
