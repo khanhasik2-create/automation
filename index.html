@@ -144,7 +144,7 @@
           <span class="menu-num">03</span>
           <span class="menu-meta">
             <span>Relay Logic</span>
-            <span class="menu-sub">4 Slides &middot; Lock, Interlock, ATS</span>
+            <span class="menu-sub">5 Slides &middot; Lock, ATS, 1-PB Toggle</span>
           </span>
         </button>
 
@@ -787,6 +787,7 @@
                 <p class="slide-subtitle">Fault trips machine, latches Red Lamp &amp; Buzzer; Acknowledge PB silences
                   buzzer while Red Lamp remains until Reset.</p>
               </div>
+              <button class="scroll-cue" data-next-slide>1-PB Start/Stop &darr;</button>
             </div>
             <div id="almBanner" class="status-banner standby">
               <div class="status-left"><span>&#128680;</span><span id="almText">SYSTEM READY — Press Start PB to run
@@ -830,6 +831,87 @@
                     </div>
                   </div>
                   <div id="almBadge" class="motor-badge">IDLE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 5: Single Push Button (1-PB) Start / Stop Latching Toggle Logic + Glowing Bulb/Load -->
+        <section class="slide">
+          <div class="slide-card">
+            <div class="slide-header">
+              <div>
+                <div class="section-tag">Module 03 &middot; 1-PB Toggle Latch</div>
+                <h2 class="slide-title">Single Push Button Start / Stop Latching Relay Circuit</h2>
+                <p class="slide-subtitle">1st press of PB1 latches Output Relay K3 ON (stays ON after release); 2nd press of the same PB1 triggers Reset Relay K2 to unlatch and turn Load OFF.</p>
+              </div>
+            </div>
+
+            <div id="togBanner" class="status-banner standby">
+              <div class="status-left"><span>&#128161;</span><span id="togText">STANDBY — Press PB1 once to LATCH Load ON, press PB1 again to turn Load OFF!</span></div>
+              <div id="togRight" class="status-right">LOAD: OFF &middot; PRESSES: 0</div>
+            </div>
+
+            <div class="sim-grid">
+              <div class="canvas-panel">
+                <div class="canvas-header">
+                  <div>
+                    <div class="canvas-title">1-PB Flip-Flop Toggle Ladder (K1 Set &middot; K2 Reset &middot; K3 Latch) + 230V Live Load</div>
+                    <div id="togCanvasState" class="canvas-state">OUTPUT K3: UNLATCHED &middot; LOAD: OFF</div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="togSvg"></div>
+                <div id="togFlow" class="flow-terminal standby"></div>
+                <div class="canvas-legend">
+                  <span class="legend-item"><span class="legend-line green"></span> Latched Live Path (K3 ON)</span>
+                  <span class="legend-item"><span class="legend-line amber"></span> Momentary Pulse (K1/K2)</span>
+                  <span class="legend-item"><span class="legend-line blue"></span> 230V Output Load Circuit</span>
+                </div>
+              </div>
+
+              <div class="control-panel">
+                <div class="control-header">
+                  <div class="control-title">&#128280; Single Push Button Station</div>
+                  <button id="togReset" class="btn-reset">&#8635; Reset</button>
+                </div>
+
+                <button id="btnTogPb" class="ctrl-btn btn-start" style="padding:16px 14px;font-size:14px;">
+                  &#9211; PB1 — START / STOP (1-PB TOGGLE)
+                </button>
+
+                <div>
+                  <div style="font-size:11.5px;font-weight:700;color:#94a3b8;margin-bottom:7px;text-transform:uppercase;letter-spacing:0.05em;">Select Connected 230V Load:</div>
+                  <div class="btn-grid-3">
+                    <button id="btnTogBulb" class="ctrl-btn btn-neutral active" style="padding:8px 6px;font-size:12px;">&#128161; Bulb</button>
+                    <button id="btnTogFan" class="ctrl-btn btn-neutral" style="padding:8px 6px;font-size:12px;">&#127744; Fan</button>
+                    <button id="btnTogMotor" class="ctrl-btn btn-neutral" style="padding:8px 6px;font-size:12px;">&#9889; Motor</button>
+                  </div>
+                </div>
+
+                <div class="plc-io-grid">
+                  <div class="io-box">
+                    <h6>Internal Relays</h6>
+                    <div class="io-row"><span>K1 (Set Pulse)</span><span id="ledTogK1" class="led"></span></div>
+                    <div class="io-row"><span>K2 (Reset Pulse)</span><span id="ledTogK2" class="led"></span></div>
+                    <div class="io-row"><span>K3 (Latch Out)</span><span id="ledTogK3" class="led"></span></div>
+                  </div>
+                  <div class="io-box">
+                    <h6>Toggle Status</h6>
+                    <div class="io-row"><span>K3 Hold Seal</span><span id="txtTogSeal" style="font-family:var(--font-mono);color:#94a3b8;">OPEN</span></div>
+                    <div class="io-row"><span>Next PB1 Action</span><span id="txtTogNext" style="font-family:var(--font-mono);color:#34d399;">LATCH ON</span></div>
+                  </div>
+                </div>
+
+                <div class="motor-widget">
+                  <div class="motor-left">
+                    <div id="togIcon" class="motor-rotor">&#128161;</div>
+                    <div class="motor-info">
+                      <h4 id="togLoadTitle">230V Industrial Bulb Load</h4>
+                      <p id="togSpec">STATUS: OFF &middot; 0V &middot; K3-NO OPEN</p>
+                    </div>
+                  </div>
+                  <div id="togBadge" class="motor-badge">OFF</div>
                 </div>
               </div>
             </div>
@@ -1604,7 +1686,7 @@
   <script src="js/deck-presentation.js?v=15"></script>
   <script src="js/sim-house.js?v=12"></script>
   <script src="js/sim-motor.js?v=12"></script>
-  <script src="js/sim-relay.js?v=12"></script>
+  <script src="js/sim-relay.js?v=16"></script>
   <script src="js/sim-timer.js?v=12"></script>
   <script src="js/sim-counter.js?v=12"></script>
   <script src="js/sim-vfd.js?v=12"></script>

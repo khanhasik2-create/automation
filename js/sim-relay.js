@@ -569,4 +569,269 @@
     mEls.btnReset.addEventListener('click', () => { alm.running = false; alm.fault = false; alm.ack = false; alm.estop = false; renderAlarm(); });
     renderAlarm();
   }
+
+  // ==========================================================================
+  // SLIDE 5: SINGLE PUSH BUTTON (1-PB) START / STOP LATCHING RELAY + BULB/LOAD
+  // 1st Press PB1 -> K1 Set Pulse -> K3 Latches ON (stays ON after PB1 release!)
+  // 2nd Press PB1 -> K2 Reset Pulse -> K2-NC cuts K3 Latch -> Load turns OFF!
+  // ==========================================================================
+  const tog = { k1: false, k2: false, k3: false, pbPr: false, presses: 0, loadType: 'bulb', fanAngle: 0 };
+  const tEls = {
+    svg: document.getElementById('togSvg'),
+    banner: document.getElementById('togBanner'),
+    text: document.getElementById('togText'),
+    right: document.getElementById('togRight'),
+    state: document.getElementById('togCanvasState'),
+    flow: document.getElementById('togFlow'),
+    btnPb: document.getElementById('btnTogPb'),
+    btnReset: document.getElementById('togReset'),
+    btnBulb: document.getElementById('btnTogBulb'),
+    btnFan: document.getElementById('btnTogFan'),
+    btnMotor: document.getElementById('btnTogMotor'),
+    ledK1: document.getElementById('ledTogK1'),
+    ledK2: document.getElementById('ledTogK2'),
+    ledK3: document.getElementById('ledTogK3'),
+    txtSeal: document.getElementById('txtTogSeal'),
+    txtNext: document.getElementById('txtTogNext'),
+    icon: document.getElementById('togIcon'),
+    loadTitle: document.getElementById('togLoadTitle'),
+    spec: document.getElementById('togSpec'),
+    badge: document.getElementById('togBadge')
+  };
+
+  if (tEls.svg) {
+    function drawLoadVisual(isOn) {
+      if (tog.loadType === 'bulb') {
+        return `
+          <!-- Realistic Glowing 230V Bulb -->
+          ${isOn ? `
+            <circle cx="590" cy="136" r="54" fill="rgba(250, 204, 21, 0.16)"/>
+            <circle cx="590" cy="136" r="38" fill="rgba(250, 204, 21, 0.28)"/>
+            <g stroke="#fde047" stroke-width="2.4" stroke-linecap="round">
+              <line x1="590" y1="84" x2="590" y2="94"/>
+              <line x1="544" y1="104" x2="552" y2="111"/>
+              <line x1="636" y1="104" x2="628" y2="111"/>
+              <line x1="534" y1="136" x2="545" y2="136"/>
+              <line x1="646" y1="136" x2="635" y2="136"/>
+              <line x1="546" y1="168" x2="554" y2="161"/>
+              <line x1="634" y1="168" x2="626" y2="161"/>
+            </g>
+          ` : ''}
+          <!-- Glass Envelope -->
+          <path d="M 564 134 C 564 114, 616 114, 616 134 C 616 149, 604 156, 603 168 L 577 168 C 576 156, 564 149, 564 134 Z"
+                fill="${isOn ? '#fef08a' : '#0f172a'}"
+                stroke="${isOn ? '#facc15' : '#475569'}" stroke-width="2.6"/>
+          <!-- Filament -->
+          <path d="M 583 166 L 583 142 L 587 135 L 590 142 L 593 135 L 597 142 L 597 166"
+                fill="none" stroke="${isOn ? '#ea580c' : '#475569'}" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- E27 Screw Base -->
+          <rect x="577" y="168" width="26" height="14" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="578" y1="173" x2="602" y2="173" stroke="#1e293b" stroke-width="1.5"/>
+          <line x1="578" y1="178" x2="602" y2="178" stroke="#1e293b" stroke-width="1.5"/>
+          <path d="M 583 182 L 597 182 L 594 188 L 586 188 Z" fill="#94a3b8"/>
+          <text x="590" y="210" class="svg-label-bold" fill="${isOn ? '#fde047' : '#94a3b8'}">${isOn ? 'BULB: GLOWING ON' : 'BULB: OFF'}</text>
+        `;
+      }
+      if (tog.loadType === 'fan') {
+        return `
+          <!-- Animated 230V Exhaust Fan -->
+          <circle cx="590" cy="142" r="42" fill="#0b1220" stroke="${isOn ? '#38bdf8' : '#475569'}" stroke-width="3"/>
+          <g transform="rotate(${tog.fanAngle} 590 142)">
+            <ellipse cx="590" cy="116" rx="8" ry="20" fill="${isOn ? '#38bdf8' : '#334155'}"/>
+            <ellipse cx="590" cy="168" rx="8" ry="20" fill="${isOn ? '#38bdf8' : '#334155'}"/>
+            <ellipse cx="564" cy="142" rx="20" ry="8" fill="${isOn ? '#0ea5e9' : '#334155'}"/>
+            <ellipse cx="616" cy="142" rx="20" ry="8" fill="${isOn ? '#0ea5e9' : '#334155'}"/>
+            <circle cx="590" cy="142" r="9" fill="#0f172a" stroke="${isOn ? '#7dd3fc' : '#64748b'}" stroke-width="2"/>
+          </g>
+          <text x="590" y="210" class="svg-label-bold" fill="${isOn ? '#38bdf8' : '#94a3b8'}">${isOn ? 'FAN: SPINNING' : 'FAN: STOPPED'}</text>
+        `;
+      }
+      return `
+        <!-- Animated 3-Phase Motor Load -->
+        <circle cx="590" cy="142" r="40" fill="#0b1220" stroke="${isOn ? '#10b981' : '#475569'}" stroke-width="3"/>
+        <circle cx="590" cy="142" r="30" fill="none" stroke="${isOn ? '#34d399' : '#334155'}" stroke-width="2" stroke-dasharray="10 6" transform="rotate(${tog.fanAngle} 590 142)"/>
+        <text x="590" y="147" class="svg-label-bold" fill="${isOn ? '#34d399' : '#94a3b8'}" style="font-size:15px;">M3~</text>
+        <text x="590" y="210" class="svg-label-bold" fill="${isOn ? '#34d399' : '#94a3b8'}">${isOn ? 'MOTOR: RUNNING' : 'MOTOR: STOPPED'}</text>
+      `;
+    }
+
+    function renderToggle() {
+      const k3On = tog.k3;
+      const k1On = tog.k1;
+      const k2On = tog.k2;
+      const pbLive = tog.pbPr;
+
+      tEls.svg.innerHTML = `
+        <svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg">
+          <!-- Control Ladder Left Side (+24V to 0V) -->
+          <text x="36" y="20" class="svg-label-bold" fill="#f59e0b">+24V</text>
+          <text x="456" y="20" class="svg-label-bold" fill="#94a3b8">0V</text>
+          ${wire('M 36 28 L 36 246', (k3On || pbLive) ? 'live' : 'standby')}
+          ${wire('M 456 28 L 456 246', (k3On || k1On || k2On) ? 'live' : 'off')}
+
+          <!-- NW1: PB1 (NO) -> K3-NC -> K1 (Set Pulse Relay) -->
+          ${wire('M 36 62 L 106 62', pbLive ? 'live' : 'standby')}
+          ${drawPB(106, 62, 'PB1', pbLive ? 'PRESSED' : 'NO', 'NO', pbLive, pbLive)}
+          ${wire('M 132 62 L 246 62', pbLive ? 'live' : 'off')}
+          <!-- K3-NC (Closed when Load is OFF) -->
+          <g>
+            <line x1="246" y1="50" x2="246" y2="74" stroke="${!k3On ? (k1On ? '#fbbf24' : '#94a3b8') : '#ef4444'}" stroke-width="3"/>
+            <line x1="264" y1="50" x2="264" y2="74" stroke="${!k3On ? (k1On ? '#fbbf24' : '#94a3b8') : '#ef4444'}" stroke-width="3"/>
+            ${!k3On ? `<line x1="244" y1="72" x2="266" y2="52" stroke="${k1On ? '#fbbf24' : '#94a3b8'}" stroke-width="2.4"/>` : ''}
+            <text x="255" y="42" class="svg-label-bold">K3-NC</text>
+            <text x="255" y="87" class="svg-label">${!k3On ? 'READY' : 'OPEN'}</text>
+          </g>
+          ${wire('M 264 62 L 368 62', k1On ? 'standby' : 'off')}
+          <circle cx="386" cy="62" r="17" fill="#111c32" stroke="${k1On ? '#fbbf24' : '#475569'}" stroke-width="2.5"/>
+          <text x="386" y="66" class="svg-label-bold" fill="${k1On ? '#fbbf24' : '#94a3b8'}">K1</text>
+          <text x="386" y="91" class="svg-label">SET</text>
+          ${wire('M 403 62 L 456 62', k1On ? 'standby' : 'off')}
+
+          <!-- NW2: PB1 (NO) -> K3-NO -> K2 (Reset Pulse Relay) -->
+          ${wire('M 132 62 L 132 134 L 246 134', pbLive ? 'live' : 'off')}
+          <!-- K3-NO (Closed when Load is ON) -->
+          <g>
+            <line x1="246" y1="122" x2="246" y2="146" stroke="${k3On ? '#34d399' : '#64748b'}" stroke-width="3"/>
+            <line x1="264" y1="122" x2="264" y2="146" stroke="${k3On ? '#34d399' : '#64748b'}" stroke-width="3"/>
+            ${k3On ? `<line x1="246" y1="134" x2="264" y2="134" stroke="#34d399" stroke-width="3"/>` : ''}
+            <text x="255" y="114" class="svg-label-bold">K3-NO</text>
+            <text x="255" y="159" class="svg-label">${k3On ? 'ARMED' : 'OPEN'}</text>
+          </g>
+          ${wire('M 264 134 L 368 134', k2On ? 'fault' : 'off')}
+          <circle cx="386" cy="134" r="17" fill="#111c32" stroke="${k2On ? '#f87171' : '#475569'}" stroke-width="2.5"/>
+          <text x="386" y="138" class="svg-label-bold" fill="${k2On ? '#f87171' : '#94a3b8'}">K2</text>
+          <text x="386" y="163" class="svg-label">RESET</text>
+          ${wire('M 403 134 L 456 134', k2On ? 'fault' : 'off')}
+
+          <!-- NW3: K1-NO (parallel K3-NO Latch) -> K2-NC -> K3 Main Output Coil -->
+          ${wire('M 36 202 L 116 202', k3On ? 'live' : 'standby')}
+          <!-- K1-NO Trigger -->
+          <g>
+            <line x1="116" y1="190" x2="116" y2="214" stroke="${k1On ? '#fbbf24' : '#64748b'}" stroke-width="3"/>
+            <line x1="134" y1="190" x2="134" y2="214" stroke="${k1On ? '#fbbf24' : '#64748b'}" stroke-width="3"/>
+            ${k1On ? `<line x1="116" y1="202" x2="134" y2="202" stroke="#fbbf24" stroke-width="3"/>` : ''}
+            <text x="125" y="182" class="svg-label-bold">K1-NO</text>
+          </g>
+          <!-- Parallel K3-NO Self-Holding Latch Branch -->
+          ${wire('M 84 202 L 84 242 L 116 242', k3On ? 'live' : 'off')}
+          <g>
+            <line x1="116" y1="230" x2="116" y2="254" stroke="${k3On ? '#34d399' : '#64748b'}" stroke-width="3"/>
+            <line x1="134" y1="230" x2="134" y2="254" stroke="${k3On ? '#34d399' : '#64748b'}" stroke-width="3"/>
+            ${k3On ? `<line x1="116" y1="242" x2="134" y2="242" stroke="#34d399" stroke-width="3"/>` : ''}
+            <text x="125" y="263" class="svg-label" fill="${k3On ? '#34d399' : '#94a3b8'}">K3 LATCH</text>
+          </g>
+          ${wire('M 134 242 L 170 242 L 170 202', k3On ? 'live' : 'off')}
+          ${wire('M 134 202 L 246 202', k3On ? 'live' : 'off')}
+
+          <!-- K2-NC Break Contact -->
+          <g>
+            <line x1="246" y1="190" x2="246" y2="214" stroke="${k2On ? '#ef4444' : (k3On ? '#34d399' : '#94a3b8')}" stroke-width="3"/>
+            <line x1="264" y1="190" x2="264" y2="214" stroke="${k2On ? '#ef4444' : (k3On ? '#34d399' : '#94a3b8')}" stroke-width="3"/>
+            ${!k2On ? `<line x1="244" y1="212" x2="266" y2="192" stroke="${k3On ? '#34d399' : '#94a3b8'}" stroke-width="2.4"/>` : ''}
+            <text x="255" y="182" class="svg-label-bold">K2-NC</text>
+            <text x="255" y="227" class="svg-label" fill="${k2On ? '#ef4444' : '#34d399'}">${k2On ? 'CUT!' : 'HOLD'}</text>
+          </g>
+          ${wire('M 264 202 L 368 202', k3On ? 'live' : 'off')}
+          <circle cx="386" cy="202" r="18" fill="${k3On ? 'rgba(16,185,129,0.2)' : '#111c32'}" stroke="${k3On ? '#34d399' : '#475569'}" stroke-width="2.6"/>
+          <text x="386" y="206" class="svg-label-bold" fill="${k3On ? '#34d399' : '#94a3b8'}">K3</text>
+          <text x="386" y="232" class="svg-label">OUTPUT</text>
+          ${wire('M 404 202 L 456 202', k3On ? 'live' : 'off')}
+
+          <!-- Divider & 230V Output Load Chamber (Right Side) -->
+          <rect x="494" y="14" width="176" height="238" rx="14" fill="#060d19" stroke="${k3On ? '#38bdf8' : '#1e293b'}" stroke-width="2"/>
+          <text x="582" y="34" class="svg-label-bold" fill="#38bdf8">230V AC LOAD STAGE</text>
+          <text x="582" y="48" class="svg-label">K3-NO Contact: ${k3On ? 'CLOSED' : 'OPEN'}</text>
+          <!-- 230V Feed Wire into Load -->
+          ${wire('M 518 62 L 560 62', 'standby')}
+          <line x1="560" y1="62" x2="${k3On ? 590 : 582}" y2="${k3On ? 62 : 52}" stroke="${k3On ? '#34d399' : '#94a3b8'}" stroke-width="3" stroke-linecap="round"/>
+          ${wire('M 590 62 L 590 88', k3On ? 'live' : 'off')}
+          <text x="518" y="55" class="svg-label" fill="#fbbf24">230V</text>
+
+          ${drawLoadVisual(k3On)}
+
+          <text x="590" y="234" class="svg-label" fill="${k3On ? '#34d399' : '#64748b'}">${k3On ? 'LATCHED ON (PB1 RELEASED)' : '0V ISOLATED'}</text>
+        </svg>
+      `;
+
+      const loadName = tog.loadType === 'bulb' ? '230V Bulb' : (tog.loadType === 'fan' ? '230V Exhaust Fan' : '3-Phase Motor');
+      const loadEmoji = tog.loadType === 'bulb' ? '💡' : (tog.loadType === 'fan' ? '🌀' : '⚡');
+
+      tEls.ledK1.className = `led ${k1On ? 'on-amber' : ''}`;
+      tEls.ledK2.className = `led ${k2On ? 'on-red' : ''}`;
+      tEls.ledK3.className = `led ${k3On ? 'on-green' : ''}`;
+      tEls.txtSeal.textContent = k3On ? 'LATCHED (CLOSED)' : 'OPEN';
+      tEls.txtSeal.style.color = k3On ? '#34d399' : '#94a3b8';
+      tEls.txtNext.textContent = k3On ? 'UNLATCH OFF' : 'LATCH ON';
+      tEls.txtNext.style.color = k3On ? '#f87171' : '#34d399';
+      tEls.right.textContent = `LOAD: ${k3On ? 'ON' : 'OFF'} · PRESSES: ${tog.presses}`;
+
+      tEls.btnBulb.classList.toggle('active', tog.loadType === 'bulb');
+      tEls.btnFan.classList.toggle('active', tog.loadType === 'fan');
+      tEls.btnMotor.classList.toggle('active', tog.loadType === 'motor');
+
+      tEls.loadTitle.textContent = `${loadName} Load`;
+      tEls.icon.textContent = loadEmoji;
+      tEls.icon.className = `motor-rotor ${k3On ? (tog.loadType === 'bulb' ? 'running' : 'running spin-cw') : ''}`;
+      tEls.spec.textContent = k3On ? `STATUS: LATCHED ON · 230V LIVE · K3-NO CLOSED` : `STATUS: OFF · 0V · K3-NO OPEN`;
+      tEls.badge.className = `motor-badge ${k3On ? 'run' : ''}`;
+      tEls.badge.textContent = k3On ? 'ON' : 'OFF';
+
+      if (k3On) {
+        tEls.banner.className = 'status-banner running';
+        tEls.text.textContent = `LOAD LATCHED ON — ${loadName} stays ON even after releasing PB1! Press PB1 again to turn OFF.`;
+        tEls.state.className = 'canvas-state is-live';
+        tEls.state.textContent = `OUTPUT K3: LATCHED ON · ${loadName.toUpperCase()}: RUNNING`;
+        tEls.flow.className = 'flow-terminal';
+        tEls.flow.textContent = `1-PB LATCH ACTIVE: K3-NO self-holding contact keeps ${loadName} energized. Next PB1 press triggers K2 Reset.`;
+      } else {
+        tEls.banner.className = 'status-banner standby';
+        tEls.text.textContent = `LOAD OFF — Press PB1 once to latch ${loadName} ON, press the same PB1 again to turn OFF.`;
+        tEls.state.className = 'canvas-state';
+        tEls.state.textContent = `OUTPUT K3: UNLATCHED · ${loadName.toUpperCase()}: OFF`;
+        tEls.flow.className = 'flow-terminal standby';
+        tEls.flow.textContent = `STANDBY: K3-NC is closed & ready. Next PB1 press will fire K1 Set Pulse -> Latch K3 ON.`;
+      }
+    }
+
+    // Smooth animation for Fan/Motor rotation when K3 is ON
+    setInterval(() => {
+      if (tog.k3 && (tog.loadType === 'fan' || tog.loadType === 'motor')) {
+        tog.fanAngle = (tog.fanAngle + 28) % 360;
+        renderToggle();
+      }
+    }, 85);
+
+    tEls.btnPb.addEventListener('click', () => {
+      if (tog.pbPr) return;
+      tog.pbPr = true;
+      tog.presses++;
+      tEls.btnPb.classList.add('is-pressed');
+
+      if (!tog.k3) {
+        // 1st Press: K1 Set Pulse -> Latches K3 ON!
+        tog.k1 = true;
+        tog.k3 = true;
+      } else {
+        // 2nd Press: K2 Reset Pulse -> K2-NC breaks K3 Latch -> OFF!
+        tog.k2 = true;
+        tog.k3 = false;
+      }
+      renderToggle();
+
+      // Release momentary push button after 360ms — K3 stays latched if ON!
+      setTimeout(() => {
+        tog.pbPr = false;
+        tog.k1 = false;
+        tog.k2 = false;
+        tEls.btnPb.classList.remove('is-pressed');
+        renderToggle();
+      }, 360);
+    });
+
+    tEls.btnBulb.addEventListener('click', () => { tog.loadType = 'bulb'; renderToggle(); });
+    tEls.btnFan.addEventListener('click', () => { tog.loadType = 'fan'; renderToggle(); });
+    tEls.btnMotor.addEventListener('click', () => { tog.loadType = 'motor'; renderToggle(); });
+    tEls.btnReset.addEventListener('click', () => { tog.k1 = false; tog.k2 = false; tog.k3 = false; tog.pbPr = false; tog.presses = 0; renderToggle(); });
+    renderToggle();
+  }
 })();
