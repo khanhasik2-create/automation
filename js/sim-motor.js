@@ -330,9 +330,17 @@
     setTimeout(() => { dol.stopPressed = false; dEls.btnStop.classList.remove('is-pressed'); renderDol(); }, 340);
   });
   dEls.btnTimer.addEventListener('click', () => { dol.timerEnabled = !dol.timerEnabled; if (!dol.timerEnabled) dol.elapsedSec = 0; renderDol(); });
-  dEls.btnOlr.addEventListener('click', () => { dol.olrTripped = !dol.olrTripped; if (dol.olrTripped) { dol.running = false; } renderDol(); });
+  dEls.btnOlr.addEventListener('click', () => {
+    dol.olrTripped = !dol.olrTripped;
+    if (dol.olrTripped) { dol.running = false; dol.traceStep = 0; if (dol.tickHandle) { clearInterval(dol.tickHandle); dol.tickHandle = null; } }
+    renderDol();
+  });
   dEls.slider.addEventListener('input', (e) => { dol.presetSec = Number(e.target.value); if (dol.elapsedSec > dol.presetSec) dol.elapsedSec = 0; renderDol(); });
-  dEls.btnReset.addEventListener('click', () => { dol.running = false; dol.olrTripped = false; dol.elapsedSec = 0; dol.timerDone = false; renderDol(); });
+  dEls.btnReset.addEventListener('click', () => {
+    dol.running = false; dol.olrTripped = false; dol.elapsedSec = 0; dol.timerDone = false; dol.traceStep = 0;
+    if (dol.tickHandle) { clearInterval(dol.tickHandle); dol.tickHandle = null; }
+    renderDol();
+  });
   if (dEls.btnLink) {
     dEls.btnLink.addEventListener('click', () => {
       dol.linkMode = dol.linkMode === 'STAR' ? 'DELTA' : 'STAR';

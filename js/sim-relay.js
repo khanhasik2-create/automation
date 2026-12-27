@@ -5,7 +5,10 @@
 // ============================================================================
 (function () {
   function wire(d, mode) {
-    if (mode === 'live') return `<path d="${d}" class="wire-live"/><path d="${d}" class="wire-live-flow"/>`;
+    if (mode === 'live') {
+      const dly = -((Date.now() / 1000) % 2.6).toFixed(2);
+      return `<path d="${d}" class="wire-live"/><path d="${d}" class="wire-live-flow" style="animation-delay:${dly}s"/>`;
+    }
     if (mode === 'standby') return `<path d="${d}" class="wire-standby"/>`;
     if (mode === 'fault') return `<path d="${d}" class="wire-fault"/>`;
     return `<path d="${d}" class="wire-off"/>`;

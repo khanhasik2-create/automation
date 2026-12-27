@@ -153,6 +153,7 @@
 
   // Smooth 30fps animation loop for VFD ramping & rotor spinning
   setInterval(() => {
+    const prevHz = vfd.actualHz;
     const goal = (vfd.mode === 'FWD' || vfd.mode === 'REV') ? vfd.targetHz : 0;
     const rampRate = 0.85; // Hz per frame (~25 Hz/sec smooth visible ramp)
     if (Math.abs(vfd.actualHz - goal) <= rampRate) {
@@ -168,8 +169,9 @@
       vfd.phaseAngle = (vfd.phaseAngle + 0.16) % (Math.PI * 2);
       vfd.rotorDeg = (vfd.rotorDeg + dir * (vfd.actualHz * 0.42)) % 360;
       render();
-    } else if (vfd.mode === 'STOP') {
-      // keep idle without unnecessary redraws
+    } else if (prevHz > 0) {
+      // Final clean render when decelerating to exact 0.0 Hz
+      render();
     }
   }, 35);
 
