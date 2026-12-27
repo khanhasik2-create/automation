@@ -1,4 +1,3 @@
-live
 <!DOCTYPE html>
 <html lang="en">
 
@@ -220,7 +219,9 @@ live
           <button id="btnPrevSlide" class="slide-arrow-btn">&uarr; Prev</button>
           <button id="btnNextSlide" class="slide-arrow-btn">Next &darr;</button>
         </div>
-        <div class="stage-progress-track"><div id="stageProgressFill" class="stage-progress-fill"></div></div>
+        <div class="stage-progress-track">
+          <div id="stageProgressFill" class="stage-progress-fill"></div>
+        </div>
       </header>
 
       <div id="slideDots" class="slide-dots"></div>
@@ -263,7 +264,8 @@ live
                 <h4>&#128737; Protection Devices (MCB vs RCCB)</h4>
                 <ul>
                   <li><strong>MCB (Miniature Circuit Breaker):</strong> Protects cables from <em>Overload</em> and
-                    <em>Short Circuit</em>.</li>
+                    <em>Short Circuit</em>.
+                  </li>
                   <li><strong>RCCB / ELCB (30mA):</strong> Detects earth leakage (&ge;30mA) and trips in &lt;40ms to
                     save human life.</li>
                   <li><strong>Safety Rule:</strong> Always place switches and MCB on the <strong>Phase (Live)</strong>
@@ -287,13 +289,16 @@ live
               <div class="canvas-panel" style="padding:14px 16px;">
                 <div class="canvas-header">
                   <div>
-                    <div class="canvas-title">Live Home Distribution Bus &amp; Load Current Animation (230V AC, PF = 0.85)</div>
-                    <div id="hcCanvasState" class="canvas-state is-live">TOTAL: 111 W &middot; 0.57 A &middot; MCB: 6A &middot; CABLE: 1.5 mm&sup2;</div>
+                    <div class="canvas-title">Live Home Distribution Bus &amp; Load Current Animation (230V AC, PF =
+                      0.85)</div>
+                    <div id="hcCanvasState" class="canvas-state is-live">TOTAL: 111 W &middot; 0.57 A &middot; MCB: 6A
+                      &middot; CABLE: 1.5 mm&sup2;</div>
                   </div>
                 </div>
                 <div class="svg-wrap" id="hcSvgContainer" style="margin:4px 0 6px;"></div>
                 <div id="hcFormulaBox" class="flow-terminal" style="margin-bottom:0;">
-                  I = P / (V &times; PF) = 111 / (230 &times; 0.85) = 0.57 A &rarr; Recommended: 6A MCB &amp; 1.5 mm&sup2; Cable
+                  I = P / (V &times; PF) = 111 / (230 &times; 0.85) = 0.57 A &rarr; Recommended: 6A MCB &amp; 1.5
+                  mm&sup2; Cable
                 </div>
               </div>
               <div class="control-panel" style="padding:14px 16px;gap:10px;">
@@ -1358,7 +1363,8 @@ live
                   </li>
                   <li><strong>Outputs (<code>%Q</code>):</strong> Motor contactors, conveyor belts, signal beacons.</li>
                   <li><strong>Memory (<code>%M</code>) &amp; DBs:</strong> Internal latches, <code>CLK_1HZ</code>,
-                    <code>CTU %DB1</code>, <code>TON</code> timers.</li>
+                    <code>CTU %DB1</code>, <code>TON</code> timers.
+                  </li>
                 </ul>
               </div>
               <div class="theory-card">
@@ -1615,12 +1621,14 @@ live
               <div>
                 <div class="section-tag">Module 08 &middot; Distribution Substation (SLD)</div>
                 <h2 class="slide-title">11kV / 415V Substation, Transformer &amp; PFI Bank Simulator</h2>
-                <p class="slide-subtitle">Live Single-Line Diagram: 11kV VCB &rarr; 500 kVA Step-Down Transformer &rarr; LT ACB &rarr; PFI Power Factor Improvement.</p>
+                <p class="slide-subtitle">Live Single-Line Diagram: 11kV VCB &rarr; 500 kVA Step-Down Transformer &rarr;
+                  LT ACB &rarr; PFI Power Factor Improvement.</p>
               </div>
             </div>
 
             <div id="subBanner" class="status-banner running">
-              <div class="status-left"><span>&#9889;</span><span id="subText">SUBSTATION ONLINE — 11kV VCB &amp; LT ACB Closed, 500 kVA Transformer feeding 415V LT Busbar.</span></div>
+              <div class="status-left"><span>&#9889;</span><span id="subText">SUBSTATION ONLINE — 11kV VCB &amp; LT ACB
+                  Closed, 500 kVA Transformer feeding 415V LT Busbar.</span></div>
               <div id="subRight" class="status-right">PF: 0.78 &middot; 415V LT</div>
             </div>
 
@@ -1628,15 +1636,28 @@ live
               <div class="canvas-panel">
                 <div class="canvas-header">
                   <div>
-                    <div class="canvas-title">11kV / 0.415kV Substation Single-Line Diagram (HT &rarr; Transformer &rarr; LT + PFI)</div>
+                    <div class="canvas-title">11kV / 0.415kV Substation Single-Line Diagram (HT &rarr; Transformer
+                      &rarr; LT + PFI)</div>
                     <div id="subCanvasState" class="canvas-state is-live">HT: 11kV LIVE &middot; LT: 415V LIVE</div>
                   </div>
                 </div>
                 <div class="vfd-readout-grid">
-                  <div class="vfd-meter"><div id="subDispKva" class="m-val">320 kVA</div><div class="m-lbl">Apparent Load</div></div>
-                  <div class="vfd-meter"><div id="subDispPf" class="m-val">0.78</div><div class="m-lbl">Power Factor</div></div>
-                  <div class="vfd-meter"><div id="subDispAmp" class="m-val">445 A</div><div class="m-lbl">LT Current</div></div>
-                  <div class="vfd-meter"><div id="subDispKw" class="m-val">250 kW</div><div class="m-lbl">Active Power</div></div>
+                  <div class="vfd-meter">
+                    <div id="subDispKva" class="m-val">320 kVA</div>
+                    <div class="m-lbl">Apparent Load</div>
+                  </div>
+                  <div class="vfd-meter">
+                    <div id="subDispPf" class="m-val">0.78</div>
+                    <div class="m-lbl">Power Factor</div>
+                  </div>
+                  <div class="vfd-meter">
+                    <div id="subDispAmp" class="m-val">445 A</div>
+                    <div class="m-lbl">LT Current</div>
+                  </div>
+                  <div class="vfd-meter">
+                    <div id="subDispKw" class="m-val">250 kW</div>
+                    <div class="m-lbl">Active Power</div>
+                  </div>
                 </div>
                 <div class="svg-wrap" id="subSvg"></div>
                 <div id="subFlow" class="flow-terminal"></div>
@@ -1686,12 +1707,14 @@ live
               <div>
                 <div class="section-tag">Module 09 &middot; Renewable Energy</div>
                 <h2 class="slide-title">Hybrid Solar PV System, MPPT &amp; Net Metering Simulator</h2>
-                <p class="slide-subtitle">Adjust Sunlight Intensity &amp; Load to watch MPPT power generation, Battery SOC charging, and Grid Net Export!</p>
+                <p class="slide-subtitle">Adjust Sunlight Intensity &amp; Load to watch MPPT power generation, Battery
+                  SOC charging, and Grid Net Export!</p>
               </div>
             </div>
 
             <div id="solBanner" class="status-banner running">
-              <div class="status-left"><span>&#9728;</span><span id="solText">SOLAR SURPLUS — Powering Load 100% + Exporting Extra Energy to Utility Grid!</span></div>
+              <div class="status-left"><span>&#9728;</span><span id="solText">SOLAR SURPLUS — Powering Load 100% +
+                  Exporting Extra Energy to Utility Grid!</span></div>
               <div id="solRight" class="status-right">NET EXPORT: +1.8 kW</div>
             </div>
 
@@ -1699,15 +1722,28 @@ live
               <div class="canvas-panel">
                 <div class="canvas-header">
                   <div>
-                    <div class="canvas-title">5 kW Solar PV Array &rarr; MPPT Controller &rarr; Battery &rarr; Hybrid Inverter &rarr; Net Meter</div>
+                    <div class="canvas-title">5 kW Solar PV Array &rarr; MPPT Controller &rarr; Battery &rarr; Hybrid
+                      Inverter &rarr; Net Meter</div>
                     <div id="solCanvasState" class="canvas-state is-live">SOLAR: 4.0 kW &middot; EXPORTING TO GRID</div>
                   </div>
                 </div>
                 <div class="vfd-readout-grid">
-                  <div class="vfd-meter"><div id="solDispPv" class="m-val">4.0 kW</div><div class="m-lbl">Solar PV Out</div></div>
-                  <div class="vfd-meter"><div id="solDispLoad" class="m-val">2.2 kW</div><div class="m-lbl">Building Load</div></div>
-                  <div class="vfd-meter"><div id="solDispBat" class="m-val">82%</div><div class="m-lbl">Battery SOC</div></div>
-                  <div class="vfd-meter"><div id="solDispNet" class="m-val">+1.8 kW</div><div class="m-lbl">Net Meter</div></div>
+                  <div class="vfd-meter">
+                    <div id="solDispPv" class="m-val">4.0 kW</div>
+                    <div class="m-lbl">Solar PV Out</div>
+                  </div>
+                  <div class="vfd-meter">
+                    <div id="solDispLoad" class="m-val">2.2 kW</div>
+                    <div class="m-lbl">Building Load</div>
+                  </div>
+                  <div class="vfd-meter">
+                    <div id="solDispBat" class="m-val">82%</div>
+                    <div class="m-lbl">Battery SOC</div>
+                  </div>
+                  <div class="vfd-meter">
+                    <div id="solDispNet" class="m-val">+1.8 kW</div>
+                    <div class="m-lbl">Net Meter</div>
+                  </div>
                 </div>
                 <div class="svg-wrap" id="solSvg"></div>
                 <div id="solFlow" class="flow-terminal"></div>
