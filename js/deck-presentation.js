@@ -71,7 +71,7 @@
     }
   ];
 
-  // 20 Detailed Slides (4 per Member)
+  // 20 Detailed Slides (4 per Member) — Each with simple How It Works & Real-Life Example
   const SLIDES_DATA = [
     // --- MEMBER 1 (Slides 1-4): House Wiring & Safety ---
     {
@@ -81,7 +81,8 @@
       cards: [
         { h: 'Training Overview', list: ['3-Month practical Industrial Attachment focused on Electrical & Industrial Automation.', 'Hands-on wiring from domestic distribution boards to industrial PLC/HMI panels.', 'Real-world troubleshooting, panel assembly, testing, and safety compliance.'] },
         { h: 'Electrical Workshop Safety Rules', list: ['Always isolate upstream MCB/MCCB and verify 0V with a multimeter before touching conductors.', 'Use insulated tools, safety shoes, and never bypass RCCB or Earth (PE) protection.', 'Follow Lockout/Tagout (LOTO) discipline when servicing 415V 3-phase motor panels.'] }
-      ]
+      ],
+      example: 'Before repairing a factory motor panel, the technician turns OFF the main breaker, puts a padlock (LOTO) on it, and verifies 0V with a multimeter so nobody can accidentally switch power back ON.'
     },
     {
       member: 0, num: 2, tag: 'Slide 02 · Domestic Wiring',
@@ -90,7 +91,8 @@
       cards: [
         { h: 'Conductor Color Standards', list: ['Phase / Live (Red / Brown): Carries 230V AC through breakers and control switches.', 'Neutral (Blue / Black): Return path near 0V potential completing the circuit.', 'Earth / PE (Green / Yellow): Protective path grounding metallic appliance bodies.'] },
         { h: 'Parallel Wiring & Cable Selection', list: ['All domestic lights and sockets are wired in parallel so each load gets full 230V.', 'Lighting circuits: 1.5 mm² copper cable protected by 6A–10A B-Curve MCB.', 'Power sockets & AC loads: 2.5–4.0 mm² copper cable with 16A–20A C-Curve MCB.'] }
-      ]
+      ],
+      example: 'In a bedroom, the fan and LED light are connected in parallel across Phase and Neutral — so if the LED bulb burns out, the ceiling fan still keeps running normally at full 230V.'
     },
     {
       member: 0, num: 3, tag: 'Slide 03 · Protection Devices',
@@ -99,7 +101,8 @@
       cards: [
         { h: 'MCB (Miniature Circuit Breaker)', list: ['Thermal bimetallic strip trips on sustained overload current.', 'Electromagnetic coil trips instantaneously during short-circuit faults.', 'Always connected strictly in series on the Phase (Live) conductor.'] },
         { h: 'RCCB / ELCB (Earth Leakage Protection)', list: ['Continuously compares Phase current vs Neutral return current via core-balance CT.', 'If imbalance ≥ 30mA occurs (human electric shock), it isolates both poles in <40ms.', 'Regular monthly check via the built-in Test (T) pushbutton ensures reliability.'] }
-      ]
+      ],
+      example: 'If a wet washing machine leaks 30mA current to its metal body and a person touches it, the RCCB detects the Phase–Neutral imbalance and cuts power in under 40 milliseconds — saving a life.'
     },
     {
       member: 0, num: 4, tag: 'Slide 04 · Practical Circuit',
@@ -108,7 +111,8 @@
       cards: [
         { h: 'Two-Way Switching Principle', list: ['Uses two 3-terminal SPDT switches linked by two traveler conductors.', 'Switch S1 (Ground) common connects to Phase; S2 (1st Floor) common feeds the Lamp.', 'When both switches align on the same traveler (UP-UP or DOWN-DOWN), lamp turns ON.'] },
         { h: 'Live Demonstration Ready', list: ['Use the Live Simulator button below to test S1/S2 switching in real time.', 'Demonstrate live Earth Leakage (RCCB trip) and Short-Circuit (MCB trip) isolation.', 'Verify how Neutral return completes the 230V circuit safely.'] }
-      ]
+      ],
+      example: 'At night, you turn ON the staircase light from the ground floor (S1), walk upstairs, and turn the exact same light OFF from the 1st floor (S2) without going back down.'
     },
 
     // --- MEMBER 2 (Slides 5-8): 3-Phase Motor Controlling ---
@@ -119,7 +123,8 @@
       cards: [
         { h: '6-Terminal Motor Junction Box', list: ['Three stator windings bring out 6 terminals: U1-U2, V1-V2, and W1-W2.', 'Star Link (Y): Horizontal brass bar shorts U2-V2-W2; each winding gets 240V (58%).', 'Delta Link (Δ): 3 vertical brass bars connect windings across full 415V line voltage.'] },
         { h: 'Magnetic Contactor & OLR Role', list: ['Magnetic Contactor uses low-power coil (A1-A2) to switch heavy 3-phase power poles.', 'Auxiliary NO/NC contacts enable holding latches, status lamps, and interlocking.', 'Overload Relay (OLR 95-96 NC) opens control circuit on motor overcurrent.'] }
-      ]
+      ],
+      example: 'A magnetic contactor works like a heavy-duty remote switch: pressing a tiny 24V pushbutton energizes its coil, which magnetically pulls 3 thick copper blades closed to power a 415V factory motor.'
     },
     {
       member: 1, num: 6, tag: 'Slide 06 · DOL Starter',
@@ -128,7 +133,8 @@
       cards: [
         { h: 'Power & Control Circuit Flow', list: ['Power: L1-L2-L3 → 3-Pole MCB → KM1 Main Blades → OLR Heaters → Motor U1-V1-W1.', 'Control: +24V → Stop PB (NC) → OLR (95-96 NC) → Start PB (NO) → KM1 Coil.', 'Parallel KM1-NO auxiliary contact seals (latches) the circuit after releasing Start PB.'] },
         { h: 'Advantages & Limitations', list: ['Simple, compact, economical, and provides 100% full starting torque.', 'High starting inrush current (5× to 7× full-load current), so limited to smaller motors.', 'Includes optional TON Auto-Off timer for timed pump or fan runs.'] }
-      ]
+      ],
+      example: 'A 2 HP workshop water pump uses a DOL starter: you press the Green Start PB for 1 second, and the KM1-NO holding contact keeps the pump running continuously until you press the Red Stop PB.'
     },
     {
       member: 1, num: 7, tag: 'Slide 07 · Forward / Reverse',
@@ -137,7 +143,8 @@
       cards: [
         { h: 'Phase Reversal Principle', list: ['Swapping any two supply phases (L1 ↔ L3) reverses the rotating magnetic field.', 'KM1 (FWD) feeds L1-L2-L3 (Clockwise); KM2 (REV) feeds L3-L2-L1 (Counter-Clockwise).', 'Used in cranes, hoists, elevators, conveyors, and industrial gates.'] },
         { h: 'Cross-Wired NC Electrical Interlock', list: ['KM2-NC is wired in series with KM1 coil; KM1-NC is wired in series with KM2 coil.', 'Makes energizing KM1 and KM2 simultaneously impossible — preventing a dead 415V short.', 'Operator must press STOP before changing rotation direction safely.'] }
-      ]
+      ],
+      example: 'In a factory overhead crane, pressing Forward lifts the load UP (KM1) and pressing Reverse lowers it DOWN (KM2). Electrical interlocking ensures UP and DOWN can never turn ON together and cause a short circuit.'
     },
     {
       member: 1, num: 8, tag: 'Slide 08 · Star-Delta Starter',
@@ -146,7 +153,8 @@
       cards: [
         { h: 'Two-Stage Automatic Sequence', list: ['Stage 1 (STAR): KM1 (Main) + KM2 (Star) close — winding voltage drops to 58%, cutting inrush current to 1/3 (33%).', 'Timer T1 counts 5–10s while motor accelerates smoothly to ~80% rated speed.', 'Stage 2 (DELTA): KM2 opens, KM3 (Delta) closes — motor runs at 100% full 415V torque.'] },
         { h: '6-Wire Direct Connection Rule', list: ['All brass terminal links must be REMOVED from the 6-terminal motor box.', '6 separate cables run from the panel: KM1→U1,V1,W1 and KM2/KM3→U2,V2,W2.', 'KM2-NC and KM3-NC interlocks guarantee Star opens before Delta closes.'] }
-      ]
+      ],
+      example: 'Just like starting a car in 1st gear before shifting to top gear, a 20 HP rice-mill motor starts gently in STAR (33% current) for 5 seconds, then automatically shifts to DELTA for 100% full power.'
     },
 
     // --- MEMBER 3 (Slides 9-12): Relay Logic, ATS & Safety ---
@@ -157,7 +165,8 @@
       cards: [
         { h: 'How an Industrial Relay Works', list: ['Energizing the coil creates a magnetic field that pulls the armature mechanically.', 'Common (COM) switches from Normally Closed (NC) to Normally Open (NO) contact.', 'Allows a low-voltage 24V DC control circuit to safely command 230V/415V loads.'] },
         { h: 'Self-Holding (Locking) Logic', list: ['Pressing momentary Start PB energizes Relay R1 coil.', 'R1-NO auxiliary contact wired in parallel with Start PB maintains coil power.', 'Pressing Stop PB (NC) breaks the holding path and unlocks the relay.'] }
-      ]
+      ],
+      example: 'A 24V DC panel pushbutton safely turns ON a 230V cooling exhaust fan through an 8-pin relay — keeping the operator completely isolated from high voltage while the R1-NO latch keeps the fan ON.'
     },
     {
       member: 2, num: 10, tag: 'Slide 10 · Priority Interlock',
@@ -166,7 +175,8 @@
       cards: [
         { h: '3-Relay Priority Operation', list: ['Pressing PB1 latches Relay R1, whose NO contact simultaneously energizes Relay R2.', 'Both R1 and R2 run together through closed R3-NC interlock contacts.', 'Pressing PB3 latches Priority Relay R3 — its R3-NC contacts immediately drop R1 & R2.'] },
         { h: 'Industrial Applications', list: ['Priority load shedding in factories when switching to emergency backup mode.', 'Sequential machine stages where an override process must halt upstream feeders.', 'Zero microcontroller needed — 100% hardwired fail-safe relay logic.'] }
-      ]
+      ],
+      example: 'In a bottling plant, Relay R1 (Conveyor) and R2 (Filler) run together automatically; if the operator activates Priority Relay R3 (Cleaning Flush Mode), R3 immediately cuts off R1 & R2 so only R3 runs.'
     },
     {
       member: 2, num: 11, tag: 'Slide 11 · ATS Panel',
@@ -175,7 +185,8 @@
       cards: [
         { h: 'Automatic Changeover Sequence', list: ['Normal: Utility Grid powers Factory Load Bus via KM_GRID; KM_GEN is interlocked open.', 'Grid Blackout: Voltage relay drops KM_GRID and triggers Standby Generator auto-crank.', 'After 3s warm-up stabilization, KM_GEN closes to restore 415V load power.'] },
         { h: 'Safety Interlocking & Return', list: ['Both electrical (NC contacts) and mechanical interlock bars prevent Grid-Generator collision.', 'When Utility Grid returns and stabilizes, KM_GEN opens first and KM_GRID takes back load.', 'Essential for hospitals, data centers, garments, and continuous manufacturing plants.'] }
-      ]
+      ],
+      example: 'When utility electricity fails in a hospital ICU, the ATS panel automatically starts the diesel generator, waits 3 seconds for stable 415V, and transfers the load without any manual operator.'
     },
     {
       member: 2, num: 12, tag: 'Slide 12 · Safety & Alarm',
@@ -184,7 +195,8 @@
       cards: [
         { h: 'Fail-Safe E-Stop Architecture', list: ['Mushroom E-Stop uses Normally Closed (NC) contacts so a broken wire also trips safely.', 'Pressing E-Stop or detecting a Fault immediately stops the machine and latches Red Alarm.', 'Alarm Horn sounds continuously to alert floor operators of the trip condition.'] },
         { h: 'Buzzer Silence (Acknowledge) Logic', list: ['Pressing Acknowledge PB energizes R_ACK relay, opening R_ACK-NC to mute the loud horn.', 'Crucially, the Red Fault Lamp stays latched ON as a visual warning until cleared.', 'Only after resolving the fault and pressing Reset can the machine restart.'] }
-      ]
+      ],
+      example: 'If a conveyor jams and an operator hits the Red Mushroom E-Stop, the belt stops instantly and the siren blasts. Pressing Acknowledge silences the siren while keeping the Red Lamp ON until the jam is cleared.'
     },
 
     // --- MEMBER 4 (Slides 13-16): Timers, Counters & VFD ---
@@ -195,7 +207,8 @@
       cards: [
         { h: '14-Pin Socket Pin Mapping', list: ['Coil Power Supply: Pin 13 (-) and Pin 14 (+).', '4 Common (COM) terminals: Pins 9, 10, 11, and 12.', '4 NC Contacts: Pins 1, 2, 3, 4 | 4 NO Contacts: Pins 5, 6, 7, 8.'] },
         { h: 'On-Delay (TON) Operation', list: ['When Coil (13–14) is energized, internal timer counts up to the dial preset.', 'During timing, COM stays connected to NC (1–4); upon Time-Up, all 4 poles snap to NO (5–8).', 'Combined with a latching relay & Start/Stop PB for delayed motor or heater startups.'] }
-      ]
+      ],
+      example: 'In a factory compressor, when you press Start, the warning buzzer sounds immediately via NC pins while the 14-pin timer counts 5 seconds — then switches COM to NO to safely start the motor.'
     },
     {
       member: 3, num: 14, tag: 'Slide 14 · Traffic & Counter',
@@ -204,7 +217,8 @@
       cards: [
         { h: 'Single-Line Traffic Sequencer', list: ['3 cascaded timers loop continuously: T1 (RED 5s) → T2 (GREEN 5s) → T3 (YELLOW 2s).', 'Includes Night Caution Mode that disables Red/Green and pulses Yellow at 1 Hz.', 'Demonstrates sequential time-driven automation without complex controllers.'] },
         { h: '8-Pin Digital Preset Counter Base', list: ['Power: Pins 2 & 7 (220V AC) | Output Relay: Pin 8 (COM), Pin 5 (NC), Pin 6 (NO).', '3-Wire NPN Sensor: Brown (+12V Pin 4), Black (CP Count Input Pin 3), Blue (0V Pin 1).', 'When Count Value (CV) reaches Preset (PV), output switches 8-6 to stop/seal batch.'] }
-      ]
+      ],
+      example: 'On a medicine packing conveyor, every bottle passing the NPN sensor sends 1 pulse to Pin 3 of the 8-pin counter; as soon as 10 bottles pass, the relay trips to stop the belt for carton sealing.'
     },
     {
       member: 3, num: 15, tag: 'Slide 15 · VFD Architecture',
@@ -213,7 +227,8 @@
       cards: [
         { h: '3 Internal Power Electronics Stages', list: ['1. Rectifier Bridge: Converts 3-phase 415V 50Hz AC into pulsating DC.', '2. DC Bus Filter: High-capacity capacitors smooth DC voltage (~580V DC).', '3. IGBT PWM Inverter: Fast switching synthesizes variable-frequency 3-phase AC.'] },
         { h: 'Constant V/f Ratio Law', list: ['Motor flux stays constant only when Voltage scales proportionally with Frequency.', 'For 415V / 50Hz motors: V/f ratio = 8.3 V/Hz (e.g., at 25Hz, VFD outputs ~207V).', 'Prevents magnetic core saturation and overheating at low speeds.'] }
-      ]
+      ],
+      example: 'A VFD works like a smart accelerator pedal for an AC motor: instead of running a fan only at 0% or 100%, it converts 50Hz grid power to DC and rebuilds clean 10Hz–50Hz AC to set any exact speed.'
     },
     {
       member: 3, num: 16, tag: 'Slide 16 · VFD Benefits',
@@ -222,18 +237,20 @@
       cards: [
         { h: 'Synchronous Speed Formula', list: ['Ns = (120 × f) / P — where f is VFD frequency (Hz) and P is motor poles (2, 4, 6).', 'A 4-pole motor runs at 1500 RPM at 50Hz, 750 RPM at 25Hz, and 300 RPM at 10Hz.', 'Instant electronic FWD/REV reversal without mechanical reversing contactors.'] },
         { h: 'Industrial Advantages', list: ['Soft Accel/Decel eliminates 6× starting inrush current and mechanical belt shock.', 'Saves 30–50% electrical energy on centrifugal pumps, blowers, and HVAC fans.', 'Built-in Overcurrent (OC), Overvoltage, and Thermal Overload diagnostics.'] }
-      ]
+      ],
+      example: 'In a textile spinning mill, slowing a 1500 RPM exhaust blower down to 35 Hz (1050 RPM) during light load cuts electricity consumption by nearly 40% while eliminating belt-slip jerks.'
     },
 
     // --- MEMBER 5 (Slides 17-20): S7-1200 PLC & HMI SCADA ---
     {
-      member: 4, num: 17, tag: 'Slide 17 · PLC Architecture',
-      title: 'Siemens S7-1200 PLC Architecture & Scan Cycle',
-      subtitle: 'Replacing bulky hardwired relay cabinets with flexible software-programmed logic.',
+      member: 4, num: 17, tag: 'Slide 17 · What is PLC & How It Works',
+      title: 'PLC Introduction: How a Siemens S7-1200 PLC Works',
+      subtitle: 'The industrial brain replacing bulky relay cabinets with fast software Ladder Logic.',
       cards: [
-        { h: 'The 3-Step Millisecond Scan Cycle', list: ['1. Input Scan: Reads all physical sensors and pushbuttons into Process Image (%I0.0–%I0.7).', '2. Program Execution: Evaluates IEC 61131-3 Ladder Networks top-to-bottom.', '3. Output Update: Writes logic results to physical Output coils (%Q0.0–%Q0.7).'] },
-        { h: 'PLC Addressing & Online Tag Table', list: ['Inputs (%I), Outputs (%Q), Memory Bits (%M), and Data Blocks (%DB for CTU/TON).', 'Live Online Tag Table lets engineers monitor every sensor and coil in real time.', 'Optical isolation protects the CPU from field voltage spikes.'] }
-      ]
+        { h: 'What is a PLC & How It Works (3-Step Scan)', list: ['1. Input Scan: Reads physical sensors & pushbuttons into Memory (%I0.0–%I0.7).', '2. Program Execution: Solves IEC 61131-3 Ladder Logic networks top-to-bottom in ~2ms.', '3. Output Update: Energizes real motors, valves & lamps (%Q0.0–%Q0.7) instantly.'] },
+        { h: 'Why Factories Prefer PLC Over Relays', list: ['One compact S7-1200 replaces 50+ hardwired relays, timers, and mechanical counters.', 'Changing machine behavior takes 1 minute in TIA Portal software — zero rewiring!', 'Online Tag Table lets engineers watch live Inputs (%I), Outputs (%Q), and Memory (%M).'] }
+      ],
+      example: 'Think of a PLC like a super-fast automatic brain: Sensors are its eyes (%I), Ladder Logic is its thinking, and Motors/Valves are its hands (%Q) — checking and acting 500 times every single second!'
     },
     {
       member: 4, num: 18, tag: 'Slide 18 · Conveyor PLC+HMI',
@@ -242,7 +259,8 @@
       cards: [
         { h: '4-Network Ladder Program', list: ['NW1: Start (%I0.0) & Stop_OK (%I0.1) latch master RUN memory bit (%M10.0).', 'NW2: BELT (%Q0.0) runs whenever RUN is TRUE and BATCH_FULL (%M10.1) is FALSE.', 'NW3: Photo-Sensor (%I0.2) rising edge increments CTU %DB1 up to PV=5 → sets BATCH_FULL.'] },
         { h: '1Hz Alarm Beacon & HMI Control', list: ['NW4: Combines BATCH_FULL (%M10.1) with system clock CLK_1HZ (%M0.5) to flash LAMP (%Q0.1).', 'HMI displays live moving boxes, laser beam break, batch progress slots, and Reset PB.', 'Zero manual counting errors — automatic belt stop at exact batch preset.'] }
-      ]
+      ],
+      example: 'In a biscuit factory, boxes move on a conveyor past a laser sensor (%I0.2); when the 5th box passes, the PLC automatically stops the belt (%Q0.0) and blinks a 1Hz Batch-Full beacon (%Q0.1).'
     },
     {
       member: 4, num: 19, tag: 'Slide 19 · Traffic & Tank PLC',
@@ -251,7 +269,8 @@
       cards: [
         { h: 'Single-Line Traffic Light PLC', list: ['Uses 3 IEC TON timers (%DB2, %DB3, %DB4) for RED (5s), GREEN (5s), YELLOW (2s).', 'Includes Night Blink override (%I0.2) for low-traffic caution flashing.', 'Live HMI shows real-time signal countdown and vehicle stop-line compliance.'] },
         { h: 'Water Tank Hysteresis Control', list: ['Low Level Probe (%I0.2 ≤20%) latches Fill Pump (%Q0.0) ON until High Probe (%I0.3 ≥85%).', 'Hysteresis band (20%–85%) prevents rapid pump chattering and extends motor life.', 'Full Indicator Lamp (%Q0.2) and Drain Valve (%Q0.1) monitored live on HMI.'] }
-      ]
+      ],
+      example: 'For an overhead building water tank, the PLC turns the pump ON automatically when water drops to 20% and stops it at 85% — preventing dry-run damage and zero water overflow.'
     },
     {
       member: 4, num: 20, tag: 'Slide 20 · Conclusion',
@@ -260,7 +279,8 @@
       cards: [
         { h: 'Skills Mastered in 3 Months', list: ['Domestic safety wiring, MCB/RCCB fault protection, and distribution board assembly.', 'Full 3-phase motor control: DOL, Forward/Reverse, Star-Delta, and VFD speed drives.', 'Industrial relay interlocking, ATS panels, 14-pin timers, counters, and S7-1200 PLC/HMI.'] },
         { h: 'Next: Our Future Unique Project (Slides 21–22)', list: ['Combining everything we learned into one smart, real-world industrial innovation.', 'Next scroll reveals our Future Project Plan, Flowchart, and Live SCADA Simulation!', 'Thank you to Sherpur Polytechnic Institute faculty & our attachment instructors.'] }
-      ]
+      ],
+      example: 'An HMI touchscreen acts as the operator dashboard — letting one engineer start, monitor, and troubleshoot an entire factory floor (motors, tanks, counters, alarms) from a single screen.'
     }
   ];
 
@@ -307,11 +327,7 @@
           <div class="hero-inner">
             <div class="spi-cover-top">
               <div class="spi-logo" aria-label="Sherpur Polytechnic Institute Crest">
-                <svg viewBox="0 0 64 64" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
-                  <polygon points="32,4 58,18 58,46 32,60 6,46 6,18" fill="none" stroke="#10b981" stroke-width="3"/>
-                  <circle cx="32" cy="32" r="14" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-                  <text x="32" y="37" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="900" font-size="13" fill="#ffffff">SPI</text>
-                </svg>
+                <img src="assets/spi-logo.jpg" alt="Sherpur Polytechnic Institute Logo" style="width:100%;height:100%;object-fit:contain;border-radius:12px;" />
               </div>
               <div>
                 <div class="spi-inst-name">${INSTITUTE}</div>
@@ -363,33 +379,42 @@
 
       html += `
         <section class="slide">
-          <div class="slide-card">
-            <div class="pres-banner">
-              <div class="pres-left">
-                <div class="pres-avatar-sm">${avatarContent(m)}</div>
-                <div class="pres-info">
-                  <h4>${m.name}</h4>
-                  <div class="pres-meta"><strong>${m.roll}</strong> &middot; ${m.phone} &middot; Topic: ${m.topic}</div>
+          <div class="slide-card pres-slide-card">
+            <div>
+              <div class="pres-banner">
+                <div class="pres-left">
+                  <div class="pres-avatar-sm">${avatarContent(m)}</div>
+                  <div class="pres-info">
+                    <h4>${m.name}</h4>
+                    <div class="pres-meta"><strong>${m.roll}</strong> &middot; ${m.phone} &middot; Topic: ${m.topic}</div>
+                  </div>
+                </div>
+                <div class="pres-right">
+                  <span class="pres-inst-pill">${INSTITUTE}</span>
+                  <span class="pres-slide-badge">Slide ${s.num} / 22</span>
                 </div>
               </div>
-              <div class="pres-right">
-                <span class="pres-inst-pill">${INSTITUTE}</span>
-                <span class="pres-slide-badge">Slide ${s.num} / 22</span>
-              </div>
-            </div>
 
-            <div class="slide-header" style="margin-bottom:8px;">
-              <div>
-                <div class="section-tag">${s.tag}</div>
-                <h2 class="slide-title">${s.title}</h2>
-                <p class="slide-subtitle">${s.subtitle}</p>
+              <div class="slide-header" style="margin-bottom:8px;">
+                <div>
+                  <div class="section-tag">${s.tag}</div>
+                  <h2 class="slide-title">${s.title}</h2>
+                  <p class="slide-subtitle">${s.subtitle}</p>
+                </div>
               </div>
-            </div>
 
-            <div class="pres-body-grid">${cardsHtml}</div>
+              <div class="pres-body-grid">${cardsHtml}</div>
+
+              ${s.example ? `
+                <div class="pres-example-box">
+                  <div class="pres-example-label">&#128161; How It Works &amp; Simple Real-World Example</div>
+                  <div class="pres-example-text">${s.example}</div>
+                </div>
+              ` : ''}
+            </div>
 
             <div class="pres-footer-bar">
-              <button class="ctrl-btn btn-neutral" data-jump="${sim.cat}" data-return-slide="${s.num}" style="padding:7px 14px;font-size:12px;">&#9881; Open Live ${sim.label} &nearr;</button>
+              <button class="ctrl-btn btn-neutral" data-jump="${sim.cat}" data-return-slide="${s.num}" style="padding:8px 16px;font-size:12.5px;">&#9881; Open Live ${sim.label} &nearr;</button>
               <button class="scroll-cue" data-next-slide>${s.num % 4 === 0 ? 'Finish Section &amp; Handoff &darr;' : 'Next Slide &darr;'}</button>
             </div>
           </div>
