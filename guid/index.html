@@ -11,30 +11,31 @@
     :root {
       --bg: #050b16;
       --card: #0c172b;
-      --border: rgba(56, 189, 248, 0.22);
+      --border: rgba(56, 189, 248, 0.24);
       --cyan: #38bdf8;
       --green: #34d399;
       --amber: #fbbf24;
       --text: #f1f5f9;
       --muted: #94a3b8;
+      --script-size: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Hind Siliguri', sans-serif;
       background: radial-gradient(circle at top, #0f1f3d 0%, var(--bg) 60%);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.72;
       min-height: 100vh;
-      padding-bottom: 60px;
+      padding-bottom: 64px;
     }
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(5, 11, 22, 0.92);
+      background: rgba(5, 11, 22, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 13px 18px;
     }
     .topbar-inner {
       max-width: 980px;
@@ -45,52 +46,49 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand img {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      background: #fff;
-      border-radius: 10px;
-      padding: 3px;
+      width: 42px; height: 42px; object-fit: contain;
+      background: #fff; border-radius: 10px; padding: 3px;
       border: 2px solid var(--cyan);
     }
     .brand h1 { font-size: 18px; font-weight: 700; color: #fff; line-height: 1.2; }
     .brand p { font-size: 12.5px; color: var(--green); }
+    .tools-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .font-btn {
+      border: 1px solid var(--border);
+      background: #10203a;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .font-btn:hover { border-color: var(--cyan); color: #fff; }
     .pill-secret {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       color: var(--amber);
       background: rgba(251, 191, 36, 0.12);
       border: 1px solid rgba(251, 191, 36, 0.35);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
     }
-    .container {
-      max-width: 980px;
-      margin: 20px auto 0;
-      padding: 0 16px;
-    }
+    .container { max-width: 980px; margin: 18px auto 0; padding: 0 16px; }
     .tips-box {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.08));
       border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 18px;
+      padding: 15px 18px;
+      margin-bottom: 16px;
       font-size: 14.5px;
     }
     .tips-box h2 { font-size: 16px; color: var(--green); margin-bottom: 6px; }
     .tips-box ul { padding-left: 20px; color: #e2e8f0; }
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .filter-btn {
       border: 1px solid var(--border);
       background: #0d1a30;
@@ -104,20 +102,19 @@
       transition: all 0.2s ease;
     }
     .filter-btn:hover { border-color: var(--cyan); color: #fff; }
-    .filter-btn.active {
-      background: var(--cyan);
-      color: #050b16;
-      border-color: var(--cyan);
-      font-weight: 700;
-    }
+    .filter-btn.active { background: var(--cyan); color: #050b16; border-color: var(--cyan); font-weight: 700; }
+
     .guide-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px 22px;
-      margin-bottom: 16px;
+      padding: 18px 20px;
+      margin-bottom: 15px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      transition: opacity 0.2s ease;
     }
+    .guide-card.is-done { opacity: 0.55; border-color: rgba(16, 185, 129, 0.45); }
+    .guide-card.is-intro { border-left: 4px solid #34d399; }
     .guide-head {
       display: flex;
       align-items: center;
@@ -128,15 +125,17 @@
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
     }
+    .head-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .slide-num {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #050b16;
       background: var(--cyan);
       padding: 3px 10px;
       border-radius: 999px;
     }
+    .slide-num.intro-pill { background: var(--green); }
     .member-tag {
       font-size: 12.5px;
       font-weight: 600;
@@ -146,39 +145,37 @@
       padding: 3px 10px;
       border-radius: 999px;
     }
-    .guide-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 10px;
+    .done-chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #94a3b8;
+      cursor: pointer;
+      user-select: none;
     }
+    .done-chk input { width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; }
+    .guide-title { font-size: 17.5px; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
     .script-box {
-      background: rgba(5, 11, 22, 0.65);
+      background: rgba(5, 11, 22, 0.68);
       border: 1px solid rgba(148, 163, 184, 0.18);
       border-left: 4px solid var(--cyan);
       border-radius: 12px;
       padding: 14px 16px;
-      font-size: 15.5px;
+      font-size: var(--script-size);
       color: #f8fafc;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
-    .script-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--cyan);
-      margin-bottom: 4px;
-      display: block;
-    }
+    .script-label { font-size: 12px; font-weight: 700; color: var(--cyan); margin-bottom: 4px; display: block; }
     .action-box {
       background: rgba(251, 191, 36, 0.08);
       border: 1px solid rgba(251, 191, 36, 0.3);
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       font-size: 13.8px;
       color: #fde68a;
     }
     .action-box strong { color: #fbbf24; }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -188,204 +185,261 @@
         <img src="../assets/spi-logo.jpg" alt="SPI Logo" />
         <div>
           <h1>প্রেজেন্টেশন বাংলা স্পিকিং গাইড</h1>
-          <p>শেরপুর পলিটেকনিক ইনস্টিটিউট · ৩ মাসের ইন্ডাস্ট্রিয়াল এটাচমেন্ট</p>
+          <p id="guidSubtitle">শেরপুর পলিটেকনিক ইনস্টিটিউট · Admin সিঙ্কড</p>
         </div>
       </div>
-      <span class="pill-secret">PRIVATE /guid · মেইন স্লাইডে শো করবে না</span>
+      <div class="tools-right">
+        <button id="btnFontDec" class="font-btn" title="Decrease font">A-</button>
+        <button id="btnFontInc" class="font-btn" title="Increase font">A+</button>
+        <span class="pill-secret">PRIVATE /guid</span>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <div class="tips-box">
-      <h2>মঞ্চে প্রেজেন্টেশন দেওয়ার ৫টি গোল্ডেন রুল:</h2>
+      <h2>মঞ্চে বলার সহজ নিয়ম (Admin-এর সাথে অটো-সিঙ্কড):</h2>
       <ul>
-        <li>প্রতিটি স্লাইড স্ক্রিনে ইংরেজিতে থাকবে, কিন্তু আপনি <strong>সহজ ও কনফিডেন্ট বাংলায়</strong> ব্যাখ্যা করবেন।</li>
-        <li>যখনই লাইভ সার্কিট দেখাবেন, নিচের <strong>Open Live Simulator</strong> বাটনে ক্লিক করবেন; দেখানো শেষ হলে উপরের <strong>&larr; Back to Slide X</strong> বাটনে ক্লিক করে ঠিক ওই স্লাইডেই ফিরে আসবেন।</li>
-        <li>প্রতি সদস্যের ৪ নম্বর স্লাইড (৪, ৮, ১২, ১৬, ২০) শেষে <strong>১ বার স্ক্রল</strong> করলে পরের সদস্যের Alert পপ-আপ আসবে; তখন পরের বন্ধু মাইক নেবে এবং <strong>২য় বার স্ক্রল</strong> করলে তার স্লাইড চালু হবে।</li>
+        <li>প্রতিটি মেম্বারের শুরুতে প্রথমে <strong>নিজের পরিচয় স্লাইড</strong>, তারপর <strong>টপিকের আসল হার্ডওয়্যার ছবিসহ ইন্ট্রো স্লাইড</strong> ("এটি কী ও কীভাবে কাজ করে"), তারপর <strong>৪টি টেকনিক্যাল স্লাইড</strong> আসবে।</li>
+        <li><code>/admin</code> থেকে আপনি কোনো মেম্বারের স্লাইড বদলালে এখানেও অটোমেটিক সেই মেম্বারের নাম আপডেট হয়ে যাবে!</li>
+        <li>সিমুলেটর দেখানো শেষে উপরে <strong>&larr; Back to Slide X</strong> ক্লিক করে ঠিক আগের স্লাইডে ফিরে আসুন।</li>
       </ul>
     </div>
 
-    <div class="filter-bar" id="filterBar">
-      <button class="filter-btn active" data-filter="all">সব স্লাইড (০–২২)</button>
-      <button class="filter-btn" data-filter="cover">কভার (০)</button>
-      <button class="filter-btn" data-filter="m1">সদস্য ১ (১–৪)</button>
-      <button class="filter-btn" data-filter="m2">সদস্য ২ (৫–৮)</button>
-      <button class="filter-btn" data-filter="m3">সদস্য ৩ (৯–১২)</button>
-      <button class="filter-btn" data-filter="m4">সদস্য ৪ (১৩–১৬)</button>
-      <button class="filter-btn" data-filter="m5">সদস্য ৫ (১৭–২০)</button>
-      <button class="filter-btn" data-filter="fp">ফিউচার প্রজেক্ট (২১–২২)</button>
-    </div>
-
+    <div class="filter-bar" id="filterBar"></div>
     <div id="guideList"></div>
   </main>
 
+  <script src="../js/pres-config.js?v=17"></script>
   <script>
-    const GUIDES = [
+    const cfg = window.getSpiConfig();
+    document.getElementById('guidSubtitle').textContent = `${cfg.institute} · ${cfg.session}`;
+
+    // Scripts organized by topic key so swapping members or reordering topics in /admin syncs automatically!
+    const TOPIC_SCRIPTS = {
+      house: [
+        {
+          isIntro: true, tag: 'Topic Intro (Hardware Photo)',
+          title: 'What is Domestic House Wiring & Distribution Board?',
+          script: 'আসসালামু আলাইকুম। আমার আলোচনার বিষয় হলো ডোমেস্টিক হাউস ওয়্যারিং এবং ইলেকট্রিক্যাল সেফটি। স্ক্রিনে আপনারা একটি আধুনিক ডিস্ট্রিবিউশন বোর্ডের আসল ছবি দেখতে পাচ্ছেন। হাউস ওয়্যারিং হলো এমন একটি নিরাপদ সিস্টেম যার মাধ্যমে ২৩০ ভোল্ট বিদ্যুৎ মেইন মিটার থেকে RCCB ও MCB হয়ে বাসার প্রতিটি লাইট, ফ্যান ও সকেটে পৌঁছায়। এখানে প্রতিটি লোড প্যারালালে থাকে এবং গ্রিন-ইয়েলো আর্থিং মানুষের জীবন রক্ষা করে।',
+          action: 'ছবিতে MCB, RCCB এবং লাল-নীল-সবুজ তার আঙুল দিয়ে দেখিয়ে "Start Detailed Slides ↓" চাপুন।'
+        },
+        {
+          tag: 'Slide 1', title: '3-Month Industrial Attachment Overview & Electrical Safety',
+          script: 'প্রথম স্লাইডে আমাদের ৩ মাসের ইন্ডাস্ট্রিয়াল এটাচমেন্টের লক্ষ্য ও ওয়ার্কশপ সেফটি তুলে ধরা হয়েছে। যেকোনো প্যানেলে কাজ করার আগে মেইন MCB অফ করা, মাল্টিমিটার দিয়ে ০ ভোল্ট চেক করা এবং LOTO (তালা লাগিয়ে রাখা) ফলো করা বাধ্যতামূলক।',
+          action: '৩০ সেকেন্ডে শেষ করে পরের স্লাইডে যান।'
+        },
+        {
+          tag: 'Slide 2', title: 'Single-Phase House Wiring, Color Codes & Cable Sizing',
+          script: '২৩০ ভোল্ট সিঙ্গেল-ফেজ ওয়্যারিং-এ লাল/বাদামী হলো ফেজ, নীল/কালো হলো নিউট্রাল, আর সবুজ-হলুদ হলো আর্থিং। সব লোড প্যারালাল কানেকশনে থাকে—যাতে একটি লাইট নষ্ট হলেও ফ্যান ঠিকমতো চলে। লাইটের জন্য ১.৫ বর্গ মি.মি. এবং পাওয়ার সকেটের জন্য ২.৫–৪.০ বর্গ মি.মি. ক্যাবল ব্যবহার হয়।',
+          action: 'রঙের কোড ও প্যারালাল উদাহরণটি স্পষ্টভাবে বলুন।'
+        },
+        {
+          tag: 'Slide 3', title: 'MCB, RCCB (30mA) & Earthing Protection Systems',
+          script: 'MCB ওভারলোড ও শর্ট-সার্কিট থেকে যন্ত্রপাতিকে বাঁচায়, আর ৩০ মিলি-অ্যাম্পিয়ার RCCB মানুষকে ইলেকট্রিক শক থেকে বাঁচায়। কোনো যন্ত্রে লিকেজ হলে RCCB ৪০ মিলিসেকেন্ডের মধ্যে বিদ্যুৎ কেটে দেয়।',
+          action: 'MCB বনাম RCCB-এর পার্থক্য জোর দিয়ে বলুন।'
+        },
+        {
+          tag: 'Slide 4', title: 'Two-Way Staircase Switching & Live Simulator Demo',
+          script: 'টু-ওয়ে স্টেয়ারকেস সুইচিং-এ দুটি SPDT সুইচ দিয়ে নিচতলা ও দোতলা—দুই জায়গা থেকেই একই লাইট অন-অফ করা যায়। চলুন লাইভ সিমুলেটরে সুইচিং ও RCCB ট্রিপ সরাসরি দেখি।',
+          action: '"Open Live House Wiring Simulator" ক্লিক করে S1/S2 ও RCCB ট্রিপ দেখান -> "← Back to Slide" -> ১ম স্ক্রলে Handoff Alert -> ২য় স্ক্রলে পরের মেম্বার।'
+        }
+      ],
+      motor: [
+        {
+          isIntro: true, tag: 'Topic Intro (Hardware Photo)',
+          title: 'What is 3-Phase Motor Control & Magnetic Contactor?',
+          script: 'আসসালামু আলাইকুম। আমার টপিক ৩-ফেজ ইন্ডাস্ট্রিয়াল মোটর কন্ট্রোলিং। স্ক্রিনে আপনারা আসল ৩-ফেজ ইন্ডাকশন মোটর, ৩টি ম্যাগনেটিক কন্টাক্টর এবং ওভারলোড রিলে (OLR) দেখতে পাচ্ছেন। বড় ৪১৫ ভোল্ট মোটরকে নিরাপদ পুশ বাটন দিয়ে স্টার্ট, স্টপ, রিভার্স ও ওভারলোড প্রোটেকশন দেওয়াই মোটর কন্ট্রোলিং-এর কাজ।',
+          action: 'ছবিতে মোটর, কন্টাক্টর ও OLR দেখিয়ে "Start Detailed Slides ↓" চাপুন।'
+        },
+        {
+          tag: 'Slide 1', title: '3-Phase Induction Motor & 6-Terminal Box (U1–W2)',
+          script: '৩-ফেজ মোটরের জাংশন বক্সে ৬টি টার্মিনাল থাকে—U1-U2, V1-V2, W1-W2। U2-V2-W2 শর্ট করলে Star, আর লম্বালম্বি লিংক দিলে Delta হয়। ম্যাগনেটিক কন্টাক্টরের ২৪V কয়েল এনার্জাইজ করলে বড় ৪১৫V পাওয়ার কন্টাক্ট ক্লোজ হয়।',
+          action: '৬ টার্মিনাল ও কন্টাক্টরের কাজ পরিষ্কার করে বলুন।'
+        },
+        {
+          tag: 'Slide 2', title: 'Direct-On-Line (DOL) Motor Starter & Latching',
+          script: '৫ HP পর্যন্ত মোটরে DOL স্টার্টার ব্যবহার হয়। গ্রিন স্টার্ট বাটন ১ সেকেন্ড চাপলে KM1 কয়েল অন হয় এবং KM1-NO হোল্ডিং কন্টাক্ট মোটরকে ল্যাচ করে চালু রাখে যতক্ষণ না স্টপ বাটন চাপা হয়।',
+          action: 'পরের স্লাইডে যান।'
+        },
+        {
+          tag: 'Slide 3', title: 'Forward / Reverse Starter with Electrical Interlocking',
+          script: 'ক্রেন বা কনভেয়ার সামনে-পেছনে ঘোরাতে যেকোনো দুটি ফেজ (L1 ও L3) অদল-বদল করা হয়। ক্রস-NC ইলেকট্রিক্যাল ইন্টারলকিং থাকার কারণে KM1 ও KM2 কখনো একসাথে অন হয়ে শর্ট-সার্কিট ঘটাতে পারে না।',
+          action: 'ফেজ সোয়াপ ও NC ইন্টারলকিং বলুন।'
+        },
+        {
+          tag: 'Slide 4', title: 'Automatic Star-Delta (Y-Δ) Motor Starter & Live Demo',
+          script: 'বড় মোটর (>৫ HP) সরাসরি চালু করলে ৬–৭ গুণ কারেন্ট নেয়। তাই স্টার-ডেল্টা স্টার্টার প্রথমে ৫ সেকেন্ড STAR মোডে ৩৩% কারেন্টে মোটর চালু করে, তারপর টাইমার অটোমেটিক DELTA-তে শিফট করে ১০০% পাওয়ার দেয়। চলুন লাইভ সিমুলেটরে দেখি।',
+          action: '"Open Live Motor Control Simulator" ক্লিক করে Star-Delta স্টার্ট দিন -> "← Back to Slide" -> পরের মেম্বারকে হ্যান্ডঅফ করুন।'
+        }
+      ],
+      relay: [
+        {
+          isIntro: true, tag: 'Topic Intro (Hardware Photo)',
+          title: 'What is Relay Logic & Automatic Transfer Switch (ATS)?',
+          script: 'আসসালামু আলাইকুম। আমার টপিক ইন্ডাস্ট্রিয়াল রিলে লজিক, ইন্টারলকিং, ATS এবং সেফটি প্যানেল। স্ক্রিনের ছবিতে দেখতে পাচ্ছেন ইন্ডাস্ট্রিয়াল আইস-কিউব রিলে এবং ATS কন্টাক্টর অ্যাসেম্বলি। রিলের মাধ্যমে নিরাপদ ২৪ ভোল্ট সিগন্যাল দিয়ে বড় লোড, প্রায়োরিটি কন্ট্রোল ও অটোমেটিক গ্রিড-জেনারেটর চেঞ্জওভার (ATS) করা হয়।',
+          action: 'ছবিতে রিলে ও ATS দেখিয়ে "Start Detailed Slides ↓" চাপুন।'
+        },
+        {
+          tag: 'Slide 1', title: 'Electromagnetic Relay Construction & Self-Locking',
+          script: 'রিলের কয়েলে পাওয়ার দিলে ম্যাগনেটিক ফিল্ড তৈরি হয়ে COM পিন NC থেকে NO-তে সুইচ করে। সেলফ-লকিং সার্কিটে R1-NO কন্টাক্ট স্টার্ট বাটনের প্যারালালে থাকে যাতে বাটন ছাড়ার পরেও রিলে অন থাকে।',
+          action: 'আইসোলেশন ও লকিং বুঝিয়ে পরের স্লাইডে যান।'
+        },
+        {
+          tag: 'Slide 2', title: 'Multi-Relay Priority Self-Interlocking Logic',
+          script: 'আমাদের ৩-রিলে প্রায়োরিটি লজিকে PB1 চাপলে R1 ও R2 একসাথে চালু হয়। কিন্তু যখনই প্রায়োরিটি PB3 চাপা হয়, তখন R3 অন হয়ে তার NC কন্টাক্ট দিয়ে R1 ও R2-কে সাথে সাথে বন্ধ করে দেয় এবং শুধু R3 চলে।',
+          action: 'PB1 (R1+R2 ON) এবং PB3 (R3 ON, R1+R2 OFF) বলুন।'
+        },
+        {
+          tag: 'Slide 3', title: 'ATS — Automatic Transfer Switch (Grid ↔ Generator)',
+          script: 'হাসপাতাল বা গার্মেন্টসে মেইন গ্রিড চলে গেলে ATS অটোমেটিক জেনারেটর স্টার্ট করে, ৩ সেকেন্ড স্টেবল হওয়ার পর লোড শিফট করে। গ্রিড ফিরলে আবার নিজে থেকেই গ্রিডে চলে আসে—ইলেকট্রিক্যাল ও মেকানিক্যাল ইন্টারলকসহ।',
+          action: 'জিরো-শর্ট ইন্টারলকিং উল্লেখ করুন।'
+        },
+        {
+          tag: 'Slide 4', title: 'E-Stop Safety, 1-PB Toggle & Live Simulator Demo',
+          script: 'মাশরুম E-Stop সবসময় NC-তে থাকে। ফল্ট হলে লাল বাতি ও সাইরেন বাজে; Acknowledge চাপলে সাইরেন বন্ধ হয় কিন্তু লাল বাতি জ্বলে থাকে। এছাড়াও আমাদের লাইভ সিমুলেটরে ১-পুশ বাটন দিয়ে বাল্ব/লোড স্টার্ট-স্টপ ল্যাচিংও আছে—চলুন সরাসরি দেখি!',
+          action: '"Open Live Relay & ATS Simulator" ক্লিক করে ৩-রিলে, ATS এবং Slide 5-এর 1-PB বাল্ব টগল দেখান -> "← Back to Slide" -> হ্যান্ডঅফ।'
+        }
+      ],
+      vfd: [
+        {
+          isIntro: true, tag: 'Topic Intro (Hardware Photo)',
+          title: 'What are Timers, Counters & VFD (Variable Frequency Drive)?',
+          script: 'আসসালামু আলাইকুম। আমার টপিক টাইমার, ডিজিটাল কাউন্টার এবং VFD ড্রাইভ। স্ক্রিনে দেখতে পাচ্ছেন আসল VFD ইনভার্টার, ১৪-পিন অ্যানালগ টাইমার এবং ডিজিটাল কাউন্টার। টাইমার ও কাউন্টার সময় ও সংখ্যা অনুযায়ী মেশিন চালায়, আর VFD ফ্রিকোয়েন্সি (Hz) পরিবর্তন করে ৩-ফেজ মোটরের স্পিড স্মুথলি কন্ট্রোল করে এবং বিদ্যুৎ সাশ্রয় করে।',
+          action: 'ছবিতে VFD, ১৪-পিন টাইমার ও কাউন্টার দেখিয়ে "Start Detailed Slides ↓" চাপুন।'
+        },
+        {
+          tag: 'Slide 1', title: '14-Pin Timer Relay Base (H3Y-4 / 4PDT) & On-Delay',
+          script: '১৪-পিন টাইমারের ১৩ ও ১৪ নম্বর পিন হলো কয়েল, ৯-১০-১১-১২ কমন, ১-৪ NC এবং ৫-৮ NO। কয়েলে পাওয়ার দিলে সেট করা সময় শেষে সব কমন পিন NC থেকে NO-তে সুইচ করে।',
+          action: 'পিন নাম্বারগুলো পরিষ্কার করে বলুন।'
+        },
+        {
+          tag: 'Slide 2', title: 'Single-Line Traffic Light & 8-Pin Digital Counter Wiring',
+          script: '৩টি টাইমার লুপ করে সিঙ্গেল-লাইন ট্রাফিক লাইট (লাল-সবুজ-হলুদ) চলে। আর ৮-পিন ডিজিটাল কাউন্টার ৩-ওয়্যার NPN সেন্সর থেকে পিন ৩-এ পালস গুনে সেট সংখ্যা পূর্ণ হলেই কনভেয়ার বন্ধ করে দেয়।',
+          action: 'পরের স্লাইডে যান।'
+        },
+        {
+          tag: 'Slide 3', title: 'VFD (Variable Frequency Drive) Power Stages',
+          script: 'VFD ৩টি ধাপে কাজ করে: ১. Rectifier (AC থেকে DC), ২. DC Bus ক্যাপাসিটর ফিল্টার, ৩. IGBT Inverter (ভেরিয়েবল ১০–৫০ Hz AC)। V/f রেশিও সমান রাখায় কম স্পিডেও মোটর গরম হয় না।',
+          action: '৩টি ধাপ হাতে ইশারা করে বলুন।'
+        },
+        {
+          tag: 'Slide 4', title: 'VFD Speed Formula, Energy Savings & Live Demo',
+          script: 'মোটরের স্পিড Ns = 120f / P। ফ্রিকোয়েন্সি ৫০ Hz থেকে ৩৫ Hz-এ কমালে ফ্যান বা পাম্পে ৩০–৫০% বিদ্যুৎ সাশ্রয় হয় এবং কোনো স্টার্টিং ঝাঁকুনি থাকে না। চলুন লাইভ VFD সিমুলেটরে স্পিড কমিয়ে-বাড়িয়ে দেখি।',
+          action: '"Open Live VFD Drive Simulator" ক্লিক করে RUN দিন ও Hz স্লাইডার ঘোরান -> "← Back to Slide" -> হ্যান্ডঅফ।'
+        }
+      ],
+      plc: [
+        {
+          isIntro: true, tag: 'Topic Intro (Hardware Photo)',
+          title: 'What is a PLC (Programmable Logic Controller) & HMI?',
+          script: 'আসসালামু আলাইকুম। আমার টপিক সিমেন্স S7-1200 PLC এবং HMI SCADA। স্ক্রিনে আপনারা আসল সিমেন্স S7-1200 PLC এবং টাচস্ক্রিন HMI দেখতে পাচ্ছেন। সহজ কথায়, PLC হলো আধুনিক ফ্যাক্টরির অটোমেটিক ব্রেন—যেখানে সেন্সর হলো চোখ (%I), ল্যাডার লজিক হলো চিন্তা, আর মোটর বা ভালভ হলো হাত (%Q)। একটি ছোট PLC ৫০টিরও বেশি রিলে ও টাইমারের কাজ একা করে দেয়!',
+          action: 'ছবিতে PLC-র গ্রিন LED ও HMI স্ক্রিন দেখিয়ে "Start Detailed Slides ↓" চাপুন।'
+        },
+        {
+          tag: 'Slide 1', title: 'PLC Introduction: How a Siemens S7-1200 PLC Works',
+          script: 'PLC প্রতি ২ মিলিসেকেন্ডে ৩টি কাজ করে—Input Scan (%I পড়া), Program Execution (Ladder সলভ করা) এবং Output Update (%Q অন-অফ করা)। কোনো তার না বদলেই শুধু TIA Portal সফটওয়্যারে প্রোগ্রাম বদলে পুরো মেশিনের কাজ চেঞ্জ করা যায়।',
+          action: '৩-স্টেপ স্ক্যান সাইকেল সহজভাবে বলুন।'
+        },
+        {
+          tag: 'Slide 2', title: 'S7-1200 Conveyor Box Counter PLC & HMI SCADA',
+          script: 'আমাদের প্রথম PLC প্রজেক্ট হলো কনভেয়ার বক্স কাউন্টার। বক্স ফটো-সেন্সর (%I0.2) পার হলে CTU কাউন্টার গোনে; ৫টি পূর্ণ হলেই BATCH_FULL অন হয়ে বেল্ট থামিয়ে দেয় এবং ১ হার্জ অ্যালার্ম বাতি ব্লিঙ্ক করে।',
+          action: 'পরের স্লাইডে যান।'
+        },
+        {
+          tag: 'Slide 3', title: 'PLC Traffic Light & Automated Water Tank Control',
+          script: 'ওয়াটার ট্যাংক PLC-তে হিস্টেরেসিস লজিক আছে—পানি ২০%-এ নামলে পাম্প অটোমেটিক অন হয় এবং ৮৫% হলেই বন্ধ হয়, যাতে পানি উপচে না পড়ে। চলুন লাইভ S7-1200 PLC ও HMI সিমুলেটর দেখি!',
+          action: '"Open Live S7-1200 PLC & HMI Simulator" ক্লিক করে Conveyor ও Water Tank লাইভ দেখান -> "← Back to Slide" -> Slide 4-এ যান।'
+        },
+        {
+          tag: 'Slide 4', title: 'HMI SCADA Integration & Attachment Key Takeaways',
+          script: 'এই ৩ মাসে আমরা হাউস ওয়্যারিং থেকে সিমেন্স S7-1200 PLC ও HMI পর্যন্ত সম্পূর্ণ ইন্ডাস্ট্রিয়াল অটোমেশন শিখেছি। এখন এই সব প্রযুক্তি মিলিয়ে আমাদের ভবিষ্যতের ইউনিক প্রজেক্ট আপনাদের সামনে তুলে ধরছি।',
+          action: '১ম স্ক্রলে Future Project Alert আসবে -> ২য় স্ক্রলে Slide 21-এ যান।'
+        }
+      ]
+    };
+
+    function getMember(id) {
+      return cfg.members.find(m => m.id === id) || cfg.members[0];
+    }
+
+    // Build dynamic guide list following exact /admin order & member assignments!
+    const ALL_GUIDES = [
       {
-        group: 'cover', slide: 'Slide 00', member: 'শুরু (টিম লিডার)',
-        title: 'Cover Page — Sherpur Polytechnic Institute & 5 Group Members',
-        script: 'আসসালামু আলাইকুম। সম্মানিত শিক্ষকবৃন্দ এবং উপস্থিত সবাইকে আমাদের গ্রুপ প্রেজেন্টেশনে স্বাগতম। আমরা শেরপুর পলিটেকনিক ইনস্টিটিউটের শিক্ষার্থী। গত ৩ মাস ইন্ডাস্ট্রিয়াল এটাচমেন্টে আমরা হাউস ওয়্যারিং থেকে শুরু করে মোটর কন্ট্রোলিং, রিলে লজিক, টাইমার, কাউন্টার, VFD এবং সিমেন্স S7-1200 PLC ও HMI নিয়ে হাতে-কলমে কাজ শিখেছি। আমাদের ৫ জনের গ্রুপের প্রত্যেকে ৪টি করে মোট ২০টি স্লাইড এবং শেষে আমাদের ভবিষ্যতের একটি ইউনিক প্রজেক্ট লাইভ সিমুলেশনসহ আপনাদের সামনে তুলে ধরব। শুরুতেই আমি আমার অংশ দিয়ে শুরু করছি।',
-        action: 'সবাইকে ৫ জন মেম্বারের কার্ড দেখান, তারপর "Start Slide 1" বাটনে ক্লিক করুন বা নিচে স্ক্রল করুন।'
-      },
-      // MEMBER 1 (1-4)
-      {
-        group: 'm1', slide: 'Slide 01', member: 'সদস্য ১ · হাউস ওয়্যারিং ও সেফটি',
-        title: '3-Month Industrial Attachment Overview & Electrical Safety',
-        script: 'প্রথম স্লাইডে আমাদের ৩ মাসের ইন্ডাস্ট্রিয়াল এটাচমেন্টের মূল লক্ষ্য এবং ইলেকট্রিক্যাল ওয়ার্কশপ সেফটি তুলে ধরা হয়েছে। যেকোনো প্যানেলে কাজ করার আগে আমাদের প্রথম নিয়ম হলো মেইন MCB বা MCCB অফ করা, মাল্টিমিটার দিয়ে ০ ভোল্ট নিশ্চিত করা এবং লকআউট-ট্যাগআউট (LOTO) ফলো করা। যেমন—একটি ফ্যাক্টরি মোটর রিপেয়ার করার সময় মেইন ব্রেকারে তালা লাগিয়ে রাখা হয় যাতে ভুল করে কেউ পাওয়ার অন না করে দেয়।',
-        action: 'পয়েন্টগুলো ৩০–৪০ সেকেন্ডে শেষ করে নিচে স্ক্রল করুন।'
-      },
-      {
-        group: 'm1', slide: 'Slide 02', member: 'সদস্য ১ · হাউস ওয়্যারিং ও সেফটি',
-        title: 'Single-Phase House Wiring, Color Codes & Cable Sizing',
-        script: 'আমাদের বাসাবাড়ির ২৩০ ভোল্ট সিঙ্গেল-ফেজ ওয়্যারিং-এ তিনটি স্ট্যান্ডার্ড রঙের তার ব্যবহার হয়: লাল বা বাদামী হলো ফেজ (Live), নীল বা কালো হলো নিউট্রাল, এবং সবুজ-হলুদ হলো আর্থিং। বাসার সব লাইট ও ফ্যান প্যারালাল কানেকশনে থাকে—যাতে একটি লাইট নষ্ট হলেও বাকি ফ্যান বা লাইট পুরো ২৩০ ভোল্ট পেয়ে ঠিকমতো চলতে থাকে। সাধারণত লাইটের জন্য ১.৫ বর্গ মি.মি. এবং পাওয়ার সকেট বা এসির জন্য ২.৫ থেকে ৪.০ বর্গ মি.মি. কপার ক্যাবল ব্যবহার করা হয়।',
-        action: 'রঙের কোড এবং প্যারালাল উদাহরণটি পরিষ্কার করে বলুন।'
-      },
-      {
-        group: 'm1', slide: 'Slide 03', member: 'সদস্য ১ · হাউস ওয়্যারিং ও সেফটি',
-        title: 'MCB, RCCB (30mA) & Earthing Protection Systems',
-        script: 'নিরাপদ ডিস্ট্রিবিউশন বোর্ডে দুটি প্রধান প্রোটেকশন ডিভাইস থাকে: MCB এবং RCCB। MCB ওভারলোড এবং শর্ট-সার্কিট থেকে তার ও যন্ত্রপাতিকে বাঁচায়, আর RCCB মানুষের জীবন বাঁচায়। যেমন—একটি ভেজা ওয়াশিং মেশিনের বডিতে যদি ৩০ মিলি-অ্যাম্পিয়ার কারেন্ট লিক হয় এবং কেউ তা স্পর্শ করে, তবে RCCB ফেজ ও নিউট্রালের কারেন্টের পার্থক্য ধরে ফেলে এবং ৪০ মিলিসেকেন্ডের মধ্যে বিদ্যুৎ বিচ্ছিন্ন করে দেয়।',
-        action: 'MCB (যন্ত্র বাঁচায়) বনাম RCCB (মানুষ বাঁচায়)—এই পার্থক্যটা জোর দিয়ে বলুন।'
-      },
-      {
-        group: 'm1', slide: 'Slide 04', member: 'সদস্য ১ · হাউস ওয়্যারিং ও সেফটি',
-        title: 'Two-Way Staircase Switching & Live Simulator Demo',
-        script: 'এখানে টু-ওয়ে স্টেয়ারকেস সুইচিং দেখানো হয়েছে, যেখানে দুটি SPDT সুইচ দিয়ে নিচতলা ও দোতলা—দুই জায়গা থেকেই একই সিঁড়ির লাইট অন-অফ করা যায়। চলুন এটি আমরা আমাদের লাইভ সিমুলেটরে সরাসরি দেখি। (সিমুলেটর ওপেন করে S1/S2 চাপুন, তারপর RCCB লিকেজ ফল্ট ট্রিপ করে দেখান)। ধন্যবাদ সবাইকে, এখন আমাদের ২য় সদস্য মোটর কন্ট্রোলিং নিয়ে আলোচনা করবে।',
-        action: '"Open Live House Wiring Simulator" ক্লিক করে ২-ওয়ে সুইচ ও RCCB ট্রিপ দেখান -> উপরে "← Back to Slide 4" ক্লিক করুন -> ১ম স্ক্রলে Handoff Alert আসবে -> ২য় স্ক্রলে সদস্য ২ শুরু করবে।'
-      },
-      // MEMBER 2 (5-8)
-      {
-        group: 'm2', slide: 'Slide 05', member: 'সদস্য ২ · মোটর কন্ট্রোলিং',
-        title: '3-Phase Induction Motor & 6-Terminal Box (U1–W2)',
-        script: 'আসসালামু আলাইকুম। আমি ৩-ফেজ ইন্ডাকশন মোটর এবং মোটর কন্ট্রোলিং নিয়ে বলব। প্রতিটি ৩-ফেজ মোটরের জাংশন বক্সে ৩টি ওয়াইন্ডিং-এর ৬টি টার্মিনাল থাকে—U1-U2, V1-V2 এবং W1-W2। U2-V2-W2 একসাথে শর্ট করলে Star কানেকশন হয়, আর লম্বালম্বি লিংক দিলে Delta কানেকশন হয়। আর এই বড় ৪১৫ ভোল্টের মোটরকে নিরাপদে চালু করার জন্য আমরা ম্যাগনেটিক কন্টাক্টর এবং ওভারলোড রিলে (OLR) ব্যবহার করি।',
-        action: '৬টি টার্মিনালের নাম (U1-W2) ও কন্টাক্টরের কাজ সহজভাবে বলুন।'
-      },
-      {
-        group: 'm2', slide: 'Slide 06', member: 'সদস্য ২ · মোটর কন্ট্রোলিং',
-        title: 'Direct-On-Line (DOL) Motor Starter & Latching',
-        script: '৫ হর্সপাওয়ার পর্যন্ত ছোট মোটরের জন্য DOL বা ডাইরেক্ট-অন-লাইন স্টার্টার ব্যবহার হয়। এখানে আমরা গ্রিন স্টার্ট পুশ বাটন ১ সেকেন্ড চাপলে KM1 কয়েল পাওয়ার পায় এবং সাথে থাকা KM1-NO হোল্ডিং কন্টাক্ট সার্কিটটিকে ল্যাচ করে ধরে রাখে। ফলে হাত ছেড়ে দিলেও মোটর চলতেই থাকে, যতক্ষণ না লাল স্টপ বাটন চাপা হয় বা ওভারলোড ট্রিপ করে। যেমন—ওয়ার্কশপের ২ HP পানির পাম্প।',
-        action: 'চাইলে এখনই বা স্লাইড ৮-এর পর একসাথে Motor Simulator দেখাতে পারেন।'
-      },
-      {
-        group: 'm2', slide: 'Slide 07', member: 'সদস্য ২ · মোটর কন্ট্রোলিং',
-        title: 'Forward / Reverse Starter with Electrical Interlocking',
-        script: 'ক্রেন, হোইস্ট বা কনভেয়ার বেল্টকে সামনে-পেছনে ঘোরানোর জন্য Forward/Reverse স্টার্টার ব্যবহার করা হয়। ৩-ফেজ লাইনের যেকোনো দুটি ফেজ (যেমন L1 আর L3) অদল-বদল করলেই মোটর উল্টো দিকে ঘোরে। এখানে সবচেয়ে গুরুত্বপূর্ণ হলো ইলেকট্রিক্যাল ইন্টারলকিং—KM1-এর কয়েলের সাথে KM2-এর NC এবং KM2-এর সাথে KM1-এর NC দেওয়া থাকে, যাতে কোনোভাবেই দুটি কন্টাক্টর একসাথে অন হয়ে ৪১৫ ভোল্ট শর্ট-সার্কিট না ঘটায়।',
-        action: 'L1 ↔ L3 ফেজ সোয়াপ এবং ক্রস-NC ইন্টারলকিং কথাটা স্পষ্ট করে বলুন।'
-      },
-      {
-        group: 'm2', slide: 'Slide 08', member: 'সদস্য ২ · মোটর কন্ট্রোলিং',
-        title: 'Automatic Star-Delta (Y-Δ) Motor Starter & Live Demo',
-        script: '৫ হর্সপাওয়ারের বড় মোটর সরাসরি চালু করলে ৬–৭ গুণ স্টার্টিং কারেন্ট নেয়। তাই আমরা অটোমেটিক স্টার-ডেল্টা স্টার্টার ব্যবহার করি। ঠিক গাড়ির ১ম গিয়ার থেকে টপ গিয়ারে যাওয়ার মতো—প্রথমে KM1 ও KM2 মিলে মোটরকে STAR মোডে মাত্র ৩৩% কারেন্টে স্মুথলি চালু করে। ৫ সেকেন্ড পর টাইমার T1 অটোমেটিক KM2 অফ করে KM3 (DELTA) অন করে দেয়, তখন মোটর ১০০% পূর্ণ শক্তিতে চলে। চলুন লাইভ সিমুলেটরে পাওয়ার সার্কিট ও ৬-টার্মিনাল কানেকশন দেখি।',
-        action: '"Open Live Motor Control Simulator" ক্লিক করে Star-Delta স্টার্ট দিন (STAR -> DELTA হওয়া দেখান) -> "← Back to Slide 8" -> স্ক্রল করে সদস্য ৩-কে হ্যান্ডঅফ করুন।'
-      },
-      // MEMBER 3 (9-12)
-      {
-        group: 'm3', slide: 'Slide 09', member: 'সদস্য ৩ · রিলে লজিক ও ATS',
-        title: 'Electromagnetic Relay Construction & Self-Locking',
-        script: 'আসসালামু আলাইকুম। আমার আলোচনার বিষয় হলো ইন্ডাস্ট্রিয়াল রিলে লজিক, ইন্টারলকিং এবং ATS প্যানেল। রিলে হলো এমন একটি ইলেকট্রোম্যাগনেটিক সুইচ যার মাধ্যমে নিরাপদ ২৪ ভোল্ট ডিসি সিগন্যাল দিয়ে ২৩০ বা ৪১৫ ভোল্টের লোড কন্ট্রোল করা যায়। সেলফ-লকিং সার্কিটে স্টার্ট বাটনের প্যারালালে রিলের একটি NO কন্টাক্ট বসিয়ে দেওয়া হয়, যাতে একবার চাপলেই রিলে নিজেকে ধরে রাখতে পারে।',
-        action: '২৪ ভোল্ট কন্ট্রোল ও ২৩০ ভোল্ট লোড আইসোলেশনের গুরুত্ব বলুন।'
-      },
-      {
-        group: 'm3', slide: 'Slide 10', member: 'সদস্য ৩ · রিলে লজিক ও ATS',
-        title: 'Multi-Relay Priority Self-Interlocking Logic',
-        script: 'এটি আমাদের প্র্যাকটিক্যাল ৩-রিলে প্রায়োরিটি ইন্টারলকিং লজিক। এখানে PB1 চাপলে রিলে R1 ল্যাচ হয় এবং সাথে সাথে R2-কেও অন করে দেয়—অর্থাৎ R1 ও R2 একসাথে চলে। কিন্তু যখনই প্রায়োরিটি বাটন PB3 চাপা হয়, তখন R3 অন হয়ে তার NC কন্টাক্টের মাধ্যমে R1 ও R2-কে সাথে সাথে বন্ধ করে দেয় এবং শুধুমাত্র R3 চালু থাকে। ফ্যাক্টরিতে জরুরি ক্লিনিং বা প্রায়োরিটি লোড শেডিং-এ এই লজিক ব্যবহৃত হয়।',
-        action: 'PB1 -> R1+R2 ON, এবং PB3 -> R3 ON (R1+R2 OFF) সিকোয়েন্সটি বলুন।'
-      },
-      {
-        group: 'm3', slide: 'Slide 11', member: 'সদস্য ৩ · রিলে লজিক ও ATS',
-        title: 'ATS — Automatic Transfer Switch (Grid ↔ Generator)',
-        script: 'হাসপাতাল, গার্মেন্টস বা ডেটা সেন্টারে এক মিনিটের জন্যও বিদ্যুৎ বন্ধ রাখা যায় না। তাই সেখানে ATS বা অটোমেটিক ট্রান্সফার সুইচ ব্যবহার করা হয়। মেইন গ্রিডের বিদ্যুৎ চলে গেলে ATS অটোমেটিক জেনারেটর স্টার্ট করে, ৩ সেকেন্ড স্টেবল হওয়ার জন্য অপেক্ষা করে এবং তারপর জেনারেটর কন্টাক্টর অন করে লোড চালু করে। গ্রিড ফিরে এলে আবার নিজে থেকেই গ্রিডে শিফট করে—কোনো অপারেটর ছাড়াই।',
-        action: 'ইলেকট্রিক্যাল ও মেকানিক্যাল ইন্টারলক যাতে গ্রিড-জেনারেটর সংঘর্ষ না হয় তা উল্লেখ করুন।'
-      },
-      {
-        group: 'm3', slide: 'Slide 12', member: 'সদস্য ৩ · রিলে লজিক ও ATS',
-        title: 'Emergency Stop (E-Stop) & Fault Alarm Acknowledge + Demo',
-        script: 'ইন্ডাস্ট্রিয়াল সেফটির জন্য মাশরুম E-Stop সবসময় NC কন্টাক্টে লাগানো হয়, যাতে তার ছিঁড়ে গেলেও মেশিন সেফলি বন্ধ হয়ে যায়। কোনো ফল্ট বা E-Stop চাপলে মেশিন বন্ধ হয়ে লাল বাতি জ্বলে এবং সাইরেন বাজে। অপারেটর Acknowledge বাটন চাপলে বিরক্তিকর সাইরেন বন্ধ হয়, কিন্তু ফল্ট সমাধান না হওয়া পর্যন্ত লাল বাতি জ্বলেই থাকে। চলুন লাইভ সিমুলেটরে রিলে ও ATS দেখে নিই।',
-        action: '"Open Live Relay & ATS Simulator" ক্লিক করে ৩-রিলে প্রায়োরিটি বা ATS গ্রিড ফেল দেখান -> "← Back to Slide 12" -> স্ক্রল করে সদস্য ৪-কে হ্যান্ডঅফ করুন।'
-      },
-      // MEMBER 4 (13-16)
-      {
-        group: 'm4', slide: 'Slide 13', member: 'সদস্য ৪ · টাইমার, কাউন্টার ও VFD',
-        title: '14-Pin Timer Relay Base (H3Y-4 / 4PDT) & On-Delay',
-        script: 'আসসালামু আলাইকুম। আমি টাইমার, ডিজিটাল কাউন্টার এবং VFD স্পিড কন্ট্রোল নিয়ে কথা বলব। ইন্ডাস্ট্রিতে সবচেয়ে জনপ্রিয় হলো ১৪-পিন On-Delay টাইমার। এর ১৩ ও ১৪ নম্বর পিন হলো কয়েল পাওয়ার, ৯-১০-১১-১২ হলো ৪টি কমন পিন, ১-২-৩-৪ হলো NC এবং ৫-৬-৭-৮ হলো NO। কয়েলে পাওয়ার দিলে সেট করা সময় (যেমন ৫ সেকেন্ড) গণনা শেষে সব কমন পিন NC থেকে NO-তে সুইচ করে।',
-        action: '১৪-পিনের নাম্বারগুলো (১৩-১৪ কয়েল, ৯-১২ কমন) স্পষ্ট করে বলুন।'
-      },
-      {
-        group: 'm4', slide: 'Slide 14', member: 'সদস্য ৪ · টাইমার, কাউন্টার ও VFD',
-        title: 'Single-Line Traffic Light & 8-Pin Digital Counter Wiring',
-        script: '৩টি টাইমার একের পর এক লুপ করে আমরা সিঙ্গেল-লাইন ট্রাফিক লাইট তৈরি করেছি—লাল ৫ সেকেন্ড, সবুজ ৫ সেকেন্ড, হলুদ ২ সেকেন্ড এবং নাইট ব্লিংক মোড। অন্যদিকে প্রোডাকশন লাইনে বোতল বা কার্টুন গুনতে ৮-পিন ডিজিটাল কাউন্টার ও ৩-ওয়্যার NPN সেন্সর ব্যবহার হয়। সেন্সরের সামনে দিয়ে প্রতিটি প্রোডাক্ট গেলে পিন ৩-এ পালস যায় এবং সেট সংখ্যা পূর্ণ হলেই আউটপুট রিলে কনভেয়ার থামিয়ে দেয়।',
-        action: 'চাইলে এখান থেকে Timer বা Counter সিমুলেটর ৩০ সেকেন্ড দেখিয়ে ব্যাক করতে পারেন।'
-      },
-      {
-        group: 'm4', slide: 'Slide 15', member: 'সদস্য ৪ · টাইমার, কাউন্টার ও VFD',
-        title: 'VFD (Variable Frequency Drive) Power Stages',
-        script: 'এখন আসছি আধুনিক মোটর কন্ট্রোলের প্রাণ VFD বা ভেরিয়েবল ফ্রিকোয়েন্সি ড্রাইভে। এটি ৩টি ধাপে কাজ করে: প্রথমে Rectifier ৪১৫ ভোল্ট AC-কে DC করে, তারপর DC Bus ক্যাপাসিটর সেটাকে স্মুথ করে, এবং শেষে IGBT Inverter আমাদের প্রয়োজনমতো ১০ থেকে ৫০ হার্জ ভেরিয়েবল AC তৈরি করে। এখানে ভোল্টেজ ও ফ্রিকোয়েন্সির অনুপাত (V/f) সবসময় সমান রাখা হয় যাতে কম স্পিডেও মোটর গরম না হয়।',
-        action: 'Rectifier -> DC Bus -> IGBT Inverter এই ৩ ধাপ হাতে ইশারা করে বলুন।'
-      },
-      {
-        group: 'm4', slide: 'Slide 16', member: 'সদস্য ৪ · টাইমার, কাউন্টার ও VFD',
-        title: 'VFD Speed Formula, Energy Savings & Live Demo',
-        script: 'মোটরের স্পিডের সূত্র হলো Ns = 120f / P। অর্থাৎ ফ্রিকোয়েন্সি পরিবর্তন করে আমরা যেকোনো স্পিডে মোটর চালাতে পারি। যেমন—টেক্সটাইল মিলে ৫০ হার্জের ফ্যান ৩৫ হার্জে চালালে প্রায় ৪০% বিদ্যুৎ বিল সাশ্রয় হয় এবং সফট-স্টার্টের কারণে মোটরে কোনো ঝাঁকুনি লাগে না। চলুন আমাদের লাইভ VFD সিমুলেটরে ফ্রিকোয়েন্সি বাড়িয়ে-কমিয়ে দেখি।',
-        action: '"Open Live VFD Drive Simulator" ক্লিক করে RUN দিন, স্লাইডার দিয়ে Hz কমান-বাড়ান -> "← Back to Slide 16" -> স্ক্রল করে সদস্য ৫-কে হ্যান্ডঅফ করুন।'
-      },
-      // MEMBER 5 (17-20)
-      {
-        group: 'm5', slide: 'Slide 17', member: 'সদস্য ৫ · সিমেন্স S7-1200 PLC ও HMI',
-        title: 'PLC Introduction: How a Siemens S7-1200 PLC Works',
-        script: 'আসসালামু আলাইকুম। এতক্ষণ আমরা দেখলাম হার্ডওয়্যার রিলে ও টাইমার দিয়ে কীভাবে কন্ট্রোল করা হয়। এখন প্রশ্ন হলো—PLC কী এবং এটি কীভাবে কাজ করে? সহজ কথায়, PLC হলো একটি ফ্যাক্টরির সুপার-ফাস্ট অটোমেটিক ব্রেন। সেন্সর হলো এর চোখ (%I), ল্যাডার লজিক প্রোগ্রাম হলো এর চিন্তা, আর মোটর বা ভালভ হলো এর হাত (%Q)। এটি প্রতি ২ মিলিসেকেন্ডে ৩টি কাজ করে—ইনপুট পড়া, প্রোগ্রাম সলভ করা এবং আউটপুট আপডেট করা। একটি ছোট S7-1200 PLC ৫০টিরও বেশি রিলে ও টাইমারের কাজ একা করে দেয়, কোনো তার না বদলেই!',
-        action: 'PLC-এর চোখ (%I), ব্রেন (Ladder), হাত (%Q)—এই সহজ উদাহরণটি সুন্দর করে বলুন।'
-      },
-      {
-        group: 'm5', slide: 'Slide 18', member: 'সদস্য ৫ · সিমেন্স S7-1200 PLC ও HMI',
-        title: 'S7-1200 Conveyor Box Counter PLC & HMI SCADA',
-        script: 'আমাদের প্রথম PLC ও HMI প্রজেক্ট হলো অটোমেটেড কনভেয়ার বক্স কাউন্টার। এখানে ৪টি নেটওয়ার্কের ল্যাডার প্রোগ্রাম রয়েছে। বেল্ট চালু হলে বক্সগুলো ফটো-সেন্সর (%I0.2)-এর সামনে দিয়ে যায় এবং CTU কাউন্টার প্রতিটি বক্স গোনে। ঠিক ৫টি বক্স পূর্ণ হলেই BATCH_FULL বিট অন হয়ে বেল্ট অটোমেটিক থামিয়ে দেয় এবং ১ হার্জ অ্যালার্ম বাতি ব্লিঙ্ক করতে থাকে।',
-        action: 'স্লাইড ১৯-এর পর একসাথে PLC+HMI সিমুলেটরে কনভেয়ার ও ট্যাংক লাইভ দেখাবেন।'
-      },
-      {
-        group: 'm5', slide: 'Slide 19', member: 'সদস্য ৫ · সিমেন্স S7-1200 PLC ও HMI',
-        title: 'PLC Traffic Light & Automated Water Tank Control',
-        script: 'আমাদের পরের দুটি PLC প্রজেক্ট হলো সিঙ্গেল-লাইন ট্রাফিক লাইট এবং অটোমেটেড ওয়াটার ট্যাংক লেভেল কন্ট্রোল। ওয়াটার ট্যাংকে হিস্টেরেসিস লজিক ব্যবহার করা হয়েছে—পানি ২০%-এর নিচে নামলে লো-সেন্সর পাম্প চালু করে এবং ৮৫% পূর্ণ হলেই হাই-সেন্সর পাম্প বন্ধ করে দেয়। এতে পানির অপচয়ও হয় না, আবার পাম্প বারবার অন-অফ হয়ে নষ্টও হয় না। চলুন লাইভ S7-1200 PLC ও HMI সিমুলেটরটি দেখি।',
-        action: '"Open Live S7-1200 PLC & HMI Simulator" ক্লিক করে Conveyor START ও Tank Level দেখান -> "← Back to Slide 19" -> Slide 20-এ যান।'
-      },
-      {
-        group: 'm5', slide: 'Slide 20', member: 'সদস্য ৫ · সমাপনী ও হ্যান্ডঅফ',
-        title: 'HMI SCADA Integration & Attachment Key Takeaways',
-        script: 'সবশেষে বলা যায়, এই ৩ মাসের ইন্ডাস্ট্রিয়াল এটাচমেন্টে আমরা হাউস ওয়্যারিং, ৩-ফেজ মোটর স্টার্টার, রিলে ও ATS, টাইমার-কাউন্টার, VFD এবং সিমেন্স S7-1200 PLC ও HMI-এর পূর্ণাঙ্গ প্র্যাকটিক্যাল দক্ষতা অর্জন করেছি। আর এই সবগুলো প্রযুক্তিকে একসাথে কাজে লাগিয়ে আমরা ভবিষ্যতে একটি ইউনিক প্রজেক্ট তৈরি করতে চাই—যা এখন আমরা স্লাইড ২১ ও ২২-এ আপনাদের সামনে তুলে ধরব।',
-        action: '১ম স্ক্রল করলে "Future Unique Project" Alert আসবে -> ২য় স্ক্রলে স্লাইড ২১ ওপেন করুন।'
-      },
-      // FUTURE PROJECT (21-22)
-      {
-        group: 'fp', slide: 'Slide 21', member: 'টিম ইনোভেশন · ফিউচার প্রজেক্ট',
-        title: 'Future Unique Project Plan & System Flowchart',
-        script: 'আমাদের ভবিষ্যতের ইউনিক প্রজেক্টের নাম হলো "Smart Solar-Grid Hybrid ATS + IoT PLC & VFD Energy Automation"। বাংলাদেশের ফ্যাক্টরিগুলোতে বিদ্যুৎ বিল ও লোডশেডিং বড় সমস্যা। আমাদের সিস্টেমে ৩টি পাওয়ার সোর্স থাকবে—প্রথম অগ্রাধিকার ফ্রি সোলার এনার্জি, সোলার কম হলে অটোমেটিক ইউটিলিটি গ্রিড, আর গ্রিড না থাকলে জিরো-ডাউনটাইম ATS দিয়ে জেনারেটর। পুরো সিস্টেমটি PLC ও VFD দিয়ে কন্ট্রোল হবে এবং ম্যানেজার মোবাইলে IoT ক্লাউডে লাইভ ডেটা দেখতে পাবেন।',
-        action: 'স্ক্রিনের ফ্লোচার্টটি (Solar -> Grid -> Generator -> PLC/VFD -> IoT) আঙুল দিয়ে দেখিয়ে পরের স্লাইডে যান।'
-      },
-      {
-        group: 'fp', slide: 'Slide 22', member: 'টিম ইনোভেশন · লাইভ প্রজেক্ট সিমুলেশন',
-        title: 'Live Real-Time Project Simulation & Q&A',
-        script: 'এটি আমাদের ফিউচার প্রজেক্টের লাইভ রিয়েল-টাইম SCADA সিমুলেশন। দেখুন—এখন সূর্যের আলো ৮৫% থাকায় পুরো ফ্যাক্টরি ফ্রি সোলারে চলছে। (সূর্যের স্লাইডার ১০%-এ নামিয়ে দিন)—দেখুন সোলার কমে যাওয়ায় সিস্টেম সাথে সাথে ইউটিলিটি গ্রিডে শিফট করেছে! এবার যদি গ্রিড ফেইল করি (Grid Outage বাটনে চাপুন)—অটোমেটিক জেনারেটর চালু হয়ে ফ্যাক্টরি সচল রেখেছে! আর আমাদের লক্ষ্য হলো এই প্রজেক্ট বাস্তবায়ন করে ফ্যাক্টরির ৩৫–৪৫% বিদ্যুৎ সাশ্রয় করা। ধন্যবাদ সম্মানিত শিক্ষকবৃন্দ, আপনাদের কোনো প্রশ্ন থাকলে আমরা উত্তর দিতে প্রস্তুত।',
-        action: 'স্লাইডার দিয়ে Sunlight কমান, Grid Blackout টগল করুন, VFD কমান্ড দেখান -> হাসিমুখে ধন্যবাদ দিয়ে শেষ করুন!'
+        group: 'cover', isIntro: true, tag: 'Slide 00', memberLabel: 'টিম কভার (শুরু)',
+        title: `Cover Page — ${cfg.institute} & 5 Group Members`,
+        script: `আসসালামু আলাইকুম। সম্মানিত শিক্ষকবৃন্দ এবং উপস্থিত সবাইকে আমাদের গ্রুপ প্রেজেন্টেশনে স্বাগতম। আমরা ${cfg.institute}-এর শিক্ষার্থী। গত ৩ মাস ইন্ডাস্ট্রিয়াল এটাচমেন্টে আমরা হাউস ওয়্যারিং, মোটর কন্ট্রোলিং, রিলে লজিক, টাইমার-কাউন্টার, VFD এবং সিমেন্স S7-1200 PLC ও HMI শিখেছি। এখন আমরা ৫ জন একে একে আমাদের টপিক এবং শেষে আমাদের ভবিষ্যতের ইউনিক প্রজেক্ট লাইভ সিমুলেশনসহ উপস্থাপন করব।`,
+        action: 'সবাইকে ৫ জন মেম্বার দেখিয়ে "Start Presentation ↓" ক্লিক করুন।'
       }
     ];
 
-    const listEl = document.getElementById('guideList');
     const filterBar = document.getElementById('filterBar');
+    let filterBtnsHtml = `
+      <button class="filter-btn active" data-filter="all">সব স্লাইড</button>
+      <button class="filter-btn" data-filter="cover">কভার</button>
+    `;
+
+    cfg.topics.forEach((t, idx) => {
+      const m = getMember(t.memberId);
+      const grpKey = `slot_${idx}`;
+      const shortFirst = m.name.split(' ').slice(-1)[0];
+      filterBtnsHtml += `<button class="filter-btn" data-filter="${grpKey}">${idx + 1}. ${shortFirst}</button>`;
+
+      const scripts = TOPIC_SCRIPTS[t.key] || [];
+      scripts.forEach((sc, i) => {
+        ALL_GUIDES.push({
+          group: grpKey,
+          isIntro: !!sc.isIntro,
+          tag: sc.isIntro ? `Slot ${idx + 1} · Topic Intro` : `Slot ${idx + 1} · ${sc.tag}`,
+          memberLabel: `${m.name} (${m.roll})`,
+          title: sc.title,
+          script: sc.script,
+          action: sc.action
+        });
+      });
+    });
+
+    filterBtnsHtml += `<button class="filter-btn" data-filter="fp">ফিউচার প্রজেক্ট</button>`;
+    filterBar.innerHTML = filterBtnsHtml;
+
+    ALL_GUIDES.push(
+      {
+        group: 'fp', isIntro: true, tag: 'Future Project · Plan', memberLabel: 'টিম ইনোভেশন',
+        title: 'Smart Solar-Grid Hybrid ATS + IoT PLC & VFD Energy Automation',
+        script: 'আমাদের ভবিষ্যতের ইউনিক প্রজেক্ট হলো "Smart Solar-Grid Hybrid ATS + IoT PLC & VFD Energy Automation"। এখানে প্রথমে ফ্রি সোলার এনার্জি চলবে, সোলার কম হলে অটোমেটিক ইউটিলিটি গ্রিড, আর গ্রিড না থাকলে জিরো-ডাউনটাইম ATS দিয়ে জেনারেটর চলবে। PLC ও VFD মিলে ৩৫–৪৫% বিদ্যুৎ সাশ্রয় করবে এবং IoT দিয়ে মোবাইলে লাইভ মনিটরিং করা যাবে।',
+        action: 'ফ্লোচার্টটি (Solar -> Grid -> Generator -> PLC/VFD) দেখিয়ে পরের স্লাইডে যান।'
+      },
+      {
+        group: 'fp', isIntro: false, tag: 'Future Project · Live Sim', memberLabel: 'টিম ইনোভেশন',
+        title: 'Live Real-Time Project SCADA Simulation & Q&A',
+        script: 'এটি আমাদের ফিউচার প্রজেক্টের লাইভ SCADA সিমুলেশন। এখন সোলার অন থাকায় পুরো ফ্যাক্টরি ফ্রি সোলারে চলছে। (Solar বাটন অফ করুন)—সাথে সাথে গ্রিডে শিফট হয়েছে! এবার (Grid Blackout চাপুন)—অটোমেটিক জেনারেটর লোড নিয়ে নিয়েছে! আর Eco VFD অন থাকলে বিদ্যুৎ বিল ৪০% পর্যন্ত কমে যায়। ধন্যবাদ সম্মানিত শিক্ষকবৃন্দ, আপনাদের যেকোনো প্রশ্নের উত্তর দিতে আমরা প্রস্তুত।',
+        action: 'Solar OFF -> Grid Blackout -> VFD Slider ঘুরিয়ে লাইভ দেখিয়ে হাসিমুখে শেষ করুন!'
+      }
+    );
+
+    const listEl = document.getElementById('guideList');
+    let currentFilter = 'all';
 
     function render(filter) {
-      listEl.innerHTML = GUIDES
+      currentFilter = filter;
+      listEl.innerHTML = ALL_GUIDES
         .filter(g => filter === 'all' || g.group === filter)
-        .map(g => `
-          <article class="guide-card">
+        .map((g, i) => `
+          <article class="guide-card ${g.isIntro ? 'is-intro' : ''}">
             <div class="guide-head">
-              <span class="slide-num">${g.slide}</span>
-              <span class="member-tag">${g.member}</span>
+              <div class="head-left">
+                <span class="slide-num ${g.isIntro ? 'intro-pill' : ''}">${g.tag}</span>
+                <span class="member-tag">${g.memberLabel}</span>
+              </div>
+              <label class="done-chk"><input type="checkbox" onchange="this.closest('.guide-card').classList.toggle('is-done', this.checked)" /> বলা শেষ</label>
             </div>
             <h3 class="guide-title">${g.title}</h3>
             <div class="script-box">
-              <span class="script-label">&#127908; মঞ্চে যা বলবেন (বাংলা স্ক্রিপ্ট):</span>
+              <span class="script-label">&#127908; মঞ্চে যা বলবেন:</span>
               ${g.script}
             </div>
             <div class="action-box">
-              <strong>&#128073; স্টেজ অ্যাকশন / ক্লিক গাইড:</strong> ${g.action}
+              <strong>&#128073; স্টেজ অ্যাকশন:</strong> ${g.action}
             </div>
           </article>
         `).join('');
@@ -399,8 +453,18 @@
       render(btn.dataset.filter);
     });
 
+    // Font size controls for easy stage reading on mobile
+    let fontSize = 16;
+    document.getElementById('btnFontInc').addEventListener('click', () => {
+      fontSize = Math.min(22, fontSize + 1.5);
+      document.documentElement.style.setProperty('--script-size', `${fontSize}px`);
+    });
+    document.getElementById('btnFontDec').addEventListener('click', () => {
+      fontSize = Math.max(13, fontSize - 1.5);
+      document.documentElement.style.setProperty('--script-size', `${fontSize}px`);
+    });
+
     render('all');
   </script>
 </body>
 </html>
-

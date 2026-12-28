@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentation Admin Panel (/admin) — Sherpur Polytechnic Institute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050b16;
+      --card: #0c172b;
+      --card-2: #081122;
+      --border: rgba(56, 189, 248, 0.24);
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top right, #0f2140 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(5, 11, 22, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 22px;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 44px; height: 44px; object-fit: contain;
+      background: #fff; border-radius: 10px; padding: 3px;
+      border: 2px solid var(--cyan);
+    }
+    .brand h1 { font-size: 18px; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 12px; color: #34d399; font-family: 'JetBrains Mono', monospace; }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 15px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .btn-primary { background: var(--green); color: #050b16; }
+    .btn-primary:hover { background: #34d399; }
+    .btn-cyan { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border-color: rgba(56, 189, 248, 0.4); }
+    .btn-cyan:hover { background: var(--cyan); color: #050b16; }
+    .btn-ghost { background: #13233e; color: #e2e8f0; border-color: rgba(148, 163, 184, 0.28); }
+    .btn-ghost:hover { border-color: var(--cyan); color: #fff; }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+    .btn-danger:hover { background: var(--red); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    .container { max-width: 1080px; margin: 24px auto 0; padding: 0 18px; display: flex; flex-direction: column; gap: 22px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      flex-wrap: wrap;
+    }
+    .panel-head h2 { font-size: 17px; font-weight: 800; color: #fff; }
+    .panel-head span { font-size: 12px; color: var(--muted); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.05em; font-family: 'JetBrains Mono', monospace; }
+    .field input, .field select {
+      background: var(--card-2);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16); }
+
+    .toggle-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+    .toggle-row input { width: 18px; height: 18px; accent-color: var(--green); cursor: pointer; }
+
+    /* Topic Slot Cards */
+    .slot-list { display: flex; flex-direction: column; gap: 12px; }
+    .slot-card {
+      background: var(--card-2);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 74px 1.2fr 1.1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+    .slot-thumb {
+      width: 74px; height: 56px; border-radius: 10px; object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .slot-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #34d399;
+      text-transform: uppercase;
+    }
+    .slot-title { font-size: 14.5px; font-weight: 700; color: #fff; margin-top: 2px; }
+    .slot-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .slot-assign { display: flex; align-items: center; gap: 10px; }
+    .slot-avatar {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center top;
+      border: 2px solid var(--cyan); flex-shrink: 0;
+    }
+    .slot-assign select {
+      flex: 1;
+      background: #0d1c34;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 9px;
+      padding: 8px 10px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .slot-btns { display: flex; gap: 6px; }
+
+    /* Members Editor Grid */
+    .member-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .member-edit-card {
+      background: var(--card-2);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .member-edit-card img {
+      width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: center top;
+      border: 2px solid var(--green); flex-shrink: 0;
+    }
+    .member-fields { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .member-fields .full { grid-column: 1 / -1; }
+    .member-fields input {
+      width: 100%;
+      background: #0c182c;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: #f8fafc;
+      font-size: 12.8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #059669;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .form-grid, .member-grid { grid-template-columns: 1fr; }
+      .slot-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="../assets/spi-logo.jpg" alt="SPI Logo" />
+        <div>
+          <h1>Presentation Admin Panel</h1>
+          <p>/admin · Instant Slide Swap, Presenter Order &amp; Session Control</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnSaveTop" class="btn btn-primary">&#128190; Save &amp; Apply</button>
+        <a href="../" class="btn btn-cyan" target="_blank">&#128640; Open Presentation</a>
+        <a href="../guid/" class="btn btn-ghost" target="_blank">&#128214; Bangla Guide</a>
+        <button id="btnReset" class="btn btn-danger">&#8635; Reset Default</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Session & Institute Header -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>1. Institute &amp; Session Info</h2>
+        <span>Changes apply across Cover, Intro Slides, Solo Links &amp; /guid</span>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="inpInstitute">Institute Name</label>
+          <input id="inpInstitute" type="text" />
+        </div>
+        <div class="field">
+          <label for="inpDept">Department</label>
+          <input id="inpDept" type="text" />
+        </div>
+        <div class="field">
+          <label for="inpSession">Session / Attachment Subtitle</label>
+          <input id="inpSession" type="text" />
+        </div>
+      </div>
+      <label class="toggle-row">
+        <input id="chkDevPopup" type="checkbox" />
+        <span>Show Developer Intro Popup (5s) when opening the main presentation</span>
+      </label>
+    </section>
+
+    <!-- 2. Swap Presenters & Reorder Topics -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>2. Presenter &amp; Topic Assignment (Swap Any Slide Section!)</h2>
+        <span>Change who presents Slot 1–5 (e.g., swap Mizanur &harr; Parvez) or move topics Up/Down</span>
+      </div>
+      <div id="slotList" class="slot-list"></div>
+    </section>
+
+    <!-- 3. Edit Member Profiles -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>3. Team Member Details (Name, Roll &amp; Contact)</h2>
+        <span>Solo URLs: /mizanur &middot; /kawser &middot; /shoriful &middot; /monir &middot; /parvez</span>
+      </div>
+      <div id="memberGrid" class="member-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">&#10003; Saved! Refresh Presentation or /guid to see updates.</div>
+
+  <script src="../js/pres-config.js?v=17"></script>
+  <script>
+    let cfg = window.getSpiConfig();
+
+    const inpInstitute = document.getElementById('inpInstitute');
+    const inpDept = document.getElementById('inpDept');
+    const inpSession = document.getElementById('inpSession');
+    const chkDevPopup = document.getElementById('chkDevPopup');
+    const slotList = document.getElementById('slotList');
+    const memberGrid = document.getElementById('memberGrid');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function getMember(id) {
+      return cfg.members.find(m => m.id === id) || cfg.members[0];
+    }
+
+    function renderAll() {
+      inpInstitute.value = cfg.institute;
+      inpDept.value = cfg.department;
+      inpSession.value = cfg.session;
+      chkDevPopup.checked = cfg.showDevPopup !== false;
+
+      // Render Topic Slots
+      slotList.innerHTML = cfg.topics.map((t, idx) => {
+        const m = getMember(t.memberId);
+        const options = cfg.members.map(mem =>
+          `<option value="${mem.id}" ${mem.id === t.memberId ? 'selected' : ''}>${mem.name} (${mem.roll})</option>`
+        ).join('');
+        return `
+          <div class="slot-card">
+            <img class="slot-thumb" src="../${t.image}" alt="${t.title}" />
+            <div>
+              <div class="slot-badge">Slot 0${idx + 1} &middot; Slides ${idx * 4 + 1}–${idx * 4 + 4}</div>
+              <div class="slot-title">${t.title}</div>
+              <div class="slot-sub">Solo Link: <a href="../${m.slug}/" target="_blank" style="color:#38bdf8;text-decoration:none;">/${m.slug}</a></div>
+            </div>
+            <div class="slot-assign">
+              <img class="slot-avatar" src="../${m.photo}" alt="${m.name}" />
+              <select data-slot-select="${idx}">${options}</select>
+            </div>
+            <div class="slot-btns">
+              <button class="btn btn-ghost btn-sm" data-move-up="${idx}" ${idx === 0 ? 'disabled style="opacity:0.4"' : ''}>&uarr;</button>
+              <button class="btn btn-ghost btn-sm" data-move-down="${idx}" ${idx === cfg.topics.length - 1 ? 'disabled style="opacity:0.4"' : ''}>&darr;</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Member Profile Cards
+      memberGrid.innerHTML = cfg.members.map((m, idx) => `
+        <div class="member-edit-card">
+          <img src="../${m.photo}" alt="${m.name}" />
+          <div class="member-fields">
+            <input class="full" type="text" value="${m.name}" placeholder="Full Name" data-mem-idx="${idx}" data-mem-field="name" />
+            <input type="text" value="${m.roll}" placeholder="Board Roll" data-mem-idx="${idx}" data-mem-field="roll" />
+            <input type="text" value="${m.phone || ''}" placeholder="Phone (optional)" data-mem-idx="${idx}" data-mem-field="phone" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Smart Swap: when changing a slot's presenter to someone already on another slot, auto-swap them!
+    slotList.addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-slot-select]');
+      if (!sel) return;
+      const idx = Number(sel.dataset.slotSelect);
+      const oldMemberId = cfg.topics[idx].memberId;
+      const newMemberId = sel.value;
+      const otherIdx = cfg.topics.findIndex((t, i) => i !== idx && t.memberId === newMemberId);
+      cfg.topics[idx].memberId = newMemberId;
+      if (otherIdx !== -1) {
+        cfg.topics[otherIdx].memberId = oldMemberId;
+      }
+      window.saveSpiConfig(cfg);
+      renderAll();
+      showToast('Swapped & saved automatically!');
+    });
+
+    slotList.addEventListener('click', (e) => {
+      const up = e.target.closest('[data-move-up]');
+      const dn = e.target.closest('[data-move-down]');
+      if (up) {
+        const i = Number(up.dataset.moveUp);
+        if (i > 0) {
+          [cfg.topics[i - 1], cfg.topics[i]] = [cfg.topics[i], cfg.topics[i - 1]];
+          window.saveSpiConfig(cfg);
+          renderAll();
+          showToast('Order updated & saved!');
+        }
+      } else if (dn) {
+        const i = Number(dn.dataset.moveDown);
+        if (i < cfg.topics.length - 1) {
+          [cfg.topics[i + 1], cfg.topics[i]] = [cfg.topics[i], cfg.topics[i + 1]];
+          window.saveSpiConfig(cfg);
+          renderAll();
+          showToast('Order updated & saved!');
+        }
+      }
+    });
+
+    memberGrid.addEventListener('input', (e) => {
+      const inp = e.target.closest('[data-mem-idx]');
+      if (!inp) return;
+      const idx = Number(inp.dataset.memIdx);
+      cfg.members[idx][inp.dataset.memField] = inp.value;
+    });
+
+    function saveAll() {
+      cfg.institute = inpInstitute.value.trim() || window.SPI_DEFAULT_CONFIG.institute;
+      cfg.department = inpDept.value.trim() || window.SPI_DEFAULT_CONFIG.department;
+      cfg.session = inpSession.value.trim() || window.SPI_DEFAULT_CONFIG.session;
+      cfg.showDevPopup = chkDevPopup.checked;
+      window.saveSpiConfig(cfg);
+      renderAll();
+      showToast('✓ All changes saved & synced to Presentation + /guid!');
+    }
+
+    document.getElementById('btnSaveTop').addEventListener('click', saveAll);
+    document.getElementById('btnReset').addEventListener('click', () => {
+      if (!confirm('Reset all presenters, order, and session settings to default?')) return;
+      window.resetSpiConfig();
+      cfg = window.getSpiConfig();
+      renderAll();
+      showToast('↺ Reset to default configuration!');
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
